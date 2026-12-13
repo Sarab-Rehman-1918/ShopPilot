@@ -9,7 +9,9 @@ def test_customer_list_has_balance_and_consent(client, abc):
     c = d["items"][0]
     assert set(c) == {"id", "name", "customer_type", "business_name", "phone", "area", "discount_pct", "credit_limit",
                       "notes", "is_active", "balance", "consent_status"}
-    assert c["balance"] == 0.0 and c["consent_status"] == "opted_in"
+    assert isinstance(c["balance"], float) and c["consent_status"] == "opted_in"
+    # The balance is the khata balance (0 until a bill is confirmed; Week 3 tests may have added bills).
+    assert c["balance"] == client.get(f"{API}/customers/{c['id']}/khata", headers=abc).json()["balance"]
 
 
 def test_add_customer_with_consent_and_phone_written_any_way(client, abc):
