@@ -19,6 +19,10 @@ import pytest
 BACKEND = Path(__file__).resolve().parent.parent
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
+# Week 4 tests reuse the helpers in test_bills.py ("from test_bills import ..."), so this folder too.
+TESTS = Path(__file__).resolve().parent
+if str(TESTS) not in sys.path:
+    sys.path.insert(0, str(TESTS))
 
 ADMIN_URL = os.environ.get("TEST_ADMIN_URL", "postgresql://postgres:postgres@localhost:5432/postgres")
 DB_NAME = "shoppilot_pytest"

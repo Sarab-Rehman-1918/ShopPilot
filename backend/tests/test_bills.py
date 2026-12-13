@@ -401,7 +401,9 @@ def test_khata_has_running_balance_and_the_api_list_fields(client, abc):
     for e in k["entries"]:
         running = round(running + e["debit"] - e["credit"], 2)
         assert e["running_balance"] == running
-        assert e["entry_type"] == "sale" and e["bill_no"] is not None
+        assert e["entry_type"] in ("sale", "payment", "sale_cancel", "payment_reversal", "opening_balance", "adjustment")
+        if e["entry_type"] == "sale":
+            assert e["bill_no"] is not None and e["debit"] > 0
     assert k["balance"] == running
     later = client.get(f"{API}/customers/{usman}/khata?from=2099-01-01", headers=abc).json()
     assert later["entries"] == [] and later["balance"] == k["balance"]
