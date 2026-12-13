@@ -11,3 +11,4 @@ venv
 frontend
 docs
 **/*.md
+pdf/out

@@ -85,6 +85,17 @@ def test_bot_webhook_rejects_unsigned_messages(server_with_bot):
     assert r.status_code == 401
 
 
+def test_sample_invoice_pdf(server_without_bot):
+    try:
+        import weasyprint  # noqa: F401
+    except OSError:
+        pytest.skip("Pango not installed (see pdf/README.md)")
+    r = server_without_bot.get("/pdf/sample.pdf", params={"status": "sent"})
+    assert r.status_code == 200
+    assert r.headers["content-type"] == "application/pdf" and r.content.startswith(b"%PDF")
+    assert server_without_bot.get("/pdf/sample.pdf", params={"status": "nonsense"}).status_code == 404
+
+
 def test_bot_webhook_accepts_signed_messages(server_with_bot):
     body = b'{"entry": []}'
     signature = "sha256=" + hmac.new(b"test-app-secret", body, hashlib.sha256).hexdigest()
