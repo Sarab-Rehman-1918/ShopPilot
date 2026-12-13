@@ -221,7 +221,7 @@ Order (POST /orders) -> Draft bill (POST /orders/{id}/draft-bill) -> shopkeeper 
 
 **Price rules (never mixed up):**
 - `retail_price` = the company's printed price (MRP), copied from the product.
-- `unit_price` (the rate) = the retail price; for a **shop customer** it is the product's **wholesale price** if the product has one (a fixed price, so no extra discount).
+- `unit_price` (the rate) = the retail price; for a **shop customer** (dealer) it is the product's **wholesale price** if the product has one, and the dealer discount is taken off that price too (decided 14 Dec 2026). Example: retail 10,000, wholesale 9,000, dealer 7% -> **Rs 8,370**.
 - `discount_pct` = the customer's own discount, else the shop default for the customer type (walk-in = regular). The shopkeeper can change it with PATCH.
 - Tax is **inside** the price; the database works out `tax_amount` and the totals, so they always add up.
 
