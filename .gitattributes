@@ -1,0 +1,2 @@
+# Shell scripts run inside the Linux server image: keep Linux line endings even on Windows laptops.
+*.sh text eol=lf

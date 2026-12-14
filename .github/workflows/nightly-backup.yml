@@ -1,0 +1,43 @@
+# Nightly copy of the PRODUCTION database (WBS Week 3 "Production server", Hannan).
+#
+# Every night at 3 am Pakistan time it asks the production server to copy its database (pg_dump)
+# into a private Azure Storage container:   POST <PROD_SERVER_URL>/ops/backup   (server/ops.py)
+# The copy is made INSIDE Azure, so the database never has to be opened to GitHub.
+# Setup and how to restore a copy: server/PRODUCTION.md.
+#
+# Needs (repo Settings -> Secrets and variables -> Actions, set by Sarab):
+#   variable PROD_SERVER_URL   e.g. https://shoppilot.example.pk   (no / at the end)
+#   secret   PROD_JOBS_SECRET  the same text as JOBS_SECRET in the production App Settings
+# Until both exist, every run just prints "skipped" and succeeds.
+name: Nightly backup
+
+on:
+  schedule:
+    - cron: "0 22 * * *"          # 22:00 UTC = 3 am Pakistan time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Back up the production database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Ask the server for a backup
+        env:
+          SERVER_URL: ${{ vars.PROD_SERVER_URL }}
+          JOBS_SECRET: ${{ secrets.PROD_JOBS_SECRET }}
+        run: |
+          if [ -z "$SERVER_URL" ] || [ -z "$JOBS_SECRET" ]; then
+            echo "PROD_SERVER_URL or PROD_JOBS_SECRET is not set yet: skipped."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 660 -X POST \
+            -H "X-Jobs-Secret: $JOBS_SECRET" "$SERVER_URL/ops/backup"
+          echo

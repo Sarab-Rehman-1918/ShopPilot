@@ -1,6 +1,7 @@
 # server
 Owner: Abdul Hannan
 The one app that joins every part, the Docker image, and the test server that updates on every push.
+The production server (release tags, nightly backups, restore steps) is in [PRODUCTION.md](PRODUCTION.md).
 
 ## How it works
 We all work from different places and internet connections, so the server does not run on anyone's
