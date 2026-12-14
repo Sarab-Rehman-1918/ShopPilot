@@ -69,6 +69,8 @@ def _fresh_database():
 @pytest.fixture(scope="session")
 def client():
     if not POSTGRES_OK:
+        if os.environ.get("REQUIRE_DATABASE_TESTS"):      # set in .github/workflows/backend-tests.yml
+            pytest.fail("REQUIRE_DATABASE_TESTS is set but there is no PostgreSQL at TEST_ADMIN_URL")
         pytest.skip("No PostgreSQL at TEST_ADMIN_URL, so the backend database tests are skipped")
     _fresh_database()
     from fastapi.testclient import TestClient

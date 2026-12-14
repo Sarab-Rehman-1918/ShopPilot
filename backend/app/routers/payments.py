@@ -164,7 +164,10 @@ def check_payment(payment_id: int, body: CheckIn, user: CurrentUser = Depends(cu
                        {"status": p["status"]})
     if wanted == "confirmed" and p["bill_id"] is not None:
         # Lock the bill, then check: if cash was recorded after the screenshot came, Paid would pay twice.
-        conn.execute(text("SELECT 1 FROM bills WHERE id = :id FOR UPDATE"), {"id": p["bill_id"]})
+        status = conn.execute(text("SELECT status FROM bills WHERE id = :id FOR UPDATE"), {"id": p["bill_id"]}).scalar()
+        if status != "confirmed":                         # Week 5: e.g. the bill was cancelled meanwhile
+            raise AppError(409, "bill_cancelled" if status == "cancelled" else "bill_not_confirmed",
+                           f"This bill is {status}; the screenshot cannot be marked Paid")
         if money(p["amount"]) > bill_money(conn, p["bill_id"])["due"]:
             raise AppError(409, "more_than_due", "Since the screenshot came, other money was recorded for this bill; "
                            "the screenshot amount is now more than the amount due. Check the bill first.")
