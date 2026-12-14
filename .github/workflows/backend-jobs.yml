@@ -2,6 +2,7 @@
 #
 # Every 15 minutes : expire invoices that were not confirmed in time (24 hours by default)
 # Sunday 8 pm PKT  : weekly WhatsApp summary to each shop owner (Sarab's "weekly_summary" template)
+# By hand only     : reset-demo (Week 6): Actions -> Backend jobs -> Run workflow -> reset-demo
 #
 # It calls the test server:  POST <SERVER_URL>/api/v1/jobs/<job>   with header X-Jobs-Secret.
 # Needs two repository secrets (Settings -> Secrets and variables -> Actions), set by Hannan:
@@ -19,7 +20,7 @@ on:
       job:
         description: Which job to run now
         type: choice
-        options: [expire-bills, weekly-summary]
+        options: [expire-bills, weekly-summary, reset-demo]
         default: expire-bills
 
 permissions:

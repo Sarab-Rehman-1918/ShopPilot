@@ -10,8 +10,11 @@ INSERT INTO shops (name, city) VALUES
     ('XYZ Electronics (DEMO)', 'Lahore');
 
 
+-- Brands and warranty rules are SHARED lists: when the demo is loaded again (python -m app.reset_demo),
+-- the ones already there are kept, never added twice.
 INSERT INTO brands (name) VALUES
-    ('Alpha'), ('Beta'), ('Gamma'), ('Delta'), ('Sigma');
+    ('Alpha'), ('Beta'), ('Gamma'), ('Delta'), ('Sigma')
+ON CONFLICT DO NOTHING;
 
 -- Warranty rules (INVENTED for the demo). Months, not years: some warranties are 6 or 18 months.
 INSERT INTO warranty_policies (brand_id, category_id, name, general_months, part_warranties, source, is_confirmed)
@@ -33,7 +36,8 @@ FROM (VALUES
      '[{"part":"compressor","months":120}]', 'Demo rule (invented): general period still unknown', false)
 ) AS v(brand, category, name, general_months, parts, source, confirmed)
 JOIN brands b     ON b.name = v.brand
-JOIN categories c ON c.name = v.category;
+JOIN categories c ON c.name = v.category
+ON CONFLICT ON CONSTRAINT warranty_policies_uq DO NOTHING;
 
 -- Products for demo shop 1. Each row shows one design lesson.
 INSERT INTO products (shop_id, category_id, brand_id, model, variant, display_name, unit, colour, specs,

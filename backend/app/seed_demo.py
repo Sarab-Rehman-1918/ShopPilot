@@ -26,7 +26,8 @@ SHOPS = {"ABC Traders (DEMO)": "+923000000001", "XYZ Electronics (DEMO)": "+9230
 
 def load_csv(conn, shop_name: str, path) -> dict:
     shop_id, user_id = conn.execute(text("""SELECT s.id, u.id FROM shops s JOIN users u ON u.shop_id = s.id
-                                            WHERE s.name = :n AND u.role = 'owner' ORDER BY u.id LIMIT 1"""),
+                                            WHERE s.name = :n AND s.is_demo AND u.role = 'owner'
+                                            ORDER BY u.id LIMIT 1"""),
                                     {"n": shop_name}).one()
     result = import_products(conn, shop_id, user_id, open(path, "rb").read(), dry_run=False)
     print(f"  {shop_name}: {path.name if hasattr(path, 'name') else path}: "
@@ -36,39 +37,50 @@ def load_csv(conn, shop_name: str, path) -> dict:
     return result
 
 
+def load_demo(conn, catalogue=None) -> bool:
+    """Load the demo shops inside the caller's transaction. Returns False if they were already there.
+    Used by "python -m app.seed_demo" and by "python -m app.reset_demo" (Week 6)."""
+    exists = conn.execute(text("SELECT 1 FROM shops WHERE name = 'ABC Traders (DEMO)' AND is_demo")).first()
+    if not exists:
+        print("Loading demo shops, products and customers ...")
+        run_sql_file(conn, DEMO / "demo_data.sql")
+        # second demo shop gets its own owner, for the "one shop never sees another" checks
+        conn.execute(text("""INSERT INTO users (shop_id, name, phone, password_hash, role)
+                             SELECT id, 'Demo Owner XYZ', '+923000000002', 'x', 'owner'
+                             FROM shops WHERE name = 'XYZ Electronics (DEMO)' AND is_demo"""))
+        conn.execute(text("UPDATE shops SET phone = '+924200000002', city = 'Lahore' "
+                          "WHERE name = 'XYZ Electronics (DEMO)' AND is_demo"))
+        # demo passwords are real bcrypt hashes of DEMO_PASSWORD (default "demo-password")
+        for phone in SHOPS.values():
+            conn.execute(text("UPDATE users SET password_hash = :h WHERE phone = :p"),
+                         {"h": hash_password(settings.demo_password), "p": phone})
+        print("Loading the demo catalogue through the CSV upload ...")
+        load_csv(conn, "XYZ Electronics (DEMO)", DEMO / "demo_catalogue_base.csv")
+        for shop in SHOPS:
+            load_csv(conn, shop, DEMO / "demo_catalogue_extra.csv")
+    else:
+        print("The demo shops are already loaded; nothing to do for them.")
+    if catalogue:
+        print(f"Loading {catalogue} into both demo shops ...")
+        for shop in SHOPS:
+            load_csv(conn, shop, catalogue)
+    return not exists
+
+
+def print_logins() -> None:
+    print("\nDemo logins (password = DEMO_PASSWORD in your .env, default demo-password):")
+    for shop, phone in SHOPS.items():
+        print(f"  {shop}: {phone}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Load the ShopPilot demo shops (invented data).")
     ap.add_argument("--catalogue", help="an extra products CSV to load into BOTH demo shops (e.g. Abbas's catalogue)")
     args = ap.parse_args()
-
     with engine.begin() as conn:
-        exists = conn.execute(text("SELECT 1 FROM shops WHERE name = 'ABC Traders (DEMO)'")).first()
-        if not exists:
-            print("Loading demo shops, products and customers ...")
-            run_sql_file(conn, DEMO / "demo_data.sql")
-            # second demo shop gets its own owner, for the "one shop never sees another" checks
-            conn.execute(text("""INSERT INTO users (shop_id, name, phone, password_hash, role)
-                                 SELECT id, 'Demo Owner XYZ', '+923000000002', 'x', 'owner'
-                                 FROM shops WHERE name = 'XYZ Electronics (DEMO)'"""))
-            conn.execute(text("UPDATE shops SET phone = '+924200000002', city = 'Lahore' WHERE name = 'XYZ Electronics (DEMO)'"))
-            # demo passwords are real bcrypt hashes of DEMO_PASSWORD (default "demo-password")
-            for phone in SHOPS.values():
-                conn.execute(text("UPDATE users SET password_hash = :h WHERE phone = :p"),
-                             {"h": hash_password(settings.demo_password), "p": phone})
-            print("Loading the demo catalogue through the CSV upload ...")
-            load_csv(conn, "XYZ Electronics (DEMO)", DEMO / "demo_catalogue_base.csv")
-            for shop in SHOPS:
-                load_csv(conn, shop, DEMO / "demo_catalogue_extra.csv")
-        else:
-            print("The demo shops are already loaded; nothing to do for them.")
-        if args.catalogue:
-            print(f"Loading {args.catalogue} into both demo shops ...")
-            for shop in SHOPS:
-                load_csv(conn, shop, args.catalogue)
-
-    print("\nDone. Demo logins (password = DEMO_PASSWORD in your .env, default demo-password):")
-    for shop, phone in SHOPS.items():
-        print(f"  {shop}: {phone}")
+        load_demo(conn, args.catalogue)
+    print("\nDone.", end="")
+    print_logins()
     return 0
 
 

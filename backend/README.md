@@ -1,6 +1,6 @@
 # backend: Ali Khan
 
-The ShopPilot backend API. It covers my Week 2 to 5 WBS tasks:
+The ShopPilot backend API. It covers my Week 2 to 6 WBS tasks:
 
 | WBS task | What works now |
 |---|---|
@@ -12,6 +12,7 @@ The ShopPilot backend API. It covers my Week 2 to 5 WBS tasks:
 | **Dashboard data** (W4) | Bill history, khata, daily and weekly sales, top products, who owes money |
 | **Bill cancel** (W5) | Cancelling a bill puts stock and khata back exactly as they were, in one transaction |
 | **Backend fixes** (W5) | Stress test, delete-shop script, all backend tests run on GitHub with a real database, bug-fixing routine (`BUG_FIXING.md`) |
+| **Demo and release** (W6) | `python -m app.reset_demo`: one command resets a clean demo shop; restart guide `docs/RUNBOOK.md` (with the steps to tag `v1.0.0`) |
 | **Payments and jobs** (W4) | Cash and screenshot payments (Paid / Not paid), khata payments, delivered, reminder links, weekly WhatsApp summary, invoice expiry timer, 100-bill Free limit |
 
 It follows the API list (version 0.4.0, `docs/api/`) and the database design (version 1.3, `docs/database/`).
@@ -51,12 +52,13 @@ backend/
     jobs.py               W3/W4: "python -m app.jobs expire-bills" and "weekly-summary [--send]"
     stress_test.py        W5: "python -m app.stress_test --url <server>" (demo shops only)
     delete_shop.py        W5: "python -m app.delete_shop --list / --shop-id N / --confirm <name>"
+    reset_demo.py         W6: "python -m app.reset_demo" - one command, a clean demo shop again
   alembic/                migrations: build the database step by step
   db/sql/                 0001 = all tables and rules, 0002 = categories and WhatsApp prices,
                           0003 = Abbas's 10 small-electronics categories (charger, data cable, wire ...)
                           0004 = W5: only the delete-shop script may delete ONE shop's history rows
   db/demo/                demo data (invented) and the demo catalogue CSVs
-  tests/                  120 automatic tests (115 need PostgreSQL; 5 run anywhere)
+  tests/                  127 automatic tests (122 need PostgreSQL; 5 run anywhere)
   BUG_FIXING.md           W5: how a backend bug is fixed within 24 hours
   .env.example            copy to .env in the REPO ROOT and fill in (never commit .env)
 ```
@@ -191,7 +193,7 @@ set TEST_ADMIN_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/postgres
 python -m pytest
 ```
 
-Without PostgreSQL the 115 database tests show as **skipped** on your computer. On GitHub, `backend-tests.yml` runs them with a real database.
+Without PostgreSQL the 122 database tests show as **skipped** on your computer. On GitHub, `backend-tests.yml` runs them with a real database.
 To run them on GitHub too, the test job needs a PostgreSQL "service" (Hannan's workflow file).
 
 ---
@@ -300,7 +302,21 @@ backend tests on every push and pull request (Hannan's `test-and-deploy.yml` is 
 
 **Bugs during the trial:** follow `BUG_FIXING.md` (failing test first, fix, all tests, `Fixes #N` pull request).
 
-## 9. For teammates: how to connect to Weeks 3 to 5
+## 9. Week 6: a clean demo in one command, and the release
+
+**Reset the demo:** `python -m app.reset_demo` (inside `backend`; it asks you to type RESET, or add `--yes`).
+In ONE transaction it deletes every demo shop (`is_demo = true`) with the Week 5 delete-shop script, loads the demo
+shops again and makes the 3 demo bills with the real billing code. Real shops are never touched. If anything fails,
+nothing changes (tested by making it fail halfway). Options: `--catalogue <csv>` (e.g. Abbas's 200 items),
+`--no-bills`. On the test server: GitHub -> Actions -> Backend jobs -> Run workflow -> `reset-demo`.
+The demo is the same after every reset, except the ids: click paths and videos must use names and bill numbers.
+
+**Restart guide:** `docs/RUNBOOK.md` for the whole team: the one-minute check, what runs where, every setting by
+name, ten restart cases (server down, part off, database, migrations, WhatsApp, timers, new laptop, wrong numbers,
+a leaked secret), the demo-day checklist, and the steps to tag the final version `v1.0.0`.
+A test checks that the demo table in the guide matches the real demo.
+
+## 10. For teammates: how to connect to Weeks 3 to 6
 
 | Who | What to call | Notes |
 |---|---|---|
@@ -311,12 +327,13 @@ backend tests on every push and pull request (Hannan's `test-and-deploy.yml` is 
 | **Sarab** (Payment check, Confirm and change, W4) | Screenshot: `POST /bills/{id}/payments` with `method` + `proof_media_id`; buttons: `POST /payments/{id}/check`; Change: `PATCH /bills/{id}` with `customer_change_request: true` | Codes: `already_paid`, `bill_expired`, `bill_not_confirmed`, `bill_limit_reached`, `screenshot_used`, `already_checked`, `more_than_due`, `change_limit_reached`. Reminder text and weekly summary use your `bot/messages.py`. |
 | **Shahwaiz** (Sales reports, Live data switch, W4) | `GET /reports/summary`, `/reports/sales-by-day`, `/reports/top-products`, `/reports/unpaid`; cash: `POST /bills/{id}/payments`; `POST /customers/{id}/payments`; `POST /bills/{id}/deliver`; `GET /customers/{id}/reminder-link` | Same fields as the samples. |
 | **Shahwaiz, Sarab** (cancel, W5) | `POST /bills/{id}/cancel` with `reason` (and `refund_payments` if money goes back) | Answers the whole bill with `status: cancelled`. A screenshot on a cancelled bill can no longer be marked Paid (`already_checked` / `bill_cancelled`). |
+| **Shahwaiz, Abbas, Hannan** (Demo view, Demo video, Demo dry run, W6) | `python -m app.reset_demo --yes` or Actions -> Backend jobs -> `reset-demo` | Same demo every time: see `docs/RUNBOOK.md` section 4 for exactly what the dashboard shows. |
 | **Abbas** (Chat commands, W4) | "Ali ka khata": `GET /customers/{id}/khata`; "Type-C cable ka stock": `GET /products?search=`; "Ali ka order deliver": `POST /bills/{id}/deliver` | Deliver answers `bill_not_confirmed` or `already_delivered` when it cannot. |
 
 Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders` also takes `from_phone` and
 `parsed`; `PATCH /bills/{id}` also takes `customer_id`.
 
-## 10. Rules this code keeps (so nobody has to remember them)
+## 11. Rules this code keeps (so nobody has to remember them)
 
 - **The shop always comes from the login token**, never from the request. Asking for another shop's product or customer gives 404. Tests prove it.
 - **Stock is never typed over.** It changes only through stock movements, so every number has a history. "Not counted" (`null`, `unknown`) is never shown as 0.
@@ -326,7 +343,7 @@ Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders`
 - **Errors always look the same:** `{"error": {"code", "message", "details"}}`; field problems list `details.fields`.
 - The database's own rules (from the 69 database tests) are the last line of defence; their errors are turned into clear 409/422 answers.
 
-## 11. Common problems
+## 12. Common problems
 
 | You see | Do this |
 |---|---|
@@ -335,7 +352,8 @@ Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders`
 | `password authentication failed` | The password in `DATABASE_URL` is wrong |
 | `extension "pg_trgm" is not allow-listed` (Azure) | Hannan must add `PG_TRGM` to `azure.extensions` |
 | `The demo shops are already loaded` | Fine: they are only loaded once |
-| Tests: 115 skipped | PostgreSQL is not running or `TEST_ADMIN_URL` has the wrong password |
+| `reset_demo`: `NOT RESET (...)` | Read the reason; nothing was changed. Often a wrong `--catalogue` path |
+| Tests: 122 skipped | PostgreSQL is not running or `TEST_ADMIN_URL` has the wrong password |
 | Stress test: `is a REAL shop` | It only runs on demo shops; log in with a demo shop's phone (`--phone`) |
 | `delete_shop`: `NOT DELETED: The name does not match` | Type the name exactly as `--list` shows it, in quotes |
 | `POST /jobs/...` gives 404 | `JOBS_SECRET` is not set on the server (switched off on purpose) |
