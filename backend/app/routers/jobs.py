@@ -19,7 +19,7 @@ from ..services import weekly_summary
 router = APIRouter(tags=["Jobs"])
 
 
-@router.post("/jobs/{name}", summary="Run a timed job (expire-bills, weekly-summary); needs X-Jobs-Secret")
+@router.post("/jobs/{name}", summary="Run a job (expire-bills, weekly-summary, reset-demo); needs X-Jobs-Secret")
 def run_job(name: str, send: bool = True, x_jobs_secret: str | None = Header(default=None),
             conn=Depends(get_conn)):
     if not settings.jobs_secret:
@@ -30,4 +30,7 @@ def run_job(name: str, send: bool = True, x_jobs_secret: str | None = Header(def
         return {"job": name, "expired": conn.execute(text("SELECT expire_old_bills()")).scalar_one()}
     if name == "weekly-summary":
         return {"job": name, **weekly_summary.run(conn, send=send)}
-    raise AppError(404, "not_found", "Unknown job; use expire-bills or weekly-summary")
+    if name == "reset-demo":                       # Week 6: clean demo shops (demo data only, real shops untouched)
+        from ..reset_demo import reset
+        return {"job": name, **reset(conn)}
+    raise AppError(404, "not_found", "Unknown job; use expire-bills, weekly-summary or reset-demo")
