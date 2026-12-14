@@ -42,6 +42,21 @@ else:
     parts["bot"] = "on at /bot/webhook"
 
 
+# --- Ali's backend API (backend/app) ------------------------------------------------------------
+# Login, shop, products, stock, customers. It needs a database and a token secret, so it is
+# switched on only when both are set (on the test server: Azure App Settings, never in the repo).
+# Requests are then at  https://<test server>/api/v1/...   and the docs at  /api/v1/docs
+BACKEND_SETTINGS = ("DATABASE_URL", "JWT_SECRET")
+missing = [name for name in BACKEND_SETTINGS if not os.getenv(name)]
+if missing:
+    parts["backend"] = "off, missing " + ", ".join(missing)
+else:
+    from backend.app.main import create_app
+
+    app.mount("/api/v1", create_app(prefix=""))
+    parts["backend"] = "on at /api/v1"
+
+
 @app.get("/")
 def home():
     return {"name": "ShopPilot test server", "health": "/health", "api_docs": "/docs"}
