@@ -1,0 +1,50 @@
+# Backend tests WITH a database (WBS Week 5 "Backend fixes", Ali). Hannan's test-and-deploy.yml is not changed.
+#
+# test-and-deploy.yml has no PostgreSQL, so there the backend's database tests are skipped.
+# This workflow starts PostgreSQL 16 next to the tests, so ALL backend tests really run on every push and
+# pull request. REQUIRE_DATABASE_TESTS makes "skipped because no database" a failure here, never a silent pass.
+name: Backend tests (with PostgreSQL)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests with PostgreSQL 16
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      TEST_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      REQUIRE_DATABASE_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install libraries
+        run: pip install -r requirements-dev.txt
+
+      - name: Backend tests (all of them, with the database)
+        run: python -m pytest backend/tests -q

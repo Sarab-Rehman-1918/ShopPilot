@@ -359,6 +359,7 @@ def test_free_plan_monthly_limit(client, abc):
     from app.db import engine
     b = _ready_bill(client, abc)
     with engine.begin() as conn:
+        old_limit = conn.execute(text("SELECT monthly_bill_limit FROM shops WHERE name = 'ABC Traders (DEMO)'")).scalar()
         used = conn.execute(text("""SELECT count(*) FROM bills b JOIN shops s ON s.id = b.shop_id
                                     WHERE s.name = 'ABC Traders (DEMO)' AND b.bill_no IS NOT NULL""")).scalar()
         conn.execute(text("UPDATE shops SET monthly_bill_limit = :n WHERE name = 'ABC Traders (DEMO)'"),
@@ -368,7 +369,9 @@ def test_free_plan_monthly_limit(client, abc):
         assert r.status_code == 409 and r.json()["error"]["code"] == "bill_limit_reached"
     finally:
         with engine.begin() as conn:
-            conn.execute(text("UPDATE shops SET monthly_bill_limit = 100 WHERE name = 'ABC Traders (DEMO)'"))
+            # Week 5 fix: put back the shop's OWN limit (the demo shop has none), not 100
+            conn.execute(text("UPDATE shops SET monthly_bill_limit = :old WHERE name = 'ABC Traders (DEMO)'"),
+                         {"old": old_limit})
 
 
 # ------------------------------------------------------------------ expiry

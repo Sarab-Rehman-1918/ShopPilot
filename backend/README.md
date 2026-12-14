@@ -1,6 +1,6 @@
 # backend: Ali Khan
 
-The ShopPilot backend API. It covers my Week 2, 3 and 4 WBS tasks:
+The ShopPilot backend API. It covers my Week 2 to 5 WBS tasks:
 
 | WBS task | What works now |
 |---|---|
@@ -10,6 +10,8 @@ The ShopPilot backend API. It covers my Week 2, 3 and 4 WBS tasks:
 | **Draft bill** (W3) | A read order becomes a bill for the matched customer, with prices and totals; unknown or unsure items are flagged; unconfirmed invoices expire after 24 hours |
 | **Stock and khata** (W3) | The customer's Confirm makes exactly ONE numbered bill, even if tapped twice; stock goes down; the bill is added to the customer's khata |
 | **Dashboard data** (W4) | Bill history, khata, daily and weekly sales, top products, who owes money |
+| **Bill cancel** (W5) | Cancelling a bill puts stock and khata back exactly as they were, in one transaction |
+| **Backend fixes** (W5) | Stress test, delete-shop script, all backend tests run on GitHub with a real database, bug-fixing routine (`BUG_FIXING.md`) |
 | **Payments and jobs** (W4) | Cash and screenshot payments (Paid / Not paid), khata payments, delivered, reminder links, weekly WhatsApp summary, invoice expiry timer, 100-bill Free limit |
 
 It follows the API list (version 0.4.0, `docs/api/`) and the database design (version 1.3, `docs/database/`).
@@ -47,11 +49,15 @@ backend/
     seed_demo.py          loads the two demo shops
     demo_bills.py         W3: 3 example bills in ABC Traders (DEMO), made with the real billing code
     jobs.py               W3/W4: "python -m app.jobs expire-bills" and "weekly-summary [--send]"
+    stress_test.py        W5: "python -m app.stress_test --url <server>" (demo shops only)
+    delete_shop.py        W5: "python -m app.delete_shop --list / --shop-id N / --confirm <name>"
   alembic/                migrations: build the database step by step
   db/sql/                 0001 = all tables and rules, 0002 = categories and WhatsApp prices,
                           0003 = Abbas's 10 small-electronics categories (charger, data cable, wire ...)
+                          0004 = W5: only the delete-shop script may delete ONE shop's history rows
   db/demo/                demo data (invented) and the demo catalogue CSVs
-  tests/                  106 automatic tests (101 need PostgreSQL; 5 run anywhere)
+  tests/                  120 automatic tests (115 need PostgreSQL; 5 run anywhere)
+  BUG_FIXING.md           W5: how a backend bug is fixed within 24 hours
   .env.example            copy to .env in the REPO ROOT and fill in (never commit .env)
 ```
 
@@ -107,7 +113,11 @@ The libraries are in the shared `requirements.txt` in the repo root.
 | `GET /reports/unpaid` | Customers who owe money, biggest first, with their oldest unpaid bill |
 | `POST /jobs/{name}` | For the timer only: `expire-bills`, `weekly-summary`. Needs header `X-Jobs-Secret` |
 
-Bill cancel comes in Week 5 (the database already has `cancel_bill`).
+**Week 5 (Bill cancel):**
+
+| Request | What it does |
+|---|---|
+| `POST /bills/{id}/cancel` | `{"reason": "...", "refund_payments": false}`. Stock back, khata back, in one transaction. Waiting screenshots are rejected. `refund_payments: true` also gives paid money back, so the khata is exactly as before the bill. Cancelling twice changes nothing |
 
 ---
 
@@ -151,7 +161,7 @@ python -m app.seed_demo
 cd ..
 ```
 
-You should see `Running upgrade` for 0001, 0002 and 0003, then the demo logins (for example bills, also run `python -m app.demo_bills`):
+You should see `Running upgrade` for 0001, 0002, 0003 and 0004, then the demo logins (for example bills, also run `python -m app.demo_bills`):
 ABC Traders `+923000000001`, XYZ Electronics `+923000000002`, password `demo-password`.
 
 **Step 5. Start the whole ShopPilot server** (from the repo root):
@@ -181,7 +191,7 @@ set TEST_ADMIN_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/postgres
 python -m pytest
 ```
 
-Without PostgreSQL (for example in GitHub Actions today) the 101 database tests show as **skipped**, not failed.
+Without PostgreSQL the 115 database tests show as **skipped** on your computer. On GitHub, `backend-tests.yml` runs them with a real database.
 To run them on GitHub too, the test job needs a PostgreSQL "service" (Hannan's workflow file).
 
 ---
@@ -267,7 +277,30 @@ payment was **confirmed**, in Pakistan time. "week" = the last 7 days up to toda
 unpaid). Only shops with the summary switched on, to the shop owner, at most once in 6 days. Without the WhatsApp
 settings nothing is sent (dry run). Try it: `python -m app.jobs weekly-summary` (inside `backend`).
 
-## 8. For teammates: how to connect to Weeks 3 and 4
+## 8. Week 5: cancel, stress test, delete-shop, tests on GitHub
+
+**Cancel, step by step (one transaction):** confirmed bill -> one `sale_cancel` stock movement for each `sale`
+movement (same quantity, back in), one `sale_cancel` khata **credit** equal to the bill's `sale` **debit**
+(database function `cancel_bill`). Screenshots still waiting -> `rejected`. Money already received stays as the customer's
+credit, unless `refund_payments: true` -> each payment `reversed` -> `payment_reversal` **debit**.
+Nothing is deleted or edited: every reversal is a new row, and the audit log records who cancelled and why.
+The bill number stays used (numbers are never given twice).
+
+**Stress test:** `python -m app.stress_test --url http://127.0.0.1:8000 --bills 40 --workers 8` (inside `backend`,
+server running). Many orders and **every Confirm tapped twice at the same moment**, then it checks: one number per bill,
+no number twice, no gaps, stock down exactly, khata exactly right, repeated WhatsApp message refused, no server errors,
+and the answer times. It refuses a real shop. The automatic test runs it with 30 bills.
+
+**Delete a shop:** `python -m app.delete_shop --list`, then `--shop-id <id>` (dry run: only counts), then
+`--confirm "<exact name>"`. One transaction; other shops and shared lists are never touched. History stays protected for
+everyone else (migration 0004 allows deleting only the rows of the shop being deleted, only inside that script).
+
+**Tests on GitHub with a real database:** `.github/workflows/backend-tests.yml` starts PostgreSQL 16 and runs all
+backend tests on every push and pull request (Hannan's `test-and-deploy.yml` is unchanged; it still skips them).
+
+**Bugs during the trial:** follow `BUG_FIXING.md` (failing test first, fix, all tests, `Fixes #N` pull request).
+
+## 9. For teammates: how to connect to Weeks 3 to 5
 
 | Who | What to call | Notes |
 |---|---|---|
@@ -277,12 +310,13 @@ settings nothing is sent (dry run). Try it: `python -m app.jobs weekly-summary` 
 | **Shahwaiz** (Orders board, Customers and khata) | `GET /bills`, `GET /bills/{id}`, `GET /customers/{id}/khata` | Same fields as the samples in `docs/api/samples/` (tests check it). Load example bills with `python -m app.demo_bills`. |
 | **Sarab** (Payment check, Confirm and change, W4) | Screenshot: `POST /bills/{id}/payments` with `method` + `proof_media_id`; buttons: `POST /payments/{id}/check`; Change: `PATCH /bills/{id}` with `customer_change_request: true` | Codes: `already_paid`, `bill_expired`, `bill_not_confirmed`, `bill_limit_reached`, `screenshot_used`, `already_checked`, `more_than_due`, `change_limit_reached`. Reminder text and weekly summary use your `bot/messages.py`. |
 | **Shahwaiz** (Sales reports, Live data switch, W4) | `GET /reports/summary`, `/reports/sales-by-day`, `/reports/top-products`, `/reports/unpaid`; cash: `POST /bills/{id}/payments`; `POST /customers/{id}/payments`; `POST /bills/{id}/deliver`; `GET /customers/{id}/reminder-link` | Same fields as the samples. |
+| **Shahwaiz, Sarab** (cancel, W5) | `POST /bills/{id}/cancel` with `reason` (and `refund_payments` if money goes back) | Answers the whole bill with `status: cancelled`. A screenshot on a cancelled bill can no longer be marked Paid (`already_checked` / `bill_cancelled`). |
 | **Abbas** (Chat commands, W4) | "Ali ka khata": `GET /customers/{id}/khata`; "Type-C cable ka stock": `GET /products?search=`; "Ali ka order deliver": `POST /bills/{id}/deliver` | Deliver answers `bill_not_confirmed` or `already_delivered` when it cannot. |
 
 Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders` also takes `from_phone` and
 `parsed`; `PATCH /bills/{id}` also takes `customer_id`.
 
-## 9. Rules this code keeps (so nobody has to remember them)
+## 10. Rules this code keeps (so nobody has to remember them)
 
 - **The shop always comes from the login token**, never from the request. Asking for another shop's product or customer gives 404. Tests prove it.
 - **Stock is never typed over.** It changes only through stock movements, so every number has a history. "Not counted" (`null`, `unknown`) is never shown as 0.
@@ -292,7 +326,7 @@ Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders`
 - **Errors always look the same:** `{"error": {"code", "message", "details"}}`; field problems list `details.fields`.
 - The database's own rules (from the 69 database tests) are the last line of defence; their errors are turned into clear 409/422 answers.
 
-## 10. Common problems
+## 11. Common problems
 
 | You see | Do this |
 |---|---|
@@ -301,7 +335,9 @@ Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders`
 | `password authentication failed` | The password in `DATABASE_URL` is wrong |
 | `extension "pg_trgm" is not allow-listed` (Azure) | Hannan must add `PG_TRGM` to `azure.extensions` |
 | `The demo shops are already loaded` | Fine: they are only loaded once |
-| Tests: 101 skipped | PostgreSQL is not running or `TEST_ADMIN_URL` has the wrong password |
+| Tests: 115 skipped | PostgreSQL is not running or `TEST_ADMIN_URL` has the wrong password |
+| Stress test: `is a REAL shop` | It only runs on demo shops; log in with a demo shop's phone (`--phone`) |
+| `delete_shop`: `NOT DELETED: The name does not match` | Type the name exactly as `--list` shows it, in quotes |
 | `POST /jobs/...` gives 404 | `JOBS_SECRET` is not set on the server (switched off on purpose) |
 | Weekly summary says `dry_run` | `WA_ACCESS_TOKEN` / `WA_PHONE_NUMBER_ID` not set, or not run with `--send`: nothing was sent |
 | `GET /bills/{id}/pdf` gives 503 `pdf_not_ready` | Hannan's `pdf/` part is not merged yet (or WeasyPrint is not installed): normal until then |
