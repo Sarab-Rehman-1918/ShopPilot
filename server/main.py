@@ -16,7 +16,7 @@ import os
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Response
 
 load_dotenv()
 
@@ -66,3 +66,22 @@ def home():
 def health():
     """Used by GitHub Actions after every deploy, and by anyone checking the server is up."""
     return {"status": "ok", "version": VERSION, "started_at": STARTED_AT, "parts": parts}
+
+
+# --- Hannan's invoice PDF on demo data ----------------------------------------------------------
+# A public link to a sample invoice, so the team can open it on a phone and Sarab can test sending
+# a PDF on WhatsApp before Ali's real GET /bills/{id}/pdf exists. Demo data only.
+# Example: /pdf/sample.pdf?status=sent   (statuses: see pdf/preview.py)
+@app.get("/pdf/sample.pdf")
+def sample_invoice(status: str = "sent"):
+    from pdf.invoice import make_invoice_pdf
+    from pdf.preview import sample_bills, sample_shop
+
+    bills = sample_bills()
+    if status not in bills:
+        raise HTTPException(status_code=404, detail="status must be one of: " + ", ".join(bills))
+    return Response(
+        make_invoice_pdf(bills[status], sample_shop()),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="invoice_{status}.pdf"'},
+    )

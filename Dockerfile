@@ -10,6 +10,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# Pango draws the invoice PDF text (WeasyPrint); HarfBuzz joins the Urdu letters.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 \
+    && rm -rf /var/lib/apt/lists/*
+
 # Libraries first, so a code-only push does not reinstall them.
 COPY requirements.txt .
 RUN pip install -r requirements.txt
