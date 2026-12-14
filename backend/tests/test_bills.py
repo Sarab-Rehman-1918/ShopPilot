@@ -137,7 +137,8 @@ def test_unit_that_cannot_be_converted_is_flagged(client, abc):
     assert b["lines"][0]["needs_review"] is True and b["lines"][0]["quantity"] == 1
 
 
-def test_shop_customer_gets_the_shop_discount_or_the_fixed_wholesale_price(client, abc):
+def test_shop_customer_gets_the_wholesale_price_and_the_dealer_discount(client, abc):
+    """Decided 14 Dec 2026: a dealer pays the wholesale price AND gets his dealer discount on it."""
     prods, custs = _ids(client, abc)
     usman = custs["+923000000102"]                    # a shop customer: shop default 6%
     b = _draft(client, abc, customer_id=usman,
@@ -150,7 +151,14 @@ def test_shop_customer_gets_the_shop_discount_or_the_fixed_wholesale_price(clien
     b = _draft(client, abc, customer_id=usman,
                items=[{"product_id": r.json()["id"], "text": "x", "quantity": 1, "match_confidence": 1}])
     line = b["lines"][0]
-    assert (line["unit_price"], line["retail_price"], line["discount_pct"]) == (9000.0, 10000.0, 0.0)
+    assert (line["unit_price"], line["retail_price"], line["discount_pct"]) == (9000.0, 10000.0, 6.0)
+    assert (line["discount_amount"], line["line_total"]) == (540.0, 8460.0)          # 9,000 - 6% = 8,460
+    regular = _draft(client, abc, customer_id=custs["+923000000101"],
+                     items=[{"product_id": r.json()["id"], "text": "x", "quantity": 1, "match_confidence": 1}])
+    assert (regular["lines"][0]["unit_price"], regular["lines"][0]["discount_pct"]) == (10000.0, 4.0)
+    own = client.patch(f"{API}/bills/{b['id']}", headers=abc,
+                       json={"lines": [{"product_id": r.json()["id"], "quantity": 1, "discount_pct": 10}]}).json()
+    assert (own["lines"][0]["unit_price"], own["lines"][0]["line_total"]) == (9000.0, 8100.0)  # shopkeeper's choice wins
 
 
 def test_one_order_one_live_bill(client, abc):
@@ -401,7 +409,9 @@ def test_khata_has_running_balance_and_the_api_list_fields(client, abc):
     for e in k["entries"]:
         running = round(running + e["debit"] - e["credit"], 2)
         assert e["running_balance"] == running
-        assert e["entry_type"] == "sale" and e["bill_no"] is not None
+        assert e["entry_type"] in ("sale", "payment", "sale_cancel", "payment_reversal", "opening_balance", "adjustment")
+        if e["entry_type"] == "sale":
+            assert e["bill_no"] is not None and e["debit"] > 0
     assert k["balance"] == running
     later = client.get(f"{API}/customers/{usman}/khata?from=2099-01-01", headers=abc).json()
     assert later["entries"] == [] and later["balance"] == k["balance"]

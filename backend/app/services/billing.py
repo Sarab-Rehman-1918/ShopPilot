@@ -9,9 +9,11 @@ WBS Week 3 (Ali):
 PRICE RULES (database design v1.3, never mixed up):
   retail_price    = the company's printed price (MRP), copied from the product.
   unit_price      = the rate actually charged for one unit:
-                      shop customer + product has a wholesale price -> the wholesale price (a fixed price,
-                      so no extra discount); everyone else -> the retail price.
+                      shop customer (dealer) + product has a wholesale price -> the wholesale price;
+                      everyone else -> the retail price.
   discount_pct    = the customer's own discount, else the shop's default for the customer type.
+                    A dealer gets this discount ALSO on the wholesale price (decided 14 Dec 2026):
+                    retail 10,000, wholesale 9,000, dealer 7%  ->  9,000 - 630 = Rs 8,370.
   tax             = INSIDE the price (like the MRP). The database works out tax_amount and the totals.
 """
 from decimal import ROUND_HALF_UP, Decimal
@@ -115,12 +117,13 @@ def price_line(conn, shop_id: int, customer: dict | None, *, product_id: int | N
 
     retail = Decimal(product["retail_price"])
     if customer and customer["customer_type"] == "shop" and product["wholesale_price"] is not None:
-        rate, pct = Decimal(product["wholesale_price"]), Decimal("0")     # fixed price for shop customers
+        rate = Decimal(product["wholesale_price"])       # dealer rate; the dealer discount comes off it too
     else:
         rate = retail
-        pct = Decimal(str(discount_pct)) if discount_pct is not None else default_discount(conn, shop_id, customer)
     if discount_pct is not None:
         pct = Decimal(str(discount_pct))                 # the shopkeeper's own choice always wins
+    else:
+        pct = default_discount(conn, shop_id, customer)  # the customer's own, else the shop default for his type
     discount_amount = _round(Decimal(quantity) * rate * pct / 100)
 
     return {"product_id": product["id"], "description": product["display_name"], "unit": unit,

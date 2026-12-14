@@ -1,6 +1,6 @@
 # backend: Ali Khan
 
-The ShopPilot backend API. It covers my Week 2 and Week 3 WBS tasks:
+The ShopPilot backend API. It covers my Week 2, 3 and 4 WBS tasks:
 
 | WBS task | What works now |
 |---|---|
@@ -9,6 +9,8 @@ The ShopPilot backend API. It covers my Week 2 and Week 3 WBS tasks:
 | **Customers** | Add from the dashboard, from a CSV, or from WhatsApp contact cards (.vcf), with a record of WhatsApp consent |
 | **Draft bill** (W3) | A read order becomes a bill for the matched customer, with prices and totals; unknown or unsure items are flagged; unconfirmed invoices expire after 24 hours |
 | **Stock and khata** (W3) | The customer's Confirm makes exactly ONE numbered bill, even if tapped twice; stock goes down; the bill is added to the customer's khata |
+| **Dashboard data** (W4) | Bill history, khata, daily and weekly sales, top products, who owes money |
+| **Payments and jobs** (W4) | Cash and screenshot payments (Paid / Not paid), khata payments, delivered, reminder links, weekly WhatsApp summary, invoice expiry timer, 100-bill Free limit |
 
 It follows the API list (version 0.4.0, `docs/api/`) and the database design (version 1.3, `docs/database/`).
 Every answer has the same fields as the sample files in `docs/api/samples/`.
@@ -39,14 +41,17 @@ backend/
                           orders, bills, khata)
     services/csv_import.py   CSV and contact-card uploads
     services/billing.py   W3: prices, discounts, units, flags for each bill line; the whole bill answer
+    services/reports.py   W4: dashboard numbers (also used by the weekly summary)
+    services/weekly_summary.py  W4: weekly WhatsApp summary with Sarab's template
+    services/sarab_messages.py  W4: uses the words in Sarab's bot/messages.py (reminder text, rupee format)
     seed_demo.py          loads the two demo shops
     demo_bills.py         W3: 3 example bills in ABC Traders (DEMO), made with the real billing code
-    jobs.py               W3: "python -m app.jobs expire-bills" (a timer runs it)
+    jobs.py               W3/W4: "python -m app.jobs expire-bills" and "weekly-summary [--send]"
   alembic/                migrations: build the database step by step
   db/sql/                 0001 = all tables and rules, 0002 = categories and WhatsApp prices,
                           0003 = Abbas's 10 small-electronics categories (charger, data cable, wire ...)
   db/demo/                demo data (invented) and the demo catalogue CSVs
-  tests/                  78 automatic tests (75 need PostgreSQL; 3 check the server/main.py connection)
+  tests/                  106 automatic tests (101 need PostgreSQL; 5 run anywhere)
   .env.example            copy to .env in the REPO ROOT and fill in (never commit .env)
 ```
 
@@ -87,7 +92,22 @@ The libraries are in the shared `requirements.txt` in the repo root.
 | `GET /customers/{id}/khata` | The khata with running balance (`from`, `to` dates) |
 | `GET /bills/{id}/pdf` | The invoice PDF, made by Hannan's `pdf/` part when it is on the server (503 `pdf_not_ready` before that) |
 
-Payments, delivery and reports come in Week 4; Bill cancel in Week 5 (the database already has them).
+**Week 4 (Dashboard data, Payments and jobs):**
+
+| Request | What it does |
+|---|---|
+| `POST /bills/{id}/payments` | Cash: `{"amount", "method"}` -> confirmed now, khata credit. Screenshot: `{"method", "proof_media_id"}` -> the full amount due, waits for Paid; if the bill is still `sent` it counts as Confirm (`confirmed_by_screenshot: true`). The same screenshot twice = the same payment |
+| `POST /payments/{id}/check` | `{"result": "paid"}` or `{"result": "not_paid"}`. Paid -> khata credit. The same button twice changes nothing |
+| `POST /customers/{id}/payments` | Money towards the khata with no bill |
+| `POST /bills/{id}/deliver` | Mark a confirmed bill delivered (only once) |
+| `GET /customers/{id}/reminder-link` | wa.me link with Sarab's reminder text (free: the shopkeeper sends it himself) |
+| `GET /reports/summary?period=` (today, week or month) | Bills, sales, discount, money received, total unpaid, screenshots to check, stock alerts |
+| `GET /reports/sales-by-day?from=&to=` | One row per day (also days with no sale); empty = last 7 days |
+| `GET /reports/top-products?from=&to=&limit=` | Best sellers, biggest first |
+| `GET /reports/unpaid` | Customers who owe money, biggest first, with their oldest unpaid bill |
+| `POST /jobs/{name}` | For the timer only: `expire-bills`, `weekly-summary`. Needs header `X-Jobs-Secret` |
+
+Bill cancel comes in Week 5 (the database already has `cancel_bill`).
 
 ---
 
@@ -161,7 +181,7 @@ set TEST_ADMIN_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/postgres
 python -m pytest
 ```
 
-Without PostgreSQL (for example in GitHub Actions today) the 75 database tests show as **skipped**, not failed.
+Without PostgreSQL (for example in GitHub Actions today) the 101 database tests show as **skipped**, not failed.
 To run them on GitHub too, the test job needs a PostgreSQL "service" (Hannan's workflow file).
 
 ---
@@ -201,7 +221,7 @@ Order (POST /orders) -> Draft bill (POST /orders/{id}/draft-bill) -> shopkeeper 
 
 **Price rules (never mixed up):**
 - `retail_price` = the company's printed price (MRP), copied from the product.
-- `unit_price` (the rate) = the retail price; for a **shop customer** it is the product's **wholesale price** if the product has one (a fixed price, so no extra discount).
+- `unit_price` (the rate) = the retail price; for a **shop customer** (dealer) it is the product's **wholesale price** if the product has one, and the dealer discount is taken off that price too (decided 14 Dec 2026). Example: retail 10,000, wholesale 9,000, dealer 7% -> **Rs 8,370**.
 - `discount_pct` = the customer's own discount, else the shop default for the customer type (walk-in = regular). The shopkeeper can change it with PATCH.
 - Tax is **inside** the price; the database works out `tax_amount` and the totals, so they always add up.
 
@@ -222,7 +242,32 @@ The API also does it for a shop whenever its bills are read, sent or confirmed, 
 **Example bills:** after `python -m app.seed_demo`, run `python -m app.demo_bills` (inside `backend`) for one
 confirmed, one sent and one draft bill in ABC Traders (DEMO). The automatic tests never run it.
 
-## 7. For teammates: how to connect to Week 3
+## 7. Week 4: money, delivery, reports and jobs
+
+**How money changes the khata** (the database does it, so it can never be forgotten):
+- Confirmed bill -> **debit** (customer owes more). Confirmed payment -> **credit** (customer owes less).
+- A screenshot waits as `pending_check` and changes nothing until the shopkeeper taps **Paid**. **Not paid** -> `rejected`.
+- Cash for a bill cannot be more than the amount due (extra money = a khata payment). If cash came in after a
+  screenshot, Paid is refused with `more_than_due` so the bill is never paid twice.
+
+**Reports** count a sale on the day the bill was **confirmed** (cancelled bills are not sales) and money on the day the
+payment was **confirmed**, in Pakistan time. "week" = the last 7 days up to today.
+
+**100-bill Free limit:** the database counts confirmed bills this month (Pakistan time). Bill 101 is refused with
+`bill_limit_reached`, both on Confirm and on a screenshot-Confirm.
+
+**Timer (GitHub Actions):** `.github/workflows/backend-jobs.yml` calls the test server every 15 minutes
+(`expire-bills`) and on Sunday at 8 pm Pakistan time (`weekly-summary`). To switch it on (Hannan):
+1. Make a long random text: `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
+2. Azure App Settings: `JOBS_SECRET` = that text (for sending also `WA_ACCESS_TOKEN`, `WA_PHONE_NUMBER_ID`, like the bot).
+3. GitHub repo -> Settings -> Secrets and variables -> Actions: `SERVER_URL` (e.g. `https://<test server>.azurewebsites.net`)
+   and `JOBS_SECRET` (the same text). Until then each run prints "skipped".
+
+**Weekly summary:** fills Sarab's template `weekly_summary` in order (shop, week dates, bills, sales, money received,
+unpaid). Only shops with the summary switched on, to the shop owner, at most once in 6 days. Without the WhatsApp
+settings nothing is sent (dry run). Try it: `python -m app.jobs weekly-summary` (inside `backend`).
+
+## 8. For teammates: how to connect to Weeks 3 and 4
 
 | Who | What to call | Notes |
 |---|---|---|
@@ -230,11 +275,14 @@ confirmed, one sent and one draft bill in ABC Traders (DEMO). The automatic test
 | **Abbas** (Product matcher, Customer finder, W3) | `POST /orders` (may include `parsed` = your ParsedMessage) and `POST /orders/{id}/draft-bill` | `items` may be your **MatchedItem** exactly (`{"item": {...}, "product_id", "match_confidence", "needs_review"}`) or the API list shape. Your `needs_review` wins. `unit` "dozen" becomes pieces. `customer_id` = the Customer finder's answer (empty = walk-in; set later with PATCH `customer_id`). |
 | **Hannan** (PDF bill) | `GET /bills/{id}` and `GET /shop` give exactly the shapes your `make_invoice_pdf(bill, shop)` takes; `GET /bills/{id}/pdf` calls it | Tested with your `hannan/pdf-bill` branch merged: real PDFs for confirmed, sent and draft bills. Merging both branches: in `requirements.txt` and `pytest.ini` **keep both sides** (`testpaths = server/tests backend/tests pdf/tests`). |
 | **Shahwaiz** (Orders board, Customers and khata) | `GET /bills`, `GET /bills/{id}`, `GET /customers/{id}/khata` | Same fields as the samples in `docs/api/samples/` (tests check it). Load example bills with `python -m app.demo_bills`. |
+| **Sarab** (Payment check, Confirm and change, W4) | Screenshot: `POST /bills/{id}/payments` with `method` + `proof_media_id`; buttons: `POST /payments/{id}/check`; Change: `PATCH /bills/{id}` with `customer_change_request: true` | Codes: `already_paid`, `bill_expired`, `bill_not_confirmed`, `bill_limit_reached`, `screenshot_used`, `already_checked`, `more_than_due`, `change_limit_reached`. Reminder text and weekly summary use your `bot/messages.py`. |
+| **Shahwaiz** (Sales reports, Live data switch, W4) | `GET /reports/summary`, `/reports/sales-by-day`, `/reports/top-products`, `/reports/unpaid`; cash: `POST /bills/{id}/payments`; `POST /customers/{id}/payments`; `POST /bills/{id}/deliver`; `GET /customers/{id}/reminder-link` | Same fields as the samples. |
+| **Abbas** (Chat commands, W4) | "Ali ka khata": `GET /customers/{id}/khata`; "Type-C cable ka stock": `GET /products?search=`; "Ali ka order deliver": `POST /bills/{id}/deliver` | Deliver answers `bill_not_confirmed` or `already_delivered` when it cannot. |
 
 Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders` also takes `from_phone` and
 `parsed`; `PATCH /bills/{id}` also takes `customer_id`.
 
-## 8. Rules this code keeps (so nobody has to remember them)
+## 9. Rules this code keeps (so nobody has to remember them)
 
 - **The shop always comes from the login token**, never from the request. Asking for another shop's product or customer gives 404. Tests prove it.
 - **Stock is never typed over.** It changes only through stock movements, so every number has a history. "Not counted" (`null`, `unknown`) is never shown as 0.
@@ -244,7 +292,7 @@ Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders`
 - **Errors always look the same:** `{"error": {"code", "message", "details"}}`; field problems list `details.fields`.
 - The database's own rules (from the 69 database tests) are the last line of defence; their errors are turned into clear 409/422 answers.
 
-## 9. Common problems
+## 10. Common problems
 
 | You see | Do this |
 |---|---|
@@ -253,5 +301,7 @@ Additions to the API list v0.4.0 (all optional, nothing removed): `POST /orders`
 | `password authentication failed` | The password in `DATABASE_URL` is wrong |
 | `extension "pg_trgm" is not allow-listed` (Azure) | Hannan must add `PG_TRGM` to `azure.extensions` |
 | `The demo shops are already loaded` | Fine: they are only loaded once |
-| Tests: 75 skipped | PostgreSQL is not running or `TEST_ADMIN_URL` has the wrong password |
+| Tests: 101 skipped | PostgreSQL is not running or `TEST_ADMIN_URL` has the wrong password |
+| `POST /jobs/...` gives 404 | `JOBS_SECRET` is not set on the server (switched off on purpose) |
+| Weekly summary says `dry_run` | `WA_ACCESS_TOKEN` / `WA_PHONE_NUMBER_ID` not set, or not run with `--send`: nothing was sent |
 | `GET /bills/{id}/pdf` gives 503 `pdf_not_ready` | Hannan's `pdf/` part is not merged yet (or WeasyPrint is not installed): normal until then |

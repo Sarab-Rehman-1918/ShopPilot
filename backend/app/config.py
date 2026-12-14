@@ -18,6 +18,14 @@ class Settings(BaseSettings):
     demo_password: str = "demo-password"
     app_version: str = "0.4.0"           # same as the API list version
 
+    # Week 4 (Payments and jobs). All optional: without them the jobs still work, nothing is sent.
+    jobs_secret: str = ""                # lets the timer (GitHub Actions) start jobs: POST /api/v1/jobs/{name}
+    wa_access_token: str = ""            # same WhatsApp settings as Sarab's bot (sending the weekly summary)
+    wa_phone_number_id: str = ""
+    wa_graph_version: str = "v25.0"
+    weekly_summary_template: str = "weekly_summary"   # Sarab's template name in bot/messages.py
+    weekly_summary_language: str = "ur"
+
     @property
     def cors_list(self) -> list[str]:
         return [x.strip() for x in self.cors_origins.split(",") if x.strip()]

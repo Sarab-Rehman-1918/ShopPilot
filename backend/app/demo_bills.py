@@ -5,6 +5,7 @@ Run from inside backend/, after  python -m app.seed_demo :
     python -m app.demo_bills
 
   Bilal  - Alpha AC-18INV         -> sent -> CONFIRMED (bill no. 1, stock down by 1, khata Dr)
+           Week 4: pays Rs 100,000 cash (khata Cr) and the AC is DELIVERED; the rest stays unpaid
   Usman  - Gamma TV-43Q           -> SENT, waiting for the customer's Confirm (expires in 24 hours)
   Sana   - Beta WM-140A + "pedestal pankha" (unknown item) -> DRAFT with a flagged line
 
@@ -15,6 +16,7 @@ from sqlalchemy import text
 from .db import engine
 from .deps import CurrentUser
 from .routers.bills import confirm_bill, send_bill
+from .routers.payments import BillPaymentIn, bill_payment, deliver_bill
 from .routers.orders import DraftBillIn, OrderIn, create_order, draft_bill
 
 SHOP = "ABC Traders (DEMO)"
@@ -48,6 +50,8 @@ def main() -> None:
                            "match_confidence": 0.93}])
         send_bill(b1["id"], user, conn)
         c1 = confirm_bill(b1["id"], user, conn)
+        bill_payment(b1["id"], BillPaymentIn(amount=100000, method="cash"), user, conn)     # Week 4
+        deliver_bill(b1["id"], user, conn)
 
         b2 = _bill(conn, user, order_text="Usman Raza ke liye 1 Gamma 43 inch LED", typed="Usman",
                    customer_id=customers["+923000000102"],
@@ -63,7 +67,7 @@ def main() -> None:
                           {"product_id": None, "text": "pedestal pankha", "quantity": 1, "match_confidence": 0.32}])
 
     print(f"{SHOP}: 3 demo bills made with the real billing code.")
-    print(f"  Bilal: bill no. {c1['bill_no']} confirmed (stock and khata updated)")
+    print(f"  Bilal: bill no. {c1['bill_no']} confirmed, Rs 100,000 paid in cash, delivered")
     print(f"  Usman: bill id {b2['id']} sent, waiting for Confirm")
     print(f"  Sana:  bill id {b3['id']} draft, 1 line flagged for the shopkeeper")
 
