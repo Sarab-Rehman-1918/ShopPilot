@@ -1,14 +1,17 @@
-# Test, build and deploy the ShopPilot test server.
-# Owner: Abdul Hannan. How to set up Azure for this: server/README.md
+# Test, build and deploy ShopPilot.
+# Owner: Abdul Hannan. Test server setup: server/README.md. Production server: server/PRODUCTION.md
 #
-# Every push and pull request: run the tests and build the Docker image.
-# Every push to main: also put the image on GitHub Packages and deploy it to the Azure test server,
-# then wait until /health shows the new commit.
+# Every push and pull request: run ALL tests (with a PostgreSQL 16 database) and build the Docker image.
+# Every push to main:   put the image on GitHub Packages and deploy it to the Azure TEST server.
+# A release tag (v0.5.0): the same, but deployed to the PRODUCTION server. That is the one command:
+#                         git tag v0.5.0 origin/main  then  git push origin v0.5.0
+# Each deploy waits until /health shows the new commit.
 name: Test and deploy
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -19,6 +22,24 @@ jobs:
   test:
     name: Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The backend, message counter and security tests need a real database. REQUIRE_DATABASE_TESTS makes
+    # "skipped because no database" a failure here, so they can never be skipped without anyone noticing.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      TEST_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      REQUIRE_DATABASE_TESTS: "1"
     steps:
       - uses: actions/checkout@v7
 
@@ -28,14 +49,16 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
 
-      - name: Install Pango (for the invoice PDF)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+      - name: Install Pango (invoice PDF) and pg_dump (backup test)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 postgresql-client
 
       - name: Install libraries
         run: pip install -r requirements-dev.txt
 
-      - name: Server and PDF tests
-        run: python -m pytest
+      - name: All tests (server, backend, PDF, message counter, security)
+        run: python -m pytest -rxX
 
       - name: Bot message checks (Sarab)
         working-directory: bot
@@ -53,13 +76,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Image name
+      - name: Image name and tags
         id: name
         # GitHub Packages needs lower case: ghcr.io/sarab-rehman-1918/shoppilot
+        # main -> :<commit> and :latest     release tag v0.5.0 -> :<commit> and :v0.5.0
         run: |
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
           echo "image=${repo}:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
-          echo "latest=${repo}:latest" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            echo "extra=${repo}:${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+            echo "release=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "extra=${repo}:latest" >> "$GITHUB_OUTPUT"
+            echo "release=" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: docker/setup-buildx-action@v4
 
@@ -71,15 +101,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build (and push on main)
+      - name: Build (and push on main or a release tag)
         uses: docker/build-push-action@v7
         with:
           context: .
-          push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+          push: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
           tags: |
             ${{ steps.name.outputs.image }}
-            ${{ steps.name.outputs.latest }}
-          build-args: GIT_SHA=${{ github.sha }}
+            ${{ steps.name.outputs.extra }}
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+            RELEASE=${{ steps.name.outputs.release }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -119,4 +151,54 @@ jobs:
             sleep 10
           done
           echo "::error::The test server did not show the new version within 5 minutes. Check Log stream in the Azure portal."
+          exit 1
+
+  release:
+    name: Release to production server
+    needs: image
+    # Only for a release tag (v...), and only after the production settings are added (server/PRODUCTION.md).
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && vars.AZURE_PROD_WEBAPP_NAME != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.webapp-url }}
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: The release must be a commit on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME points to a commit that is not on main. Tag a commit from main."
+            exit 1
+          fi
+
+      - name: Deploy the release image
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_PROD_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_PROD_PUBLISH_PROFILE }}
+          images: ${{ needs.image.outputs.image }}
+
+      - name: Wait until the release is live
+        # Longer than the test server: the production server first updates the database tables.
+        env:
+          URL: ${{ steps.deploy.outputs.webapp-url }}
+        run: |
+          echo "Checking $URL/health for $GITHUB_REF_NAME ($GITHUB_SHA)"
+          for i in $(seq 1 45); do
+            live=$(curl -fsS --max-time 10 "$URL/health" | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])' 2>/dev/null || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "Live: $URL is running $GITHUB_REF_NAME"
+              exit 0
+            fi
+            echo "Not yet (live version: ${live:-none}), trying again in 10 s"
+            sleep 10
+          done
+          echo "::error::Production did not show $GITHUB_REF_NAME within 7.5 minutes. Check Log stream (a failed database update stops the start)."
           exit 1

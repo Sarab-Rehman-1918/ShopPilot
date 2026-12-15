@@ -12,19 +12,39 @@ then open http://localhost:8000/health
 Adding your part: import its FastAPI app or router below and mount it, as the bot is mounted.
 Import with the folder name (from bot.messages import msg), because the server runs from the repo root.
 """
+import logging
 import os
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Response
 
+from server import ops
+
 load_dotenv()
 
 # GitHub Actions bakes the commit id into the Docker image, so /health shows which push is live.
+# RELEASE is the release tag (e.g. v0.5.0) on the production server, empty on the test server.
 VERSION = os.getenv("GIT_SHA", "dev")
+RELEASE = os.getenv("RELEASE", "")
 STARTED_AT = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
+
+class HideQueryStrings(logging.Filter):
+    """Security check: the server log shows each request's path, never what comes after '?'.
+    Meta's webhook check sends the verify token there (/bot/webhook?hub.verify_token=...)."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        args = record.args
+        if isinstance(args, tuple) and len(args) >= 3 and isinstance(args[2], str) and "?" in args[2]:
+            record.args = args[:2] + (args[2].split("?", 1)[0] + "?...",) + args[3:]
+        return True
+
+
+logging.getLogger("uvicorn.access").addFilter(HideQueryStrings())
+
 app = FastAPI(title="ShopPilot", version=VERSION)
+app.include_router(ops.router)
 parts: dict[str, str] = {}
 
 # --- Sarab's WhatsApp webhook (bot/webhook.py) -------------------------------------------------
@@ -52,8 +72,11 @@ if missing:
     parts["backend"] = "off, missing " + ", ".join(missing)
 else:
     from backend.app.main import create_app
+    from counter.api import router as counter_router
 
-    app.mount("/api/v1", create_app(prefix=""))
+    backend_api = create_app(prefix="")
+    backend_api.include_router(counter_router)        # Hannan's message counter: /api/v1/messages/usage
+    app.mount("/api/v1", backend_api)
     parts["backend"] = "on at /api/v1"
 
 
@@ -65,7 +88,10 @@ def home():
 @app.get("/health")
 def health():
     """Used by GitHub Actions after every deploy, and by anyone checking the server is up."""
-    return {"status": "ok", "version": VERSION, "started_at": STARTED_AT, "parts": parts}
+    body = {"status": "ok", "version": VERSION, "started_at": STARTED_AT, "parts": parts}
+    if RELEASE:
+        body["release"] = RELEASE
+    return body
 
 
 # --- Hannan's invoice PDF on demo data ----------------------------------------------------------
