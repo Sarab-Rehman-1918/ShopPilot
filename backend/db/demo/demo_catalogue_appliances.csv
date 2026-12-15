@@ -1,0 +1,515 @@
+category,brand,model,variant,display_name,unit,colour,retail_price,tax_rate_pct,tax_on_retail_price,wholesale_price,stock_qty,low_stock_threshold,track_serial,price_source,aliases
+Accessory,Gree,GAF-170,,Gree GAF-170 Filter Accessory,piece,,6900,25,yes,6200,8,2,no,"DEMO price (company retail price, rounded)",air purifier filter
+Accessory,Gree,GAF-350,,Gree GAF-350 Filter Accessory,piece,,13000,25,yes,11700,1,2,no,"DEMO price (company retail price, rounded)",air purifier filter
+Air Conditioner,Dawlance,AURA X INVERTER 15,,Dawlance AURA X INVERTER 15 Split 1 ton AC,set,,123000,18,yes,110700,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,AURA X INVERTER 30,,Dawlance AURA X INVERTER 30 Split 1.5 ton AC,set,,155500,18,yes,140000,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Chillex Inverter 15,,Dawlance Chillex Inverter 15 Split 1 ton AC,set,,103000,18,yes,92700,3,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,Chillex Inverter 30,,Dawlance Chillex Inverter 30 Split 1.5 ton AC,set,,121000,18,yes,108900,2,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Cruise Plus Inverter 15,,Dawlance Cruise Plus Inverter 15 Split 1 ton AC,set,,103000,18,yes,92700,2,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,Cruise Plus Inverter 30,,Dawlance Cruise Plus Inverter 30 Split 1.5 ton AC,set,,121000,18,yes,108900,2,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Dual Pro T3 Inverter 15,,Dawlance Dual Pro T3 Inverter 15 Split 1 ton AC,set,,132500,18,yes,119200,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,Dual Pro T3 Inverter 30,,Dawlance Dual Pro T3 Inverter 30 Split 1.5 ton AC,set,,169000,18,yes,152100,6,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Dual Pro T3 Inverter 45,,Dawlance Dual Pro T3 Inverter 45 Split 2 ton AC,set,,202000,18,yes,181800,5,1,yes,"DEMO price (company retail price, rounded)",Dawlance 2 ton AC|do ton
+Air Conditioner,Dawlance,ECONO+ X INVERTER 15,,Dawlance ECONO+ X INVERTER 15 Split 1 ton AC,set,,120000,18,yes,108000,6,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,ECONO+ X INVERTER 30,,Dawlance ECONO+ X INVERTER 30 Split 1.5 ton AC,set,,154500,18,yes,139000,5,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,ELEGANCE PRO INVERTER 15,,Dawlance ELEGANCE PRO INVERTER 15 Split 1 ton AC,set,,126500,18,yes,113800,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,ELEGANCE PRO INVERTER 30,,Dawlance ELEGANCE PRO INVERTER 30 Split 1.5 ton AC,set,,163500,18,yes,147200,,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,ELEGANCE X INVERTER 15,,Dawlance ELEGANCE X INVERTER 15 Split 1 ton AC,set,,123000,18,yes,110700,,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,ELEGANCE X INVERTER 30,,Dawlance ELEGANCE X INVERTER 30 Split 1.5 ton AC,set,,156000,18,yes,140400,3,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,ENERCON X INVERTER 15 T3,,Dawlance ENERCON X INVERTER 15 T3 Split 1 ton AC,set,,122500,18,yes,110200,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,ENERCON X INVERTER 30 T3,,Dawlance ENERCON X INVERTER 30 T3 Split 1.5 ton AC,set,,150500,18,yes,135400,3,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Frost 30 INV WHITE (COOL ONLY),,Dawlance Frost 30 INV WHITE (COOL ONLY) Split 1.5 ton AC,set,,123000,18,yes,110700,5,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,GALLANT FS INVERTER 45,,Dawlance GALLANT FS INVERTER 45 Floor standing 2 ton AC,set,,286500,18,yes,257800,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 2 ton AC|do ton
+Air Conditioner,Dawlance,GLAMOUR INVERTER 45 FS,,Dawlance GLAMOUR INVERTER 45 FS Floor standing 2 ton AC,set,,274000,18,yes,246600,6,1,yes,"DEMO price (company retail price, rounded)",Dawlance 2 ton AC|do ton
+Air Conditioner,Dawlance,Glacier Pro T3 45,,Dawlance Glacier Pro T3 45 Split 2 ton,set,,253000,18,yes,227700,6,1,yes,"DEMO price (company retail price, rounded)",Dawlance 2 ton AC|do ton
+Air Conditioner,Dawlance,HYPER T3 INVERTER 30 (Matt Silver),,Dawlance HYPER T3 INVERTER 30 (Matt Silver) Split 1.5 ton AC,set,,168000,18,yes,151200,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,HYPER T3 INVERTER 30 (White),,Dawlance HYPER T3 INVERTER 30 (White) Split 1.5 ton AC,set,,165500,18,yes,149000,0,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,INSPIRE PRO INVERTER 15 T3,,Dawlance INSPIRE PRO INVERTER 15 T3 Split 1 ton AC,set,,122000,18,yes,109800,,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,INSPIRE PRO INVERTER 30 T3,,Dawlance INSPIRE PRO INVERTER 30 T3 Split 1.5 ton AC,set,,150000,18,yes,135000,2,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,MAGNA INVERTER 30 (White),,Dawlance MAGNA INVERTER 30 (White) Split 1.5 ton AC,set,,164500,18,yes,148000,7,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,"MEGA FLEX INV 15 (BLACK, CHAMP, SILVER)",,"Dawlance MEGA FLEX INV 15 (BLACK, CHAMP, SILVER) Split 1 ton",set,,128500,18,yes,115600,2,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,"MEGA FLEX INV 30 (BLACK, CHAMP, SILVER)",,"Dawlance MEGA FLEX INV 30 (BLACK, CHAMP, SILVER) Split 1.5 ton",set,,163500,18,yes,147200,0,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Magna T3 Inverter 30,,Dawlance Magna T3 Inverter 30 Split 1.5 ton AC,set,,167000,18,yes,150300,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Magna T3 Inverter 30 (Silver),,Dawlance Magna T3 Inverter 30 (Silver) Split 1.5 ton AC,set,,169500,18,yes,152600,4,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Mega Flex Inverter 15,,Dawlance Mega Flex Inverter 15 Split 1 ton AC,set,,126500,18,yes,113800,,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,Mega Flex Inverter 30,,Dawlance Mega Flex Inverter 30 Split 1.5 ton AC,set,,163500,18,yes,147200,5,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,POWERCON X 15 T3,,Dawlance POWERCON X 15 T3 Split 1 ton AC,set,,122000,18,yes,109800,,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,POWERCON X INVERTER 30 T3,,Dawlance POWERCON X INVERTER 30 T3 Split 1.5 ton AC,set,,150000,18,yes,135000,2,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,Prima PurSense Inverter 30,,Dawlance Prima PurSense Inverter 30 Split 1.5 ton AC,set,,175500,18,yes,158000,6,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,Dawlance,SPRINTER X 15 T3,,Dawlance SPRINTER X 15 T3 Split 1 ton AC,set,,122000,18,yes,109800,4,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1 ton AC|ek ton
+Air Conditioner,Dawlance,SPRINTER X INVERTER 30 T3,,Dawlance SPRINTER X INVERTER 30 T3 Split 1.5 ton AC,set,,150000,18,yes,135000,1,1,yes,"DEMO price (company retail price, rounded)",Dawlance 1.5 ton AC|dedh ton
+Air Conditioner,EcoStar,10EMC1WS,,"EcoStar 10EMC1WS Emperor Cool Only Series 10,000 BTU AC",set,,100000,18,yes,90000,1,1,yes,"DEMO price (company retail price, rounded)","EcoStar 10,000 BTU AC|split AC"
+Air Conditioner,EcoStar,12AR02/12NV02 ( T3 ),,EcoStar 12AR02/12NV02 ( T3 ) T3 Novo & Ario Max Series ( Large Indoor & Outdoor) 1 ton AC,set,,131000,18,yes,117900,1,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1 ton AC|ek ton|split AC
+Air Conditioner,EcoStar,12EMC1WS,,EcoStar 12EMC1WS Emperor Cool Only Series 1 ton AC,set,,106000,18,yes,95400,7,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1 ton AC|ek ton|split AC
+Air Conditioner,EcoStar,18AR02/18NV02 ( T3 ),,EcoStar 18AR02/18NV02 ( T3 ) Novo & Ario Max 1.5 ton AC,set,,171500,18,yes,154400,3,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1.5 ton AC|dedh ton|split AC
+Air Conditioner,EcoStar,18EMC1WS,,EcoStar 18EMC1WS Emperor Cool Only Series 1.5 ton AC,set,,126000,18,yes,113400,6,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1.5 ton AC|dedh ton|split AC
+Air Conditioner,EcoStar,24AR02/24NV02 ( T3 ),,EcoStar 24AR02/24NV02 ( T3 ) Novo & Ario Max 2 ton AC,set,,218000,18,yes,196200,4,1,yes,"DEMO price (company retail price, rounded)",EcoStar 2 ton AC|do ton|split AC
+Air Conditioner,EcoStar,EF-24GL02SW,,EcoStar EF-24GL02SW Floor standing 2 ton AC,set,,276000,18,yes,248400,2,1,yes,"DEMO price (company retail price, rounded)",EcoStar 2 ton AC|do ton|cabinet AC
+Air Conditioner,EcoStar,EF-24IB01W,,EcoStar EF-24IB01W Floor standing 2 ton AC,set,,256000,18,yes,230400,5,1,yes,"DEMO price (company retail price, rounded)",EcoStar 2 ton AC|do ton|cabinet AC
+Air Conditioner,EcoStar,EF-48IB01W,,EcoStar EF-48IB01W Floor standing 4 ton AC,set,,542000,18,yes,487800,5,1,yes,"DEMO price (company retail price, rounded)",EcoStar 4 ton AC|chaar ton|cabinet AC
+Air Conditioner,EcoStar,ES-12AR01/12NV01 ( T3 ),,EcoStar ES-12AR01/12NV01 ( T3 ) T3 Ario & Novo Series ( New Series) 1 ton AC,set,,121000,18,yes,108900,7,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1 ton AC|ek ton|split AC
+Air Conditioner,EcoStar,ES-12DU01/02 Black/Grey,,EcoStar ES-12DU01/02 Black/Grey Duke Series 1 ton,set,,114000,18,yes,102600,0,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1 ton AC|ek ton|split AC
+Air Conditioner,EcoStar,ES-12DU01/12EM01/02,,EcoStar ES-12DU01/12EM01/02 Duke & Emperor Series 1 ton AC,set,,112000,18,yes,100800,7,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1 ton AC|ek ton|split AC
+Air Conditioner,EcoStar,ES-12PR02W ( T3 ),,EcoStar ES-12PR02W ( T3 ) T3 PRINCE Series 1 ton AC,set,,130000,18,yes,117000,3,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1 ton AC|ek ton|split AC
+Air Conditioner,EcoStar,ES-18AR01/18NV01 ( T3 ),,EcoStar ES-18AR01/18NV01 ( T3 ) T3 Ario & Novo Series ( New Series) 1.5 ton AC,set,,150500,18,yes,135400,3,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1.5 ton AC|dedh ton|split AC
+Air Conditioner,EcoStar,ES-18DU01/02 Black/Grey,,EcoStar ES-18DU01/02 Black/Grey Duke Series 1.5 ton,set,,133000,18,yes,119700,7,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1.5 ton AC|dedh ton|split AC
+Air Conditioner,EcoStar,ES-18DU01/18EM01/02,,EcoStar ES-18DU01/18EM01/02 Duke & Emperor Series 1.5 ton AC,set,,131500,18,yes,118400,7,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1.5 ton AC|dedh ton|split AC
+Air Conditioner,EcoStar,ES-18PR02W ( T3 ),,EcoStar ES-18PR02W ( T3 ) T3 PRINCE Series 1.5 ton AC,set,,170000,18,yes,153000,2,1,yes,"DEMO price (company retail price, rounded)",EcoStar 1.5 ton AC|dedh ton|split AC
+Air Conditioner,EcoStar,ES-24AR01/24NV01 ( T3 ),,EcoStar ES-24AR01/24NV01 ( T3 ) T3 Ario & Novo Series ( New Series) 2 ton AC,set,,202000,18,yes,181800,3,1,yes,"DEMO price (company retail price, rounded)",EcoStar 2 ton AC|do ton|split AC
+Air Conditioner,EcoStar,ES-24DU01/02 Black/Grey,,EcoStar ES-24DU01/02 Black/Grey Duke Series 2 ton,set,,197000,18,yes,177300,4,1,yes,"DEMO price (company retail price, rounded)",EcoStar 2 ton AC|do ton|split AC
+Air Conditioner,EcoStar,ES-24DU01/24EM01/02,,EcoStar ES-24DU01/24EM01/02 Duke & Emperor Series 2 ton AC,set,,195000,18,yes,175500,,1,yes,"DEMO price (company retail price, rounded)",EcoStar 2 ton AC|do ton|split AC
+Air Conditioner,EcoStar,ES-24PR02W ( T3 ),,EcoStar ES-24PR02W ( T3 ) T3 PRINCE Series 2 ton AC,set,,216000,18,yes,194400,1,1,yes,"DEMO price (company retail price, rounded)",EcoStar 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GF-24ISH (T3),,Gree GF-24ISH (T3) Floor standing 2 ton AC,set,,412000,18,yes,370800,5,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|cabinet AC
+Air Conditioner,Gree,GF-24TF,,Gree GF-24TF Floor standing 2 ton AC,set,,279000,18,yes,251100,5,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|cabinet AC
+Air Conditioner,Gree,GF-24TFIH (T3),,Gree GF-24TFIH (T3) Floor standing 2 ton AC,set,,324000,18,yes,291600,3,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|cabinet AC
+Air Conditioner,Gree,GF-24VTIH (T3),,Gree GF-24VTIH (T3) Floor standing 2 ton AC,set,,404000,18,yes,363600,1,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|cabinet AC
+Air Conditioner,Gree,GF-36TFIH (T3),,Gree GF-36TFIH (T3) Floor standing 3 ton AC,set,,465000,18,yes,418500,,1,yes,"DEMO price (company retail price, rounded)",Gree 3 ton AC|teen ton|cabinet AC
+Air Conditioner,Gree,GF-48TF,,Gree GF-48TF Floor standing 4 ton AC,set,,549000,18,yes,494100,3,1,yes,"DEMO price (company retail price, rounded)",Gree 4 ton AC|chaar ton|cabinet AC
+Air Conditioner,Gree,GF-48TFIH (T3),,Gree GF-48TFIH (T3) Floor standing 4 ton AC,set,,629000,18,yes,566100,2,1,yes,"DEMO price (company retail price, rounded)",Gree 4 ton AC|chaar ton|cabinet AC
+Air Conditioner,Gree,GS-12AITH21W/B (T3),,Gree GS-12AITH21W/B (T3) Split 1 ton AC,set,,169000,18,yes,152100,4,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12AITH24W/S (T3),,Gree GS-12AITH24W/S (T3) Split 1 ton AC,set,,197000,18,yes,177300,5,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12CM12,,Gree GS-12CM12 Split 1 ton AC,set,,121000,18,yes,108900,3,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12PIT10W,,Gree GS-12PIT10W Split 1 ton AC,set,,120000,18,yes,108000,5,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12PITC12W (T3),,Gree GS-12PITC12W (T3) Split 1 ton AC,set,,144000,18,yes,129600,4,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12PITH11G/11S,,Gree GS-12PITH11G/11S Split 1 ton AC,set,,126000,18,yes,113400,2,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12PITH11W,,Gree GS-12PITH11W Split 1 ton AC,set,,123000,18,yes,110700,4,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12PITH15G/17 (T3),,Gree GS-12PITH15G/17 (T3) Split 1 ton AC,set,,152000,18,yes,136800,1,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12PITH15W/17 (T3),,Gree GS-12PITH15W/17 (T3) Split 1 ton AC,set,,149000,18,yes,134100,6,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-12ZITH1W/2W/3W,,Gree GS-12ZITH1W/2W/3W Split 1 ton AC,set,,153500,18,yes,138200,6,1,yes,"DEMO price (company retail price, rounded)",Gree 1 ton AC|ek ton|split AC
+Air Conditioner,Gree,GS-18AITH21W/B (T3),,Gree GS-18AITH21W/B (T3) Split 1.5 ton AC,set,,209500,18,yes,188600,4,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-18AITH24W/S (T3),,Gree GS-18AITH24W/S (T3) Split 1.5 ton AC,set,,257500,18,yes,231800,,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-18CM12,,Gree GS-18CM12 Split 1.5 ton AC,set,,151500,18,yes,136400,7,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-18PIT10W,,Gree GS-18PIT10W Split 1.5 ton AC,set,,150000,18,yes,135000,4,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-18PITC12W (T3),,Gree GS-18PITC12W (T3) Split 1.5 ton AC,set,,174500,18,yes,157000,1,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-18PITH11G/11S,,Gree GS-18PITH11G/11S Split 1.5 ton AC,set,,156000,18,yes,140400,6,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-18PITH11W,,Gree GS-18PITH11W Split 1.5 ton AC,set,,153000,18,yes,137700,,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-18PITH15G/17 (T3),,Gree GS-18PITH15G/17 (T3) Split 1.5 ton AC,set,,182500,18,yes,164200,3,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-18ZITH1W/2W/3W,,Gree GS-18ZITH1W/2W/3W Split 1.5 ton AC,set,,189000,18,yes,170100,7,1,yes,"DEMO price (company retail price, rounded)",Gree 1.5 ton AC|dedh ton|split AC
+Air Conditioner,Gree,GS-24AITH21W/B (T3),,Gree GS-24AITH21W/B (T3) Split 2 ton AC,set,,268000,18,yes,241200,2,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24AITH24W/S (T3),,Gree GS-24AITH24W/S (T3) Split 2 ton AC,set,,298000,18,yes,268200,3,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24CM12,,Gree GS-24CM12 Split 2 ton AC,set,,229500,18,yes,206600,,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24PIT10W,,Gree GS-24PIT10W Split 2 ton AC,set,,226000,18,yes,203400,6,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24PITC12W (T3),,Gree GS-24PITC12W (T3) Split 2 ton AC,set,,245000,18,yes,220500,3,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24PITH11G/11S,,Gree GS-24PITH11G/11S Split 2 ton AC,set,,233000,18,yes,209700,0,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24PITH11W,,Gree GS-24PITH11W Split 2 ton AC,set,,230000,18,yes,207000,,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24PITH15G/17 (T3),,Gree GS-24PITH15G/17 (T3) Split 2 ton AC,set,,253000,18,yes,227700,1,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24PITH15W/17 (T3),,Gree GS-24PITH15W/17 (T3) Split 2 ton AC,set,,250000,18,yes,225000,1,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,Gree,GS-24ZITH1W/2W/3W,,Gree GS-24ZITH1W/2W/3W Split 2 ton AC,set,,254500,18,yes,229000,2,1,yes,"DEMO price (company retail price, rounded)",Gree 2 ton AC|do ton|split AC
+Air Conditioner,TCL,12SVN-AI-11,,TCL 12SVN-AI-11 SaveIN 1 ton AC,set,,122000,18,yes,109800,2,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12SVN-AI-21,,TCL 12SVN-AI-21 SaveIN 1 ton AC,set,,122000,18,yes,109800,0,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12SVN-AI-41,,TCL 12SVN-AI-41 SaveIN 1 ton AC,set,,125000,18,yes,112500,7,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12SVN-AI-CO-31G,,TCL 12SVN-AI-CO-31G SaveIN-CO 1 ton AC,set,,106500,18,yes,95800,1,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12SVN-AI-CO-31S,,TCL 12SVN-AI-CO-31S SaveIN-CO 1 ton AC,set,,106500,18,yes,95800,7,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12T3-PRO-11,,TCL 12T3-PRO-11 BreezeIN 1 ton AC,set,,131500,18,yes,118400,6,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12T3-PRO-12,,TCL 12T3-PRO-12 BreezeIN 1 ton AC,set,,131500,18,yes,118400,1,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12T3-PRO-21,,TCL 12T3-PRO-21 BreezeIN 1 ton AC,set,,131500,18,yes,118400,5,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12T5-FRESH,,TCL 12T5-FRESH FreshIN 1 ton AC,set,,185000,18,yes,166500,5,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12T5-VOX-12,,TCL 12T5-VOX-12 VoxIN 1 ton AC,set,,165000,18,yes,148500,3,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,12T5-VOX-13,,TCL 12T5-VOX-13 VoxIN 1 ton AC,set,,165000,18,yes,148500,7,1,yes,"DEMO price (company retail price, rounded)",TCL 1 ton AC|ek ton|split AC
+Air Conditioner,TCL,18-T3B-2,,TCL 18-T3B-2 ERA 1.5 ton AC,set,,170000,18,yes,153000,2,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18-T3S-2,,TCL 18-T3S-2 ERA 1.5 ton AC,set,,170000,18,yes,153000,2,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18SVN-AI-11,,TCL 18SVN-AI-11 SaveIN 1.5 ton AC,set,,165000,18,yes,148500,0,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18SVN-AI-21,,TCL 18SVN-AI-21 SaveIN 1.5 ton AC,set,,165000,18,yes,148500,1,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18SVN-AI-41,,TCL 18SVN-AI-41 SaveIN 1.5 ton AC,set,,175000,18,yes,157500,1,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18SVN-AI-CO-31G,,TCL 18SVN-AI-CO-31G SaveIN-CO 1.5 ton AC,set,,132000,18,yes,118800,4,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18SVN-AI-CO-31S,,TCL 18SVN-AI-CO-31S SaveIN-CO 1.5 ton AC,set,,132000,18,yes,118800,3,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18SVN-EX-31S,,TCL 18SVN-EX-31S SaveIN-EX 1.5 ton AC,set,,140000,18,yes,126000,4,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18SVN-EX-31W,,TCL 18SVN-EX-31W SaveIN-EX 1.5 ton AC,set,,140000,18,yes,126000,6,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T3-PRO-11,,TCL 18T3-PRO-11 BreezeIN 1.5 ton AC,set,,180000,18,yes,162000,7,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T3-PRO-12,,TCL 18T3-PRO-12 BreezeIN 1.5 ton AC,set,,180000,18,yes,162000,7,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T3-PRO-21,,TCL 18T3-PRO-21 BreezeIN 1.5 ton AC,set,,180000,18,yes,162000,6,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T5-FRESH,,TCL 18T5-FRESH FreshIN 1.5 ton AC,set,,240000,18,yes,216000,3,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T5-SMT-C,,TCL 18T5-SMT-C BreezeIN-Smart 1.5 ton AC,set,,200000,18,yes,180000,4,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T5-SMT-S,,TCL 18T5-SMT-S BreezeIN-Smart 1.5 ton AC,set,,200000,18,yes,180000,,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T5-VOX-12,,TCL 18T5-VOX-12 VoxIN 1.5 ton AC,set,,210000,18,yes,189000,2,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T5-VOX-13,,TCL 18T5-VOX-13 VoxIN 1.5 ton AC,set,,210000,18,yes,189000,7,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,18T5-VOX-Jetmax,,TCL 18T5-VOX-Jetmax VoxIN 1.5 ton AC,set,,235000,18,yes,211500,6,1,yes,"DEMO price (company retail price, rounded)",TCL 1.5 ton AC|dedh ton|split AC
+Air Conditioner,TCL,24SVN-AI-11,,TCL 24SVN-AI-11 SaveIN 2 ton AC,set,,205000,18,yes,184500,2,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24SVN-AI-21,,TCL 24SVN-AI-21 SaveIN 2 ton AC,set,,205000,18,yes,184500,3,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24SVN-AI-41,,TCL 24SVN-AI-41 SaveIN 2 ton AC,set,,210000,18,yes,189000,0,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24SVN-AI-CO-31G,,TCL 24SVN-AI-CO-31G SaveIN-CO 2 ton AC,set,,181500,18,yes,163400,,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24SVN-AI-CO-31S,,TCL 24SVN-AI-CO-31S SaveIN-CO 2 ton AC,set,,181500,18,yes,163400,5,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T3-FH,,TCL 24T3-FH Floor standing 2 ton AC,set,,300000,18,yes,270000,5,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|cabinet AC
+Air Conditioner,TCL,24T3-PRO-11,,TCL 24T3-PRO-11 BreezeIN 2 ton AC,set,,215000,18,yes,193500,2,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T3-PRO-12,,TCL 24T3-PRO-12 BreezeIN 2 ton AC,set,,215000,18,yes,193500,7,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T3-PRO-21,,TCL 24T3-PRO-21 BreezeIN 2 ton AC,set,,215000,18,yes,193500,1,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T5-CFRESH,,TCL 24T5-CFRESH FreshIN 2 ton AC,set,,340000,18,yes,306000,1,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T5-SMT-C,,TCL 24T5-SMT-C BreezeIN-Smart 2 ton AC,set,,225000,18,yes,202500,3,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T5-SMT-S,,TCL 24T5-SMT-S BreezeIN-Smart 2 ton AC,set,,225000,18,yes,202500,2,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T5-VOX-12,,TCL 24T5-VOX-12 VoxIN 2 ton AC,set,,240000,18,yes,216000,1,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T5-VOX-13,,TCL 24T5-VOX-13 VoxIN 2 ton AC,set,,240000,18,yes,216000,0,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,24T5-VOX-Jetmax,,TCL 24T5-VOX-Jetmax VoxIN 2 ton AC,set,,260000,18,yes,234000,0,1,yes,"DEMO price (company retail price, rounded)",TCL 2 ton AC|do ton|split AC
+Air Conditioner,TCL,48T3-FH,,TCL 48T3-FH Floor standing 4 ton AC,set,,580000,18,yes,522000,3,1,yes,"DEMO price (company retail price, rounded)",TCL 4 ton AC|chaar ton|cabinet AC
+Air Cooler,Gree,GFN-AE300RW,,Gree GFN-AE300RW Air Cooler,piece,,53000,18,yes,47700,4,1,yes,"DEMO price (company retail price, rounded)",air cooler|cooler
+Air Cooler,Gree,GFN-AH400RW,,Gree GFN-AH400RW Air Cooler,piece,,37000,18,yes,33300,3,1,yes,"DEMO price (company retail price, rounded)",air cooler|cooler
+Air Purifier,Gree,GA-170W1,,Gree GA-170W1 Air Purifier,piece,,40000,25,yes,36000,6,2,no,"DEMO price (company retail price, rounded)",air purifier
+Air Purifier,Gree,GA-350W1,,Gree GA-350W1 Air Purifier,piece,,60000,25,yes,54000,6,2,no,"DEMO price (company retail price, rounded)",air purifier
+Built-in Oven,Dawlance,DBMO 25 BG,,Dawlance DBMO 25 BG Built-in Oven,piece,,52000,18,yes,46800,6,1,yes,"DEMO price (company retail price, rounded)",built-in oven|built-in microwave
+Built-in Oven,Dawlance,DBMO 25 IG,,Dawlance DBMO 25 IG Built-in Oven,piece,,53000,18,yes,47700,1,1,yes,"DEMO price (company retail price, rounded)",built-in oven|built-in microwave
+Deep Freezer,Dawlance,91997-H Convertible LVS,,Dawlance 91997-H Convertible LVS Horizontal Deep Freezer,piece,,109000,18,yes,98100,4,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,91997-H Signature Inverter,,Dawlance 91997-H Signature Inverter Horizontal Deep Freezer,piece,,108500,18,yes,97600,2,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,91997-H Signature LVS,,Dawlance 91997-H Signature LVS Horizontal Deep Freezer,piece,,99500,18,yes,89600,,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,91998-H Convertible LVS,,Dawlance 91998-H Convertible LVS Horizontal Deep Freezer,piece,,112000,18,yes,100800,0,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,91998-H Signature Inverter,,Dawlance 91998-H Signature Inverter Horizontal Deep Freezer,piece,,113000,18,yes,101700,4,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,91998-H Signature Inverter GD,,Dawlance 91998-H Signature Inverter GD Horizontal Deep Freezer,piece,,116000,18,yes,104400,1,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,91998-H Signature LVS,,Dawlance 91998-H Signature LVS Horizontal Deep Freezer,piece,,103500,18,yes,93200,2,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-200 ES,,Dawlance DF-200 ES Stucco Deep Freezer,piece,,74500,18,yes,67000,3,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-200 SD Inverter,,Dawlance DF-200 SD Inverter Stucco Deep Freezer,piece,,80000,18,yes,72000,2,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-300 ES,,Dawlance DF-300 ES Stucco Deep Freezer,piece,,79500,18,yes,71600,,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-300 Inverter,,Dawlance DF-300 Inverter Stucco Deep Freezer,piece,,87000,18,yes,78300,2,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-400 Commerical,,Dawlance DF-400 Commerical Stucco Deep Freezer,piece,,103000,18,yes,92700,0,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-400 EDS,,Dawlance DF-400 EDS Stucco Deep Freezer,piece,,80000,18,yes,72000,6,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-400 ES,,Dawlance DF-400 ES Stucco Deep Freezer,piece,,84500,18,yes,76000,6,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-400 Inverter,,Dawlance DF-400 Inverter Stucco Deep Freezer,piece,,93500,18,yes,84200,2,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-500 DD,,Dawlance DF-500 DD Stucco Deep Freezer,piece,,99000,18,yes,89100,2,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,DF-500 DD Inverter,,Dawlance DF-500 DD Inverter Stucco Deep Freezer,piece,,113000,18,yes,101700,6,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,VF 1035WB GD INV,,Dawlance VF 1035WB GD INV Vertical Freezer Deep Freezer,piece,,114500,18,yes,103000,,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Deep Freezer,Dawlance,VF-1035WB GD,,Dawlance VF-1035WB GD Vertical Freezer Deep Freezer,piece,,108500,18,yes,97600,0,1,yes,"DEMO price (company retail price, rounded)",deep freezer|D/F
+Dishwasher,Dawlance,DDW 1470 GB INV,,Dawlance DDW 1470 GB INV Dishwasher,piece,,200500,18,yes,180400,6,1,yes,"DEMO price (company retail price, rounded)",dishwasher
+Dishwasher,Dawlance,DDW 1471 I INV,,Dawlance DDW 1471 I INV Dishwasher,piece,,186000,18,yes,167400,,1,yes,"DEMO price (company retail price, rounded)",dishwasher
+Dishwasher,Dawlance,DDW 14952 S INV,,Dawlance DDW 14952 S INV Dishwasher,piece,,169500,18,yes,152600,7,1,yes,"DEMO price (company retail price, rounded)",dishwasher
+Dishwasher,Dawlance,DDW 868 CT B,,Dawlance DDW 868 CT B Dishwasher,piece,,94500,18,yes,85000,0,1,yes,"DEMO price (company retail price, rounded)",dishwasher
+Electric Fan,Gree,GFN-AC100MW,,Gree GFN-AC100MW Electric Fan,piece,,17000,25,yes,15300,6,2,no,"DEMO price (company retail price, rounded)",fan|pankha
+Electric Fan,Gree,GFN-AC101RW,,Gree GFN-AC101RW Electric Fan,piece,,22000,25,yes,19800,0,2,no,"DEMO price (company retail price, rounded)",fan|pankha
+Electric Fan,Gree,GFN-DC200RS,,Gree GFN-DC200RS Electric Fan,piece,,45000,25,yes,40500,5,2,no,"DEMO price (company retail price, rounded)",fan|pankha
+Hob,Dawlance,DHG 390 BN,,Dawlance DHG 390 BN Hob,piece,,51000,18,yes,45900,6,1,yes,"DEMO price (company retail price, rounded)",hob
+Hob,Dawlance,DHG 590 BI,,Dawlance DHG 590 BI Hob,piece,,71000,18,yes,63900,4,1,yes,"DEMO price (company retail price, rounded)",hob
+Hob,Dawlance,DHM 390 SN,,Dawlance DHM 390 SN Hob,piece,,53000,18,yes,47700,,1,yes,"DEMO price (company retail price, rounded)",hob
+Hob,Dawlance,DHM 590 SI,,Dawlance DHM 590 SI Hob,piece,,75000,18,yes,67500,3,1,yes,"DEMO price (company retail price, rounded)",hob
+Hood,Dawlance,DCB 7530 B,,Dawlance DCB 7530 B Hood,piece,,40000,18,yes,36000,0,1,yes,"DEMO price (company retail price, rounded)",hood
+Hood,Dawlance,DCT 9030 S,,Dawlance DCT 9030 S Hood,piece,,41000,18,yes,36900,3,1,yes,"DEMO price (company retail price, rounded)",hood
+LED TV,Dawlance,"Canvas X UHD Google TV 50""",,"Dawlance Canvas X UHD Google TV 50"" 50 inch LED TV",piece,,98000,18,yes,88200,0,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"Canvas X UHD Google TV 55""",,"Dawlance Canvas X UHD Google TV 55"" 55 inch LED TV",piece,,106500,18,yes,95800,3,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"Canvas X UHD Google TV 65""",,"Dawlance Canvas X UHD Google TV 65"" 65 inch LED TV",piece,,169000,18,yes,152100,6,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,Delta 55- QLED,,Dawlance Delta 55- QLED 55 inch LED TV,piece,,177000,18,yes,159300,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,Delta 65- QLED,,Dawlance Delta 65- QLED 65 inch LED TV,piece,,249500,18,yes,224600,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,Delta 75 SE - 4K UHD,,Dawlance Delta 75 SE - 4K UHD 75 inch LED TV,piece,,320000,18,yes,288000,3,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,Echo 65- OLED,,Dawlance Echo 65- OLED 65 inch LED TV,piece,,476000,18,yes,428400,3,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"Kore QLED FHD Google TV 40""",,"Dawlance Kore QLED FHD Google TV 40"" 40 inch LED TV",piece,,78500,18,yes,70600,5,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"Kore QLED FHD Google TV 43""",,"Dawlance Kore QLED FHD Google TV 43"" 43 inch LED TV",piece,,85500,18,yes,77000,5,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"Kore QLED HD Google TV 32""",,"Dawlance Kore QLED HD Google TV 32"" 32 inch LED TV",piece,,62000,18,yes,55800,2,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"PrisMAX+ G120Hz QLED Google TV 50""",,"Dawlance PrisMAX+ G120Hz QLED Google TV 50"" 50 inch LED TV",piece,,117000,18,yes,105300,6,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"PrisMAX+ G120Hz QLED Google TV 55""",,"Dawlance PrisMAX+ G120Hz QLED Google TV 55"" 55 inch LED TV",piece,,141000,18,yes,126900,7,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"PrisMAX+ G120Hz QLED Google TV 65""",,"Dawlance PrisMAX+ G120Hz QLED Google TV 65"" 65 inch LED TV",piece,,195500,18,yes,176000,3,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,Dawlance,"PrisMAX+ G120Hz QLED Google TV 75""",,"Dawlance PrisMAX+ G120Hz QLED Google TV 75"" 75 inch LED TV",piece,,287500,18,yes,258800,0,1,yes,"DEMO price (company retail price, rounded)",LED|TV|Dawlance LED
+LED TV,TCL,32S51K,,TCL 32S51K 2K QLED 32 inch LED TV,piece,,58000,18,yes,52200,7,1,yes,"DEMO price (company retail price, rounded)",LED|TV|32 inch LED|TCL LED
+LED TV,TCL,40S51K,,TCL 40S51K 2K QLED 40 inch LED TV,piece,,76000,18,yes,68400,0,1,yes,"DEMO price (company retail price, rounded)",LED|TV|40 inch LED|TCL LED
+LED TV,TCL,43P79L,,TCL 43P79L 4K QLED 43 inch LED TV,piece,,118000,18,yes,106200,,1,yes,"DEMO price (company retail price, rounded)",LED|TV|43 inch LED|TCL LED
+LED TV,TCL,43P7L,,TCL 43P7L 4K QLED 43 inch LED TV,piece,,120000,18,yes,108000,2,1,yes,"DEMO price (company retail price, rounded)",LED|TV|43 inch LED|TCL LED
+LED TV,TCL,43S51K,,TCL 43S51K 2K QLED 43 inch LED TV,piece,,85000,18,yes,76500,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|43 inch LED|TCL LED
+LED TV,TCL,43T69D,,TCL 43T69D 4K QLED 43 inch LED TV,piece,,112000,18,yes,100800,4,1,yes,"DEMO price (company retail price, rounded)",LED|TV|43 inch LED|TCL LED
+LED TV,TCL,43T6D,,TCL 43T6D 4K QLED 43 inch LED TV,piece,,109000,18,yes,98100,,1,yes,"DEMO price (company retail price, rounded)",LED|TV|43 inch LED|TCL LED
+LED TV,TCL,50P79L,,TCL 50P79L 4K QLED 50 inch LED TV,piece,,143000,18,yes,128700,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|50 inch LED|TCL LED
+LED TV,TCL,50P7L,,TCL 50P7L 4K QLED 50 inch LED TV,piece,,145000,18,yes,130500,0,1,yes,"DEMO price (company retail price, rounded)",LED|TV|50 inch LED|TCL LED
+LED TV,TCL,50S51K,,TCL 50S51K 2K QLED 50 inch LED TV,piece,,100000,18,yes,90000,6,1,yes,"DEMO price (company retail price, rounded)",LED|TV|50 inch LED|TCL LED
+LED TV,TCL,50T69D,,TCL 50T69D 4K QLED 50 inch LED TV,piece,,131500,18,yes,118400,6,1,yes,"DEMO price (company retail price, rounded)",LED|TV|50 inch LED|TCL LED
+LED TV,TCL,50T6D,,TCL 50T6D 4K QLED 50 inch LED TV,piece,,128000,18,yes,115200,0,1,yes,"DEMO price (company retail price, rounded)",LED|TV|50 inch LED|TCL LED
+LED TV,TCL,55P6L,,TCL 55P6L 4K UHD 55 inch LED TV,piece,,137000,18,yes,123300,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|55 inch LED|TCL LED
+LED TV,TCL,55P79L,,TCL 55P79L 4K QLED 55 inch LED TV,piece,,168500,18,yes,151600,0,1,yes,"DEMO price (company retail price, rounded)",LED|TV|55 inch LED|TCL LED
+LED TV,TCL,55P7L,,TCL 55P7L 4K QLED 55 inch LED TV,piece,,170000,18,yes,153000,3,1,yes,"DEMO price (company retail price, rounded)",LED|TV|55 inch LED|TCL LED
+LED TV,TCL,55T69D,,TCL 55T69D 4K QLED 55 inch LED TV,piece,,153000,18,yes,137700,2,1,yes,"DEMO price (company retail price, rounded)",LED|TV|55 inch LED|TCL LED
+LED TV,TCL,55T6D,,TCL 55T6D 4K QLED 55 inch LED TV,piece,,148000,18,yes,133200,2,1,yes,"DEMO price (company retail price, rounded)",LED|TV|55 inch LED|TCL LED
+LED TV,TCL,65P6L,,TCL 65P6L 4K UHD 65 inch LED TV,piece,,200000,18,yes,180000,6,1,yes,"DEMO price (company retail price, rounded)",LED|TV|65 inch LED|TCL LED
+LED TV,TCL,65P79L,,TCL 65P79L 4K QLED 65 inch LED TV,piece,,243000,18,yes,218700,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|65 inch LED|TCL LED
+LED TV,TCL,65P7L,,TCL 65P7L 4K QLED 65 inch LED TV,piece,,245000,18,yes,220500,4,1,yes,"DEMO price (company retail price, rounded)",LED|TV|65 inch LED|TCL LED
+LED TV,TCL,65T69D,,TCL 65T69D 4K QLED 65 inch LED TV,piece,,218000,18,yes,196200,,1,yes,"DEMO price (company retail price, rounded)",LED|TV|65 inch LED|TCL LED
+LED TV,TCL,65T6D,,TCL 65T6D 4K QLED 65 inch LED TV,piece,,213000,18,yes,191700,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|65 inch LED|TCL LED
+LED TV,TCL,75P6L,,TCL 75P6L 4K UHD 75 inch LED TV,piece,,289000,18,yes,260100,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|75 inch LED|TCL LED
+LED TV,TCL,75P79L,,TCL 75P79L 4K QLED 75 inch LED TV,piece,,352000,18,yes,316800,2,1,yes,"DEMO price (company retail price, rounded)",LED|TV|75 inch LED|TCL LED
+LED TV,TCL,75P7L,,TCL 75P7L 4K QLED 75 inch LED TV,piece,,352000,18,yes,316800,6,1,yes,"DEMO price (company retail price, rounded)",LED|TV|75 inch LED|TCL LED
+LED TV,TCL,75T69D,,TCL 75T69D 4K QLED 75 inch LED TV,piece,,316000,18,yes,284400,4,1,yes,"DEMO price (company retail price, rounded)",LED|TV|75 inch LED|TCL LED
+LED TV,TCL,75T6D,,TCL 75T6D 4K QLED 75 inch LED TV,piece,,306000,18,yes,275400,,1,yes,"DEMO price (company retail price, rounded)",LED|TV|75 inch LED|TCL LED
+LED TV,TCL,85P79L,,TCL 85P79L 4K QLED 85 inch LED TV,piece,,559000,18,yes,503100,1,1,yes,"DEMO price (company retail price, rounded)",LED|TV|85 inch LED|TCL LED
+LED TV,TCL,85P7L,,TCL 85P7L 4K QLED 85 inch LED TV,piece,,559000,18,yes,503100,2,1,yes,"DEMO price (company retail price, rounded)",LED|TV|85 inch LED|TCL LED
+Microwave Oven,Dawlance,DW 220 S,,Dawlance DW 220 S Microwave Oven,piece,,19000,18,yes,17100,3,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW 230 QB,,Dawlance DW 230 QB Microwave Oven,piece,,22000,18,yes,19800,5,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW 232 QB,,Dawlance DW 232 QB Microwave Oven,piece,,21000,18,yes,18900,,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW 395 HCG,,Dawlance DW 395 HCG Microwave Oven,piece,,30000,18,yes,27000,0,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW 530 AF,,Dawlance DW 530 AF Microwave Oven,piece,,44000,18,yes,39600,3,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW 560 INV,,Dawlance DW 560 INV Microwave Oven,piece,,59000,18,yes,53100,1,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-115 CHZP,,Dawlance DW-115 CHZP Microwave Oven,piece,,40500,18,yes,36400,1,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-128G,,Dawlance DW-128G Microwave Oven,piece,,35500,18,yes,32000,4,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-131HP,,Dawlance DW-131HP Microwave Oven,piece,,38000,18,yes,34200,4,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-132 S,,Dawlance DW-132 S Microwave Oven,piece,,33000,18,yes,29700,0,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-133 G,,Dawlance DW-133 G Microwave Oven,piece,,37500,18,yes,33800,7,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-136G,,Dawlance DW-136G Microwave Oven,piece,,36500,18,yes,32800,1,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-142HZP,,Dawlance DW-142HZP Microwave Oven,piece,,44500,18,yes,40000,2,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-162HZP,,Dawlance DW-162HZP Microwave Oven,piece,,47500,18,yes,42800,5,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-210 S PRO,,Dawlance DW-210 S PRO Microwave Oven,piece,,19500,18,yes,17600,6,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-210 SOLO WHITE,,Dawlance DW-210 SOLO WHITE Microwave Oven,piece,,19000,18,yes,17100,7,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-295,,Dawlance DW-295 Microwave Oven,piece,,21000,18,yes,18900,6,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-297 GSS,,Dawlance DW-297 GSS Microwave Oven,piece,,24500,18,yes,22000,5,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-299DS,,Dawlance DW-299DS Microwave Oven,piece,,26000,18,yes,23400,7,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-330DS,,Dawlance DW-330DS Microwave Oven,piece,,30500,18,yes,27400,3,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-374,,Dawlance DW-374 Microwave Oven,piece,,27500,18,yes,24800,7,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-393 GSS,,Dawlance DW-393 GSS Microwave Oven,piece,,32000,18,yes,28800,2,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-525AF,,Dawlance DW-525AF Microwave Oven,piece,,43000,18,yes,38700,6,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,DW-550 AF,,Dawlance DW-550 AF Microwave Oven,piece,,49500,18,yes,44600,4,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,MD 15,,Dawlance MD 15 Microwave Oven,piece,,17500,18,yes,15800,,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,MD 20 INV,,Dawlance MD 20 INV Microwave Oven,piece,,18500,18,yes,16600,0,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,MD-10,,Dawlance MD-10 Microwave Oven,piece,,18000,18,yes,16200,6,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,MD-4 N,,Dawlance MD-4 N Microwave Oven,piece,,18000,18,yes,16200,,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Microwave Oven,Dawlance,MD-7,,Dawlance MD-7 Microwave Oven,piece,,18000,18,yes,16200,7,1,yes,"DEMO price (company retail price, rounded)",microwave|oven
+Refrigerator,Dawlance,9101.0,,Dawlance 9101.0 Bedroom Refrigerator,piece,,47500,18,yes,42800,6,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9106.0,,Dawlance 9106.0 Bedroom Refrigerator,piece,,52500,18,yes,47200,2,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9140 Chrome Pro Inv,,Dawlance 9140 Chrome Pro Inv Refrigerator,piece,,70500,18,yes,63400,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9140 WB Avante GD,,Dawlance 9140 WB Avante GD Refrigerator,piece,,72000,18,yes,64800,2,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9140 WB Chrome FH,,Dawlance 9140 WB Chrome FH Refrigerator,piece,,67000,18,yes,60300,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9140 WB Chrome Pro,,Dawlance 9140 WB Chrome Pro Refrigerator,piece,,74500,18,yes,67000,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9140 WB E Chrome,,Dawlance 9140 WB E Chrome E-Chrome Refrigerator,piece,,61000,18,yes,54900,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9149 Chrome Pro Inv,,Dawlance 9149 Chrome Pro Inv Refrigerator,piece,,78500,18,yes,70600,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9149 WB Avante GD,,Dawlance 9149 WB Avante GD Refrigerator,piece,,77500,18,yes,69800,2,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9149 WB Chrome FH,,Dawlance 9149 WB Chrome FH Refrigerator,piece,,72000,18,yes,64800,0,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9149 WB Chrome Pro,,Dawlance 9149 WB Chrome Pro Refrigerator,piece,,78500,18,yes,70600,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9149 WB E Chrome,,Dawlance 9149 WB E Chrome E-Chrome Refrigerator,piece,,68500,18,yes,61600,6,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9160 WB Avante GD,,Dawlance 9160 WB Avante GD Refrigerator,piece,,83500,18,yes,75200,2,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9160 WB Avante+ GD INV,,Dawlance 9160 WB Avante+ GD INV Refrigerator,piece,,88500,18,yes,79600,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9160 WB Chrome FH,,Dawlance 9160 WB Chrome FH Refrigerator,piece,,81000,18,yes,72900,0,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9160 WB Chrome Pro,,Dawlance 9160 WB Chrome Pro Refrigerator,piece,,86500,18,yes,77800,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9160LF IceMax Midnight Blue,,Dawlance 9160LF IceMax Midnight Blue Ice Max Refrigerator,piece,,84500,18,yes,76000,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9169 WB Avante GD,,Dawlance 9169 WB Avante GD Refrigerator,piece,,90500,18,yes,81400,2,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9169 WB Avante+ GD INV,,Dawlance 9169 WB Avante+ GD INV Refrigerator,piece,,94500,18,yes,85000,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9169 WB Chrome FH,,Dawlance 9169 WB Chrome FH Refrigerator,piece,,87000,18,yes,78300,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9169 WB Chrome Pro,,Dawlance 9169 WB Chrome Pro Refrigerator,piece,,88000,18,yes,79200,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9169WB IceMax Midnight Blue,,Dawlance 9169WB IceMax Midnight Blue Ice Max Refrigerator,piece,,89000,18,yes,80100,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173 Acce,,Dawlance 9173 Acce Refrigerator,piece,,93500,18,yes,84200,7,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173 WB Avante GD,,Dawlance 9173 WB Avante GD Refrigerator,piece,,96500,18,yes,86800,7,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173 WB Avante+ GD INV,,Dawlance 9173 WB Avante+ GD INV Refrigerator,piece,,101500,18,yes,91400,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173 WB Chrome FH,,Dawlance 9173 WB Chrome FH Refrigerator,piece,,89000,18,yes,80100,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173 WB Chrome Pro,,Dawlance 9173 WB Chrome Pro Refrigerator,piece,,92500,18,yes,83200,7,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173 WB E Chrome,,Dawlance 9173 WB E Chrome E-Chrome Refrigerator,piece,,86000,18,yes,77400,7,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173WB Acce Pro,,Dawlance 9173WB Acce Pro Refrigerator,piece,,98000,18,yes,88200,6,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173WB DigitalPro Magnetic Red,,Dawlance 9173WB DigitalPro Magnetic Red Digital Pro Refrigerator,piece,,103500,18,yes,93200,6,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9173WB IceMax Midnight Blue,,Dawlance 9173WB IceMax Midnight Blue Ice Max Refrigerator,piece,,96000,18,yes,86400,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178 Acce,,Dawlance 9178 Acce Refrigerator,piece,,98500,18,yes,88600,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178 WB Avante GD,,Dawlance 9178 WB Avante GD Refrigerator,piece,,102000,18,yes,91800,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178 WB Avante+ GD INV,,Dawlance 9178 WB Avante+ GD INV Refrigerator,piece,,109000,18,yes,98100,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178 WB Chrome FH,,Dawlance 9178 WB Chrome FH Refrigerator,piece,,94000,18,yes,84600,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178 WB Chrome Pro,,Dawlance 9178 WB Chrome Pro Refrigerator,piece,,97500,18,yes,87800,6,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178 WB E Chrome,,Dawlance 9178 WB E Chrome E-Chrome Refrigerator,piece,,91000,18,yes,81900,3,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178LF Acce Pro,,Dawlance 9178LF Acce Pro Refrigerator,piece,,103000,18,yes,92700,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178LF DigitalPro Magnetic Red,,Dawlance 9178LF DigitalPro Magnetic Red Digital Pro Refrigerator,piece,,107000,18,yes,96300,7,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9178LF IceMax Midnight Blue,,Dawlance 9178LF IceMax Midnight Blue Ice Max Refrigerator,piece,,101000,18,yes,90900,3,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9191 Acce,,Dawlance 9191 Acce Refrigerator,piece,,103500,18,yes,93200,0,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9191 WB Avante GD,,Dawlance 9191 WB Avante GD Refrigerator,piece,,107500,18,yes,96800,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9191 WB Avante+ GD INV,,Dawlance 9191 WB Avante+ GD INV Refrigerator,piece,,114000,18,yes,102600,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9191 WB Chrome FH,,Dawlance 9191 WB Chrome FH Refrigerator,piece,,99000,18,yes,89100,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9191 WB Chrome Pro,,Dawlance 9191 WB Chrome Pro Refrigerator,piece,,102500,18,yes,92200,7,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9191WB Acce Pro,,Dawlance 9191WB Acce Pro Refrigerator,piece,,109000,18,yes,98100,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9191WB DigitalPro Magnetic Red,,Dawlance 9191WB DigitalPro Magnetic Red Digital Pro Refrigerator,piece,,112500,18,yes,101200,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9193 Acce,,Dawlance 9193 Acce Refrigerator,piece,,109000,18,yes,98100,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9193 Acce Pro,,Dawlance 9193 Acce Pro Refrigerator,piece,,114000,18,yes,102600,0,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9193 WB Avante GD,,Dawlance 9193 WB Avante GD Refrigerator,piece,,113000,18,yes,101700,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9193 WB Avante+ GD INV,,Dawlance 9193 WB Avante+ GD INV Refrigerator,piece,,119500,18,yes,107600,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9193 WB Chrome FH,,Dawlance 9193 WB Chrome FH Refrigerator,piece,,108500,18,yes,97600,2,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9193 WB Chrome Pro,,Dawlance 9193 WB Chrome Pro Refrigerator,piece,,111000,18,yes,99900,0,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,9193LF DigitalPro Magnetic Red,,Dawlance 9193LF DigitalPro Magnetic Red Digital Pro Refrigerator,piece,,118500,18,yes,106600,2,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,91999 Acce,,Dawlance 91999 Acce Refrigerator,piece,,116000,18,yes,104400,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,91999 Acce Pro,,Dawlance 91999 Acce Pro Refrigerator,piece,,123000,18,yes,110700,6,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,91999 Avante GD,,Dawlance 91999 Avante GD Refrigerator,piece,,122000,18,yes,109800,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,91999 Avante+ GD INV,,Dawlance 91999 Avante+ GD INV Refrigerator,piece,,130500,18,yes,117400,2,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,91999 Chrome FH,,Dawlance 91999 Chrome FH Refrigerator,piece,,113000,18,yes,101700,6,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,91999 DigitalPro Magnetic Red,,Dawlance 91999 DigitalPro Magnetic Red Digital Pro Refrigerator,piece,,127500,18,yes,114800,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,91999 WB Chrome Pro,,Dawlance 91999 WB Chrome Pro Refrigerator,piece,,121000,18,yes,108900,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DFD 900 GD,,Dawlance DFD 900 GD Side-by-side / multi-door Refrigerator,piece,,255500,18,yes,230000,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DMB 4467 Mini-Bar,,Dawlance DMB 4467 Mini-Bar Bedroom Refrigerator,piece,,40000,18,yes,36000,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DMD 7950 INV GD,,Dawlance DMD 7950 INV GD Side-by-side / multi-door Refrigerator,piece,,281000,18,yes,252900,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DMD 7950 INV INOX,,Dawlance DMD 7950 INV INOX Side-by-side / multi-door Refrigerator,piece,,256000,18,yes,230400,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DMD 9060 INV GD,,Dawlance DMD 9060 INV GD Side-by-side / multi-door Refrigerator,piece,,341000,18,yes,306900,0,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DMD 9060 INV INOX,,Dawlance DMD 9060 INV INOX Side-by-side / multi-door Refrigerator,piece,,325000,18,yes,292500,,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DSD 4890,,Dawlance DSD 4890 Bedroom Refrigerator,piece,,48000,18,yes,43200,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DSS-9055 INV GD,,Dawlance DSS-9055 INV GD Side-by-side / multi-door Refrigerator,piece,,268000,18,yes,241200,0,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DSS-9055 INV INOX,,Dawlance DSS-9055 INV INOX Side-by-side / multi-door Refrigerator,piece,,251000,18,yes,225900,1,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DTM 7650 INV GD IoT,,Dawlance DTM 7650 INV GD IoT Side-by-side / multi-door Refrigerator,piece,,204500,18,yes,184000,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DTM 7650 Inv Inox,,Dawlance DTM 7650 Inv Inox Side-by-side / multi-door Refrigerator,piece,,194000,18,yes,174600,4,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Refrigerator,Dawlance,DTM 8365 INV INOX,,Dawlance DTM 8365 INV INOX Side-by-side / multi-door Refrigerator,piece,,286000,18,yes,257400,5,1,yes,"DEMO price (company retail price, rounded)",fridge|Dawlance fridge
+Room Heater,Gree,GEH-800 B/G,,Gree GEH-800 B/G Electric Heaters Room Heater,piece,,9900,18,yes,8900,8,2,no,"DEMO price (company retail price, rounded)",heater
+Room Heater,Gree,GEH18-2500C,,Gree GEH18-2500C Electric oil heater Room Heater,piece,,30000,25,yes,27000,0,2,no,"DEMO price (company retail price, rounded)",heater|oil heater
+Room Heater,Gree,GEH22-2500G,,Gree GEH22-2500G Electric oil heater Room Heater,piece,,33000,25,yes,29700,0,2,no,"DEMO price (company retail price, rounded)",heater|oil heater
+Room Heater,Super Asia,HH-1040,,Super Asia HH-1040 Halogen heater Room Heater,piece,,12500,18,yes,11200,5,2,no,"DEMO price (company retail price, rounded)",heater|halogen heater
+Room Heater,Super Asia,HH-1045,,Super Asia HH-1045 Halogen heater Room Heater,piece,,13500,18,yes,12200,,2,no,"DEMO price (company retail price, rounded)",heater|halogen heater
+Room Heater,Super Asia,HH-1050,,Super Asia HH-1050 Halogen heater Room Heater,piece,,15000,18,yes,13500,,2,no,"DEMO price (company retail price, rounded)",heater|halogen heater
+Small Appliance,Dawlance,DWAF 3374 B,,Dawlance DWAF 3374 B Air Fryer Small Appliance,piece,,46000,18,yes,41400,,2,no,"DEMO price (company retail price, rounded)",air fryer
+Small Appliance,Dawlance,DWAF 6321 L,,Dawlance DWAF 6321 L Air Fryer Small Appliance,piece,,27000,18,yes,24300,5,2,no,"DEMO price (company retail price, rounded)",air fryer
+Small Appliance,Dawlance,DWAF 6322 D,,Dawlance DWAF 6322 D Air Fryer Small Appliance,piece,,36500,18,yes,32800,2,2,no,"DEMO price (company retail price, rounded)",air fryer
+Small Appliance,Dawlance,DWAP-400 FS,,Dawlance DWAP-400 FS Small Appliance,piece,,33500,18,yes,30200,6,2,no,"DEMO price (company retail price, rounded)",
+Small Appliance,Dawlance,DWCM 5304,,Dawlance DWCM 5304 Coffee Maker Small Appliance,piece,,67500,18,yes,60800,3,2,no,"DEMO price (company retail price, rounded)",coffee maker
+Small Appliance,Dawlance,DWDI 1020 Black & White,,Dawlance DWDI 1020 Black & White Dry Iron Small Appliance,piece,,8900,18,yes,8000,4,2,no,"DEMO price (company retail price, rounded)",dry iron
+Small Appliance,Dawlance,DWEK 4215 White,,Dawlance DWEK 4215 White Electric Kettle Small Appliance,piece,,10000,18,yes,9000,6,2,no,"DEMO price (company retail price, rounded)",electric kettle
+Small Appliance,Dawlance,DWEK-7100,,Dawlance DWEK-7100 Electric Kettle Small Appliance,piece,,8900,18,yes,8000,3,2,no,"DEMO price (company retail price, rounded)",electric kettle
+Small Appliance,Dawlance,DWEK-7200,,Dawlance DWEK-7200 Electric Kettle Small Appliance,piece,,10000,18,yes,9000,3,2,no,"DEMO price (company retail price, rounded)",electric kettle
+Small Appliance,Dawlance,DWFP 8270 B,,Dawlance DWFP 8270 B Food Processor Small Appliance,piece,,19500,18,yes,17600,3,2,no,"DEMO price (company retail price, rounded)",food processor
+Small Appliance,Dawlance,DWFP-5240 W,,Dawlance DWFP-5240 W Food Processor Small Appliance,piece,,15500,18,yes,14000,8,2,no,"DEMO price (company retail price, rounded)",food processor
+Small Appliance,Dawlance,DWGS-2316,,Dawlance DWGS-2316 Garment Steamer Small Appliance,piece,,15500,18,yes,14000,,2,no,"DEMO price (company retail price, rounded)",garment steamer
+Small Appliance,Dawlance,DWHB 81762 BX,,Dawlance DWHB 81762 BX Hand Blender Small Appliance,piece,,22500,18,yes,20200,7,2,no,"DEMO price (company retail price, rounded)",hand blender
+Small Appliance,Dawlance,DWHD 7082,,Dawlance DWHD 7082 Hair Dryer Small Appliance,piece,,9400,18,yes,8500,5,2,no,"DEMO price (company retail price, rounded)",hair dryer
+Small Appliance,Dawlance,DWHJ 4002 B,,Dawlance DWHJ 4002 B Hard Juicer Small Appliance,piece,,14500,18,yes,13000,4,2,no,"DEMO price (company retail price, rounded)",hard juicer
+Small Appliance,Dawlance,DWHJ 8002 I,,Dawlance DWHJ 8002 I Hard Juicer Small Appliance,piece,,20500,18,yes,18400,1,2,no,"DEMO price (company retail price, rounded)",hard juicer
+Small Appliance,Dawlance,DWHP 3021,,Dawlance DWHP 3021 Hot Plate Small Appliance,piece,,13000,18,yes,11700,,2,no,"DEMO price (company retail price, rounded)",hot plate
+Small Appliance,Dawlance,DWHS 7033,,Dawlance DWHS 7033 Hair Straightener Small Appliance,piece,,10500,18,yes,9400,5,2,no,"DEMO price (company retail price, rounded)",hair straightener
+Small Appliance,Dawlance,DWMC 5511,,Dawlance DWMC 5511 Small Appliance,piece,,58500,18,yes,52600,2,2,no,"DEMO price (company retail price, rounded)",
+Small Appliance,Dawlance,DWSI 2322 CX,,Dawlance DWSI 2322 CX Steam Iron Small Appliance,piece,,9500,18,yes,8600,3,2,no,"DEMO price (company retail price, rounded)",steam iron
+Small Appliance,Dawlance,DWSI 3122,,Dawlance DWSI 3122 Steam Iron Small Appliance,piece,,12500,18,yes,11200,7,2,no,"DEMO price (company retail price, rounded)",steam iron
+Small Appliance,Dawlance,DWSI 3122 T,,Dawlance DWSI 3122 T Steam Iron Small Appliance,piece,,11000,18,yes,9900,1,2,no,"DEMO price (company retail price, rounded)",steam iron
+Small Appliance,Dawlance,DWT 4220 W,,Dawlance DWT 4220 W Toaster Small Appliance,piece,,9900,18,yes,8900,,2,no,"DEMO price (company retail price, rounded)",toaster
+Small Appliance,Dawlance,DWTB-520 B,,Dawlance DWTB-520 B Table Blender Small Appliance,piece,,13500,18,yes,12200,7,2,no,"DEMO price (company retail price, rounded)",table blender
+Small Appliance,Dawlance,DWTB-620 I,,Dawlance DWTB-620 I Table Blender Small Appliance,piece,,16000,18,yes,14400,0,2,no,"DEMO price (company retail price, rounded)",table blender
+Small Appliance,Dawlance,DWVC 70322 WI,,Dawlance DWVC 70322 WI Vacuum Cleaner Small Appliance,piece,,40500,18,yes,36400,7,2,no,"DEMO price (company retail price, rounded)",vacuum cleaner
+Washing Machine,Dawlance,AWM 1167 FLP,,Dawlance AWM 1167 FLP Automatic Washing Machine,piece,,70500,18,yes,63400,1,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DS 6080 C Spinner Clear Lid (Black/Grey),,Dawlance DS 6080 C Spinner Clear Lid (Black/Grey) Washing Machine,piece,,21000,18,yes,18900,1,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Dawlance,DS 9000 Spinner Grey Black,,Dawlance DS 9000 Spinner Grey Black Washing Machine,piece,,28500,18,yes,25600,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Dawlance,DW 10090 BLACK OPAQUE LID Twin Tub,,Dawlance DW 10090 BLACK OPAQUE LID Twin Tub Washing Machine,piece,,37500,18,yes,33800,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 10095 GB Twin Tub Black Lid,,Dawlance DW 10095 GB Twin Tub Black Lid Washing Machine,piece,,32500,18,yes,29200,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 10115 C Washer Clear Lid,,Dawlance DW 10115 C Washer Clear Lid Semi-automatic / washer Washing Machine,piece,,27000,18,yes,24300,2,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 10115 Washer Black Opaque Lid,,Dawlance DW 10115 Washer Black Opaque Lid Semi-automatic / washer Washing Machine,piece,,26000,18,yes,23400,2,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 10600 C FL,,Dawlance DW 10600 C FL Semi-automatic / washer Washing Machine,piece,,52000,18,yes,46800,0,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 11095 C Twin Tub Clear lid,,Dawlance DW 11095 C Twin Tub Clear lid Washing Machine,piece,,44500,18,yes,40000,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 11100 C Twin Tub Clear Lid,,Dawlance DW 11100 C Twin Tub Clear Lid Washing Machine,piece,,43000,18,yes,38700,6,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 14145 BG WASHER GLASS LID,,Dawlance DW 14145 BG WASHER GLASS LID Semi-automatic / washer Washing Machine,piece,,35500,18,yes,32000,2,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 14145 C WASHER CLEAR LID,,Dawlance DW 14145 C WASHER CLEAR LID Semi-automatic / washer Washing Machine,piece,,33500,18,yes,30200,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 14150 WASHER BLACK OPAQUE LID,,Dawlance DW 14150 WASHER BLACK OPAQUE LID Semi-automatic / washer Washing Machine,piece,,33000,18,yes,29700,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 15135 C TWIN TUB CLEAR LID,,Dawlance DW 15135 C TWIN TUB CLEAR LID Semi-automatic / washer Washing Machine,piece,,51000,18,yes,45900,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 15140 C TWIN TUB CLEAR LID,,Dawlance DW 15140 C TWIN TUB CLEAR LID Semi-automatic / washer Washing Machine,piece,,52000,18,yes,46800,2,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 15140 TWIN TUB BLACK OPAQUE LID,,Dawlance DW 15140 TWIN TUB BLACK OPAQUE LID Semi-automatic / washer Washing Machine,piece,,50000,18,yes,45000,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 6000,,Dawlance DW 6000 Semi-automatic / washer Washing Machine,piece,,21000,18,yes,18900,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 7200 C FL,,Dawlance DW 7200 C FL Semi-automatic / washer Washing Machine,piece,,27500,18,yes,24800,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 80085 OPAQUE LID,,Dawlance DW 80085 OPAQUE LID Semi-automatic / washer Washing Machine,piece,,21000,18,yes,18900,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 90080 Twin Tub Black Opaque Lid,,Dawlance DW 90080 Twin Tub Black Opaque Lid Washing Machine,piece,,37000,18,yes,33300,7,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW 90100 W Washer,,Dawlance DW 90100 W Washer Semi-automatic / washer Washing Machine,piece,,25500,18,yes,23000,7,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW-10500 Advanco,,Dawlance DW-10500 Advanco Semi-automatic / washer Washing Machine,piece,,51500,18,yes,46400,,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW-10600 W FL,,Dawlance DW-10600 W FL Semi-automatic / washer Washing Machine,piece,,50000,18,yes,45000,5,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DW-7500 Advanco,,Dawlance DW-7500 Advanco Semi-automatic / washer Washing Machine,piece,,44500,18,yes,40000,,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Dawlance,DWD 107-1414 MG INV,,Dawlance DWD 107-1414 MG INV Automatic Washing Machine,piece,,161000,18,yes,144900,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWF 105-1415 MG INV,,Dawlance DWF 105-1415 MG INV Automatic Washing Machine,piece,,146000,18,yes,131400,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWF 7310 INV Manhattan Grey,,Dawlance DWF 7310 INV Manhattan Grey Automatic Washing Machine,piece,,131500,18,yes,118400,6,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWF 85-1214 MG INV,,Dawlance DWF 85-1214 MG INV Automatic Washing Machine,piece,,136000,18,yes,122400,5,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWF 95-1415 MG INV,,Dawlance DWF 95-1415 MG INV Automatic Washing Machine,piece,,141000,18,yes,126900,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 1006 Mystic Grey,,Dawlance DWT 1006 Mystic Grey Automatic Washing Machine,piece,,91000,18,yes,81900,0,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 1016 DDM INV PRIMA,,Dawlance DWT 1016 DDM INV PRIMA Automatic Washing Machine,piece,,107500,18,yes,96800,5,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 1165 PL,,Dawlance DWT 1165 PL Automatic Washing Machine,piece,,89000,18,yes,80100,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 1166 ADS+,,Dawlance DWT 1166 ADS+ Automatic Washing Machine,piece,,101000,18,yes,90900,2,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 1167 FLT,,Dawlance DWT 1167 FLT Automatic Washing Machine,piece,,75000,18,yes,67500,6,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 14470 ES,,Dawlance DWT 14470 ES Automatic Washing Machine,piece,,99500,18,yes,89600,0,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 1470 PL,,Dawlance DWT 1470 PL Automatic Washing Machine,piece,,103500,18,yes,93200,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 1580 INV C Glow,,Dawlance DWT 1580 INV C Glow Automatic Washing Machine,piece,,133500,18,yes,120200,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 1776 FLT,,Dawlance DWT 1776 FLT Automatic Washing Machine,piece,,129500,18,yes,116600,,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 260 C LVS+,,Dawlance DWT 260 C LVS+ Automatic Washing Machine,piece,,84500,18,yes,76000,7,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 270 C LVS+,,Dawlance DWT 270 C LVS+ Automatic Washing Machine,piece,,100000,18,yes,90000,0,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 9540,,Dawlance DWT 9540 Automatic Washing Machine,piece,,66000,18,yes,59400,0,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT 9560,,Dawlance DWT 9560 Automatic Washing Machine,piece,,78000,18,yes,70200,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT-11467 ES,,Dawlance DWT-11467 ES Automatic Washing Machine,piece,,75500,18,yes,68000,0,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT-1471 FLP,,Dawlance DWT-1471 FLP Automatic Washing Machine,piece,,81000,18,yes,72900,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT-14711 FLT,,Dawlance DWT-14711 FLT Automatic Washing Machine,piece,,85500,18,yes,77000,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT-1775,,Dawlance DWT-1775 Automatic Washing Machine,piece,,140500,18,yes,126400,5,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Dawlance,DWT-9057 EZ,,Dawlance DWT-9057 EZ Automatic Washing Machine,piece,,52500,18,yes,47200,2,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,EcoStar,EW-F1202DC,,EcoStar EW-F1202DC Fully automatic (top load) 12 kg Washing Machine,piece,,76000,18,yes,68400,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,EcoStar,EW-F1204DC,,EcoStar EW-F1204DC Fully automatic (top load) 12 kg Washing Machine,piece,,81000,18,yes,72900,3,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,EcoStar,EW-F9502DC,,EcoStar EW-F9502DC Fully automatic (top load) 9.5 kg Washing Machine,piece,,66500,18,yes,59800,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,EcoStar,EW-F9504DC,,EcoStar EW-F9504DC Fully automatic (top load) 9.5 kg Washing Machine,piece,,70500,18,yes,63400,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,EcoStar,EW-S1001WG,,EcoStar EW-S1001WG Spinner 10 kg Washing Machine,piece,,26500,18,yes,23800,,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,EcoStar,EW-T1002JB,,"EcoStar EW-T1002JB Twin tub, glass lid (semi automatic) 10 kg Washing Machine",piece,,39500,18,yes,35600,6,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,EcoStar,EW-T1004MG,,"EcoStar EW-T1004MG Twin tub, glass lid (semi automatic) 10 kg Washing Machine",piece,,39500,18,yes,35600,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,EcoStar,EW-W1001GW,,EcoStar EW-W1001GW Single washer 10 kg Washing Machine,piece,,28000,18,yes,25200,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,EcoStar,EW-W1201GW,,EcoStar EW-W1201GW Single washer 12 kg Washing Machine,piece,,31500,18,yes,28400,7,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-110,,Super Asia SA-110 Baby Wash 1 kg Washing Machine,piece,,9500,18,yes,8600,,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-210,,Super Asia SA-210 Quick Wash 3 kg Washing Machine,piece,,15000,18,yes,13500,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-218,,Super Asia SA-218 Saver Wash 5 kg Washing Machine,piece,,19000,18,yes,17100,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-240,Crystal - Shower Wash,Super Asia SA-240 Crystal - Shower Wash 10 kg Washing Machine,piece,,29500,18,yes,26600,0,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-240,Excel,Super Asia SA-240 Excel 8 kg Washing Machine,piece,,23000,18,yes,20700,6,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-240,Shower Wash,Super Asia SA-240 Shower Wash 10 kg Washing Machine,piece,,28500,18,yes,25600,4,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-241,,Super Asia SA-241 Twin tub - Smart Wash 7 kg Washing Machine,piece,,32500,18,yes,29200,6,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-242,,Super Asia SA-242 Twin tub - Clean Wash 8 kg Washing Machine,piece,,36500,18,yes,32800,6,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-244,,Super Asia SA-244 Twin tub - Super Style 7 kg Washing Machine,piece,,37000,18,yes,33300,0,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-245,,Super Asia SA-245 Twin tub - Easy Wash 8 kg Washing Machine,piece,,37500,18,yes,33800,6,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-255,,Super Asia SA-255 Rapid Wash 8 kg Washing Machine,piece,,22000,18,yes,19800,3,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-260,,Super Asia SA-260 Hi Wash 10 kg Washing Machine,piece,,23000,18,yes,20700,2,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-261,,Super Asia SA-261 New arrival - Perfect Wash 11 kg Washing Machine,piece,,26000,18,yes,23400,0,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-262,,Super Asia SA-262 New arrival - Digi Wash 11 kg Washing Machine,piece,,30000,18,yes,27000,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-270,Crystal - Fast Wash,Super Asia SA-270 Crystal - Fast Wash 10 kg Washing Machine,piece,,24500,18,yes,22000,3,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-270,Fast Wash,Super Asia SA-270 Fast Wash 10 kg Washing Machine,piece,,24000,18,yes,21600,2,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-272,Crystal - Fast Wash Plus,Super Asia SA-272 Crystal - Fast Wash Plus 10 kg Washing Machine,piece,,24500,18,yes,22000,6,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-272,Fast Wash Plus,Super Asia SA-272 Fast Wash Plus 10 kg Washing Machine,piece,,23500,18,yes,21200,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-280,Crystal twin tub - Grand Wash,Super Asia SA-280 Crystal twin tub - Grand Wash 10 kg Washing Machine,piece,,41000,18,yes,36900,,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-280,Twin tub - Grand Wash,Super Asia SA-280 Twin tub - Grand Wash 10 kg Washing Machine,piece,,40500,18,yes,36400,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-280G,,"Super Asia SA-280G Twin tub - Grand Wash, glass top 10 kg Washing Machine",piece,,42000,18,yes,37800,,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-290,,Super Asia SA-290 Big Wash 15 kg Washing Machine,piece,,29500,18,yes,26600,3,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-777,,Super Asia SA-777 Jumbo Wash 20 kg Washing Machine,piece,,100000,18,yes,90000,2,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SA-809G,Black,"Super Asia SA-809G Fully automatic, top load 9 kg Black Washing Machine",piece,Black,62500,18,yes,56200,5,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-809G,White / Graphite,"Super Asia SA-809G Fully automatic, top load 9 kg White / Graphite Washing Machine",piece,White / Graphite,60000,18,yes,54000,5,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-809P,Black,"Super Asia SA-809P Fully automatic, top load 9 kg Black Washing Machine",piece,Black,60500,18,yes,54400,5,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-809P,White / Grey,"Super Asia SA-809P Fully automatic, top load 9 kg White / Grey Washing Machine",piece,White / Grey,58000,18,yes,52200,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-812,Black,"Super Asia SA-812 Fully automatic, top load 12 kg Black Washing Machine",piece,Black,87500,18,yes,78800,0,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-812,White / Graphite,"Super Asia SA-812 Fully automatic, top load 12 kg White / Graphite Washing Machine",piece,White / Graphite,83500,18,yes,75200,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-812i,Black,"Super Asia SA-812i Fully automatic, top load 12 kg Black Washing Machine",piece,Black,94500,18,yes,85000,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-812i,White / Graphite,"Super Asia SA-812i Fully automatic, top load 12 kg White / Graphite Washing Machine",piece,White / Graphite,91500,18,yes,82400,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-814,Black,"Super Asia SA-814 Fully automatic, top load 14 kg Black Washing Machine",piece,Black,92500,18,yes,83200,5,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-814,White / Graphite,"Super Asia SA-814 Fully automatic, top load 14 kg White / Graphite Washing Machine",piece,White / Graphite,88500,18,yes,79600,,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-814i,Black,"Super Asia SA-814i Fully automatic, top load 14 kg Black Washing Machine",piece,Black,99500,18,yes,89600,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-814i,White / Graphite,"Super Asia SA-814i Fully automatic, top load 14 kg White / Graphite Washing Machine",piece,White / Graphite,96500,18,yes,86800,7,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-912i,Black,"Super Asia SA-912i Fully automatic, top load 12 kg Black Washing Machine",piece,Black,100000,18,yes,90000,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-912i,White / Graphite,"Super Asia SA-912i Fully automatic, top load 12 kg White / Graphite Washing Machine",piece,White / Graphite,95000,18,yes,85500,7,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-914i,Black,"Super Asia SA-914i Fully automatic, top load 14 kg Black Washing Machine",piece,Black,105000,18,yes,94500,,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SA-914i,White / Graphite,"Super Asia SA-914i Fully automatic, top load 14 kg White / Graphite Washing Machine",piece,White / Graphite,100000,18,yes,90000,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|automatic
+Washing Machine,Super Asia,SAP-315,,Super Asia SAP-315 Ideal Comfort 7 kg Washing Machine,piece,,31500,18,yes,28400,2,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SAP-320,,Super Asia SAP-320 Wash Thrill 7 kg Washing Machine,piece,,32500,18,yes,29200,7,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SAP-400,,Super Asia SAP-400 Super Family Wash 10 kg Washing Machine,piece,,35000,18,yes,31500,,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SAS-15,,Super Asia SAS-15 Steel Body 7 kg Washing Machine,piece,,33000,18,yes,29700,1,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SAS-20,,Super Asia SAS-20 Steel Body 7 kg Washing Machine,piece,,34500,18,yes,31000,7,1,yes,"DEMO price (company retail price, rounded)",washing machine
+Washing Machine,Super Asia,SD-525,Crystal - Quick Spin,Super Asia SD-525 Crystal - Quick Spin 5 kg Washing Machine,piece,,20000,18,yes,18000,1,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-525,Quick Spin,Super Asia SD-525 Quick Spin 5 kg Washing Machine,piece,,19000,18,yes,17100,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-540,Crystal - Shower Spin,Super Asia SD-540 Crystal - Shower Spin 10 kg Washing Machine,piece,,29000,18,yes,26100,6,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-540,Shower Spin,Super Asia SD-540 Shower Spin 10 kg Washing Machine,piece,,28000,18,yes,25200,,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-550,,Super Asia SD-550 Easy Spin 10 kg Washing Machine,piece,,22000,18,yes,19800,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-561,,Super Asia SD-561 New arrival - Perfect Spin 10 kg Washing Machine,piece,,26000,18,yes,23400,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-562,,Super Asia SD-562 New arrival - Digi Spin 10 kg Washing Machine,piece,,30000,18,yes,27000,4,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-570,Crystal - Fast Spin,Super Asia SD-570 Crystal - Fast Spin 10 kg Washing Machine,piece,,24500,18,yes,22000,2,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-570,Fast Spin,Super Asia SD-570 Fast Spin 10 kg Washing Machine,piece,,24000,18,yes,21600,2,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-572,Crystal - Fast Spin Plus,Super Asia SD-572 Crystal - Fast Spin Plus 10 kg Washing Machine,piece,,24500,18,yes,22000,7,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SD-572,Fast Spin Plus,Super Asia SD-572 Fast Spin Plus 10 kg Washing Machine,piece,,23500,18,yes,21200,,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SDM-620,,Super Asia SDM-620 Ideal Spin 7 kg Washing Machine,piece,,24000,18,yes,21600,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SDS-520,,Super Asia SDS-520 Steel Body 7 kg Washing Machine,piece,,25500,18,yes,23000,3,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Washing Machine,Super Asia,SSD-666,,Super Asia SSD-666 Jet Spin 10 kg Washing Machine,piece,,22000,18,yes,19800,1,1,yes,"DEMO price (company retail price, rounded)",washing machine|spinner|dryer
+Water Dispenser,Dawlance,DBD-1034 Bottom Load,,Dawlance DBD-1034 Bottom Load Water Dispenser,piece,,47500,18,yes,42800,1,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,Dawlance,DBD-1035 Glass Door,,Dawlance DBD-1035 Glass Door Water Dispenser,piece,,54000,18,yes,48600,1,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,Dawlance,WD 1051 GD,,Dawlance WD 1051 GD Water Dispenser,piece,,50000,18,yes,45000,4,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,Dawlance,WD 1060,,Dawlance WD 1060 Water Dispenser,piece,,47000,18,yes,42300,4,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,Dawlance,WD 1060 White,,Dawlance WD 1060 White Water Dispenser,piece,,43500,18,yes,39200,4,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,Dawlance,WD- 1051 CN GREY,,Dawlance WD- 1051 CN GREY Water Dispenser,piece,,42000,18,yes,37800,,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,Dawlance,WD- 1051 HC WHITE,,Dawlance WD- 1051 HC WHITE Water Dispenser,piece,,45000,18,yes,40500,6,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,Dawlance,WD-1051 CLOUD WHITE,,Dawlance WD-1051 CLOUD WHITE Water Dispenser,piece,,51000,18,yes,45900,1,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,EcoStar,WD-300/301,,EcoStar WD-300/301 Water Dispenser,piece,,33500,18,yes,30200,0,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,EcoStar,WD-300F,,EcoStar WD-300F Water Dispenser,piece,,35500,18,yes,32000,0,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,EcoStar,WD-300FS,,EcoStar WD-300FS Water Dispenser,piece,,34000,18,yes,30600,1,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,EcoStar,WD-302F,,EcoStar WD-302F Water Dispenser,piece,,36500,18,yes,32800,7,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,EcoStar,WD-351FB/FC,,EcoStar WD-351FB/FC Water Dispenser,piece,,39500,18,yes,35600,4,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,EcoStar,WD-450F,,EcoStar WD-450F Water Dispenser,piece,,37500,18,yes,33800,0,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,EcoStar,WD-500BL,,EcoStar WD-500BL Bottom loading Water Dispenser,piece,,45000,18,yes,40500,4,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,EcoStar,WD500IM,,EcoStar WD500IM Ice maker Water Dispenser,piece,,67000,18,yes,60300,,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Dispenser,Gree,GW-JL500FS/FC,,Gree GW-JL500FS/FC Water Dispenser,piece,,49000,18,yes,44100,4,1,yes,"DEMO price (company retail price, rounded)",water dispenser|dispenser
+Water Heater,Super Asia,EH-630,,"Super Asia EH-630 Smart series, electric 37 L Water Heater",piece,,21500,18,yes,19400,1,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-630 Auto,,"Super Asia EH-630 Auto Smart Auto series, electric 37 L Water Heater",piece,,24000,18,yes,21600,6,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-630 Plus,,"Super Asia EH-630 Plus Smart Plus series, electric 37 L Water Heater",piece,,22500,18,yes,20200,5,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-630A,,"Super Asia EH-630A Smart IOT series, electric 37 L Water Heater",piece,,25000,18,yes,22500,1,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-640,,"Super Asia EH-640 Smart series, electric 44 L Water Heater",piece,,22500,18,yes,20200,1,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-640 Auto,,"Super Asia EH-640 Auto Smart Auto series, electric 44 L Water Heater",piece,,25000,18,yes,22500,7,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-640 Plus,,"Super Asia EH-640 Plus Smart Plus series, electric 44 L Water Heater",piece,,23500,18,yes,21200,4,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-640A,,"Super Asia EH-640A Smart IOT series, electric 44 L Water Heater",piece,,26000,18,yes,23400,7,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-650,,"Super Asia EH-650 Smart series, electric 52 L Water Heater",piece,,23500,18,yes,21200,0,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-650 Auto,,"Super Asia EH-650 Auto Smart Auto series, electric 52 L Water Heater",piece,,26000,18,yes,23400,5,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-650 Plus,,"Super Asia EH-650 Plus Smart Plus series, electric 52 L Water Heater",piece,,24500,18,yes,22000,1,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-650A,,"Super Asia EH-650A Smart IOT series, electric 52 L Water Heater",piece,,27000,18,yes,24300,,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-660,,"Super Asia EH-660 Smart series, electric 59 L Water Heater",piece,,25000,18,yes,22500,4,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-660 Auto,,"Super Asia EH-660 Auto Smart Auto series, electric 59 L Water Heater",piece,,27500,18,yes,24800,4,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-660 Plus,,"Super Asia EH-660 Plus Smart Plus series, electric 59 L Water Heater",piece,,26000,18,yes,23400,3,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-660A,,"Super Asia EH-660A Smart IOT series, electric 59 L Water Heater",piece,,28500,18,yes,25600,7,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-670,,"Super Asia EH-670 Smart series, electric 65 L Water Heater",piece,,26000,18,yes,23400,3,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-670 Auto,,"Super Asia EH-670 Auto Smart Auto series, electric 65 L Water Heater",piece,,28500,18,yes,25600,,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-670 Plus,,"Super Asia EH-670 Plus Smart Plus series, electric 65 L Water Heater",piece,,27000,18,yes,24300,7,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,EH-670A,,"Super Asia EH-670A Smart IOT series, electric 65 L Water Heater",piece,,29500,18,yes,26600,1,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|water heater
+Water Heater,Super Asia,GEH-720Ai,,Super Asia GEH-720Ai Dual (gas + electric) 20 gallon Water Heater,piece,,43500,18,yes,39200,5,1,yes,"DEMO price (company retail price, rounded)",geyser|gas geyser|water heater
+Water Heater,Super Asia,GEH-725Ai,,Super Asia GEH-725Ai Dual (gas + electric) 25 gallon Water Heater,piece,,47500,18,yes,42800,5,1,yes,"DEMO price (company retail price, rounded)",geyser|gas geyser|water heater
+Water Heater,Super Asia,GEH-730Ai,,Super Asia GEH-730Ai Dual (gas + electric) 30 gallon Water Heater,piece,,52000,18,yes,46800,4,1,yes,"DEMO price (company retail price, rounded)",geyser|gas geyser|water heater
+Water Heater,Super Asia,GEH-735Ai,,Super Asia GEH-735Ai Dual (gas + electric) 35 gallon Water Heater,piece,,55500,18,yes,50000,0,1,yes,"DEMO price (company retail price, rounded)",geyser|gas geyser|water heater
+Water Heater,Super Asia,GEH-755Ai,,Super Asia GEH-755Ai Dual (gas + electric) 55 gallon Water Heater,piece,,62000,18,yes,55800,4,1,yes,"DEMO price (company retail price, rounded)",geyser|gas geyser|water heater
+Water Heater,Super Asia,SEH-11,,Super Asia SEH-11 Electric (small) 11 L Water Heater,piece,,17500,18,yes,15800,,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|instant geyser
+Water Heater,Super Asia,SEH-16,,Super Asia SEH-16 Electric (small) 16 L Water Heater,piece,,20000,18,yes,18000,4,1,yes,"DEMO price (company retail price, rounded)",geyser|electric geyser|instant geyser

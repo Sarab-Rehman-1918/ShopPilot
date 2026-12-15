@@ -24,10 +24,13 @@ def test_list_item_has_the_fields_of_the_api_list_and_money_is_a_number(client, 
 
 
 def test_search_finds_the_names_customers_use(client, abc):
-    d = client.get(f"{API}/products", params={"search": "dedh ton"}, headers=abc).json()
-    assert [i["model"] for i in d["items"]] == ["AC-18INV"]
-    d = client.get(f"{API}/products", params={"search": "geyser"}, headers=abc).json()
-    assert d["items"][0]["model"] == "WH-35"
+    # "dedh ton" is an alias of the demo AC and of the real 1.5 ton ACs in the appliance catalogue
+    d = client.get(f"{API}/products", params={"search": "dedh ton", "page_size": 100}, headers=abc).json()
+    assert "AC-18INV" in [i["model"] for i in d["items"]]
+    assert {i["category"] for i in d["items"]} == {"Air Conditioner"}
+    d = client.get(f"{API}/products", params={"search": "geyser", "page_size": 100}, headers=abc).json()
+    assert "WH-35" in [i["model"] for i in d["items"]]
+    assert {i["category"] for i in d["items"]} == {"Water Heater"}
 
 
 def test_stock_status_filter_takes_a_list_and_low_does_not_include_out(client, abc):
@@ -148,7 +151,8 @@ def test_csv_dry_run_checks_but_saves_nothing(client, abc):
     assert [(e["row"], e["column"]) for e in r["errors"]] == [(3, "retail_price"), (4, "model"), (5, "stock_qty"), (6, "category")]
     assert r["errors"][1]["message"] == "Model has a space at the end"
     assert r["errors"][2]["message"] == "Stock already counted for this product; use a stock movement"
-    assert client.get(f"{API}/products?search=TV-55U", headers=abc).json()["total"] == 0
+    found = client.get(f"{API}/products?search=TV-55U&page_size=100", headers=abc).json()["items"]
+    assert "TV-55U" not in [i["model"] for i in found]                     # nothing was saved
 
 
 def test_csv_upload_saves_good_rows_with_opening_stock(client, abc):
@@ -193,3 +197,38 @@ def test_small_electronics_csv_row_uploads(client, abc):
     assert r["rows_ok"] == 1, r
     item = client.get(f"{API}/products?search=W-729", headers=abc).json()["items"][0]
     assert item["unit"] == "metre" and item["category"] == "Electric Wire"
+
+
+# ---------------------------------------------------------------- appliance catalogue (15 Dec 2026)
+APPLIANCE_CSV = __import__("pathlib").Path(__file__).resolve().parents[1] / "db" / "demo" / "demo_catalogue_appliances.csv"
+
+
+def test_appliance_catalogue_is_in_both_demo_shops(client, abc, xyz):
+    rows = APPLIANCE_CSV.read_text(encoding="utf-8").splitlines()[1:]
+    for headers in (abc, xyz):
+        assert client.get(f"{API}/products", headers=headers).json()["total"] >= 15 + len(rows)
+        found = client.get(f"{API}/products", params={"search": "AURA X INVERTER 30"}, headers=headers).json()["items"]
+        ac = [i for i in found if i["model"] == "AURA X INVERTER 30"][0]
+        assert ac["brand"] == "Dawlance" and ac["category"] == "Air Conditioner" and ac["unit"] == "set"
+    # same model in two colours at two prices: two products, told apart by the variant
+    sa = client.get(f"{API}/products", params={"search": "SA-812", "page_size": 100}, headers=abc).json()["items"]
+    assert {i["variant"] for i in sa if i["model"] == "SA-812"} == {"Black", "White / Graphite"}
+    # blank stock in the CSV = not counted yet, which is different from 0
+    statuses = {i["stock_status"] for i in client.get(f"{API}/products?page_size=100&stock_status=unknown,out",
+                                                    headers=abc).json()["items"]}
+    assert statuses == {"unknown", "out"}
+
+
+def test_appliance_catalogue_holds_nothing_from_a_real_shop():
+    """The file is team-safe: no price-list dates or sources, no shop's bills or invoices, DEMO prices only.
+    If you edit the file, this test stops anything private slipping in."""
+    import csv
+    rows = list(csv.DictReader(APPLIANCE_CSV.open(encoding="utf-8")))
+    assert "price_list_date" not in rows[0]
+    assert {r["price_source"] for r in rows} == {"DEMO price (company retail price, rounded)"}
+    text = APPLIANCE_CSV.read_text(encoding="utf-8").lower()
+    for word in ("bill", "invoice", "dealer", "khata", "cnic", "ntn", "traders", "as written"):
+        assert word not in text, word
+    for r in rows:
+        assert float(r["wholesale_price"]) <= float(r["retail_price"])
+        assert r["stock_qty"] == "" or int(r["stock_qty"]) <= 10
