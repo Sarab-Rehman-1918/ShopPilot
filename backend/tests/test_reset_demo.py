@@ -16,6 +16,9 @@ from test_bills import API
 
 BACKEND = Path(__file__).resolve().parents[1]
 DB = "shoppilot_pytest_reset"
+# 15 invented demo products + the appliance catalogue (one product per data row of the CSV)
+APPLIANCES = len((BACKEND / "db" / "demo" / "demo_catalogue_appliances.csv").read_text(encoding="utf-8").splitlines()) - 1
+PRODUCTS = 15 + APPLIANCES
 
 
 def _url(admin_url: str) -> str:
@@ -72,7 +75,7 @@ def _snapshot(engine) -> dict:
 def test_reset_gives_the_same_clean_demo_every_time(reset_db):
     url, engine = reset_db
     with engine.begin() as conn:            # make the demo "dirty", like after a rehearsal
-        conn.execute(text("""UPDATE products SET retail_price = 1 WHERE shop_id IN (SELECT id FROM shops WHERE is_demo)"""))
+        conn.execute(text("""UPDATE products SET retail_price = 1, wholesale_price = NULL WHERE shop_id IN (SELECT id FROM shops WHERE is_demo)"""))
     before = _snapshot(engine)
     r1 = _run(url, "-m", "app.reset_demo", "--yes")
     assert r1.returncode == 0, r1.stdout[-1500:] + r1.stderr[-1500:]
@@ -82,8 +85,8 @@ def test_reset_gives_the_same_clean_demo_every_time(reset_db):
     second = _snapshot(engine)
 
     assert first["demo"] == second["demo"]                          # same clean demo every time
-    assert first["demo"] == [("ABC Traders (DEMO)", 15, 3, "1 confirmed delivered, - sent, - draft"),
-                             ("XYZ Electronics (DEMO)", 15, 0, None)]
+    assert first["demo"] == [("ABC Traders (DEMO)", PRODUCTS, 3, "1 confirmed delivered, - sent, - draft"),
+                             ("XYZ Electronics (DEMO)", PRODUCTS, 0, None)]
     assert first["demo_ids"] != before["demo_ids"] and second["demo_ids"] != first["demo_ids"]   # new shops
     assert before["real"] == first["real"] == second["real"]       # the real shop is untouched
     assert before["brands"] == first["brands"] == second["brands"]  # shared lists are not added twice
@@ -122,11 +125,11 @@ def test_reset_with_catalogue_and_without_bills(reset_db, tmp_path):
         r = _run(url, "-m", "app.reset_demo", "--yes", "--no-bills", "--catalogue", str(extra))
         assert r.returncode == 0, r.stdout[-1500:]
         demo = _snapshot(engine)["demo"]
-        assert demo[0] == ("ABC Traders (DEMO)", 16, 3, None)        # one more product, no bills
-        assert demo[1] == ("XYZ Electronics (DEMO)", 16, 0, None)
+        assert demo[0] == ("ABC Traders (DEMO)", PRODUCTS + 1, 3, None)        # one more product, no bills
+        assert demo[1] == ("XYZ Electronics (DEMO)", PRODUCTS + 1, 0, None)
     finally:
         assert _run(url, "-m", "app.reset_demo", "--yes").returncode == 0    # back to the normal demo
-    assert _snapshot(engine)["demo"][0] == ("ABC Traders (DEMO)", 15, 3, "1 confirmed delivered, - sent, - draft")
+    assert _snapshot(engine)["demo"][0] == ("ABC Traders (DEMO)", PRODUCTS, 3, "1 confirmed delivered, - sent, - draft")
 
 
 def test_demo_logins_work_after_a_reset(reset_db):

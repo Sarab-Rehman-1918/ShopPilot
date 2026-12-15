@@ -5,7 +5,8 @@
 What it does:
 1. ABC Traders (DEMO): demo products, customers and owner login from db/demo/demo_data.sql.
 2. XYZ Electronics (DEMO): its own owner login, so we can prove two shops never see each other's data.
-3. Loads the demo catalogue into BOTH shops through the real CSV upload (WBS task "Products").
+3. Loads the demo catalogue into BOTH shops through the real CSV upload (WBS task "Products"):
+   a few invented items, plus 514 real appliance models (db/demo/demo_catalogue_appliances.csv).
    When Abbas's electronics catalogue CSV is ready, load it the same way:
        python -m app.seed_demo --catalogue path/to/catalogue.csv
 Never run this on a real shop's database.
@@ -21,6 +22,7 @@ from .security import hash_password
 from .services.csv_import import import_products
 
 DEMO = ROOT / "db" / "demo"
+APPLIANCES = "demo_catalogue_appliances.csv"      # 514 appliances (ACs, fridges, washing machines, TVs ...)
 SHOPS = {"ABC Traders (DEMO)": "+923000000001", "XYZ Electronics (DEMO)": "+923000000002"}
 
 
@@ -58,6 +60,11 @@ def load_demo(conn, catalogue=None) -> bool:
         load_csv(conn, "XYZ Electronics (DEMO)", DEMO / "demo_catalogue_base.csv")
         for shop in SHOPS:
             load_csv(conn, shop, DEMO / "demo_catalogue_extra.csv")
+        # Appliance catalogue (15 Dec 2026): real brands, models and specs, team-safe. Prices are company
+        # retail prices rounded and marked DEMO; wholesale prices and stock are invented. No shop's own data.
+        print("Loading the appliance catalogue into both demo shops ...")
+        for shop in SHOPS:
+            load_csv(conn, shop, DEMO / APPLIANCES)
     else:
         print("The demo shops are already loaded; nothing to do for them.")
     if catalogue:

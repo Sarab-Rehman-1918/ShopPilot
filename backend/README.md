@@ -210,6 +210,17 @@ When Hannan has made the Azure PostgreSQL 16 server (with `PG_TRGM` allowed in `
 
 Passwords and `JWT_SECRET` are sent only privately. They never go in GitHub or the WhatsApp group.
 
+## 5a. The appliance catalogue in the demo shops (514 items, loaded automatically)
+
+`db/demo/demo_catalogue_appliances.csv`: real brands, models and specs (Dawlance, Super Asia, TCL, Gree, EcoStar:
+ACs, fridges, washing machines, LED TVs, geysers, microwaves and more). `seed_demo` and `reset_demo` load it into
+**both** demo shops, also from GitHub (Actions -> Backend jobs -> reset-demo).
+- Prices are the companies' retail prices, rounded and marked **DEMO**. Wholesale prices and stock are **invented**.
+- It holds nothing from any shop's own records: no bills, invoices, dealer prices, price-list dates or sources.
+  `test_appliance_catalogue_holds_nothing_from_a_real_shop` checks this every time the tests run.
+- Blank stock = not counted yet, which is different from 0. Same model in two colours at two prices = two products,
+  told apart by `variant`.
+
 ## 5. Loading Abbas's electronics catalogue (200 demo items)
 
 Migration 0003 adds the 10 categories it needs. After Abbas's branch is merged (file `docs/catalogue/electronics_catalogue.csv`):
