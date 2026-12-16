@@ -8,7 +8,7 @@ It runs the **same Docker image** as the test server, but:
 | | Test server | Production server |
 |---|---|---|
 | Gets a new version | on every push to `main` | only when someone pushes a **release tag** (`v0.5.0`) |
-| Database | `shoppilot_test` (demo shops, Ali's tests) | `shoppilot` (real shops) with its own login |
+| Database | `shoppilot` (demo shops only, made by Ali) | `shoppilot_prod` (real shops) with its own login |
 | Database tables updated | by hand (docs/RUNBOOK.md case E) | by itself on start (`MIGRATE_ON_START=1`) |
 | Backups | Azure's automatic ones | Azure's automatic ones **and** a nightly copy in separate storage |
 | `/health` | `version` | `version` and `release` |
@@ -19,7 +19,7 @@ Almost nothing extra, because it shares what we already pay for:
 | Piece | Where | Extra cost |
 |---|---|---|
 | Web app `shoppilot-prod` | the **same** App Service plan as the test server (`shoppilot-plan`, B1); one plan can run several apps | none |
-| Database `shoppilot` | the **same** PostgreSQL server (`shoppilot-db`); the free 750 hours cover one server, not one database | none |
+| Database `shoppilot_prod` | the **same** PostgreSQL server (`shoppilot-db`); the free 750 hours cover one server, not one database | none |
 | Nightly copies | a small Storage account in its own resource group | a few rupees a month |
 | Domain | Sarab ("Domain and SIM") | the domain itself |
 
@@ -44,12 +44,13 @@ Never paste a password, key or publish profile into the team group, an issue or 
    ```
    CREATE ROLE shoppilot_prod LOGIN;
    \password shoppilot_prod
-   CREATE DATABASE shoppilot OWNER shoppilot_prod;
-   \c shoppilot
+   CREATE DATABASE shoppilot_prod OWNER shoppilot_prod;
+   \c shoppilot_prod
    CREATE EXTENSION IF NOT EXISTS pg_trgm;
    \q
    ```
-   The app uses `shoppilot_prod`, which owns only this database, not the admin login.
+   The app uses the `shoppilot_prod` login, which owns only this database, not the admin login.
+   Careful: the database called just `shoppilot` is the **test** server's, with demo shops. Never put real shops in it.
 
 ### 2. Storage for the nightly copies
 It goes in its **own** resource group, so deleting the main group by mistake can never delete the backups.
@@ -76,7 +77,7 @@ It goes in its **own** resource group, so deleting the main group by mistake can
    | Name | Value |
    |---|---|
    | `WEBSITES_PORT` | `8000` |
-   | `DATABASE_URL` | `postgresql+psycopg://shoppilot_prod:PASSWORD@shoppilot-db.postgres.database.azure.com:5432/shoppilot?sslmode=require` |
+   | `DATABASE_URL` | `postgresql+psycopg://shoppilot_prod:PASSWORD@shoppilot-db.postgres.database.azure.com:5432/shoppilot_prod?sslmode=require` |
    | `JWT_SECRET` | a **new** long random text, not the test server's |
    | `JOBS_SECRET` | another new long random text |
    | `MIGRATE_ON_START` | `1` |
@@ -111,7 +112,7 @@ GitHub → **Actions** → **Test and deploy** shows a run with **Release to pro
 
 ### 6. Check the backup works
 GitHub → **Actions** → **Nightly backup** → **Run workflow**. When it is green, Storage account → Containers →
-`backups` → `shoppilot/` holds a file named like `2026-12-20_0312.dump`. After that it runs by itself every night at 3 am.
+`backups` → `shoppilot_prod/` holds a file named like `2026-12-20_0312.dump`. After that it runs by itself every night at 3 am.
 
 ### 7. The domain (when Sarab has it)
 Web app `shoppilot-prod` → **Custom domains → + Add custom domain** → provider *All other domain services* →

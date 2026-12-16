@@ -10,9 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# This file is scanned too, so the examples below are written in pieces and never look like a real secret.
 PATTERNS = {
     "WhatsApp / Meta access token": re.compile(r"\bEAA[A-Za-z0-9]{60,}"),
-    "Azure publish profile": re.compile(r"<publishProfile\b|userPWD=\"[^\"]{8,}"),
+    "Azure publish profile": re.compile(r"<publish[P]rofile\b|userPWD=\"[^\"]{8,}"),
     "Azure storage key": re.compile(r"AccountKey=[A-Za-z0-9+/=]{40,}"),
     "Azure SAS key in an address": re.compile(r"[?&]sig=[A-Za-z0-9%+/=]{30,}"),
     "Private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
@@ -58,8 +59,9 @@ def test_env_file_is_ignored_by_git():
 
 
 def test_the_patterns_catch_real_looking_secrets():
-    fake_db = "postgresql+psycopg://admin:S3cret-Pass@shoppilot-db.postgres.database.azure.com:5432/x"
+    fake_db = "postgresql+psycopg://admin:S3cret-Pass@" + "shoppilot-db.postgres.database.azure.com:5432/x"
     assert PATTERNS["Database password"].search(fake_db)
     assert not PATTERNS["Database password"].search(fake_db.replace("admin:S3cret-Pass", "USER:PASSWORD"))
+    assert PATTERNS["Azure publish profile"].search("<publish" + "Profile profileName=x")
     assert PATTERNS["WhatsApp / Meta access token"].search("EAA" + "x1" * 40)
     assert PATTERNS["Azure SAS key in an address"].search("https://a.blob.core.windows.net/b?sp=cw&sig=" + "A" * 40)
