@@ -10,7 +10,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from parser_schema import SCHEMA_VERSION, Intent, ParsedMessage
+from parser_schema import SCHEMA_VERSION, Intent, ParsedMessage, detail_is_normalised
 
 HERE = Path(__file__).parent
 data = json.loads((HERE / "parser_examples.json").read_text(encoding="utf-8"))
@@ -31,8 +31,6 @@ ids = [e["id"] for e in examples]
 check(len(ids) == len(set(ids)), "example ids must be unique")
 
 seen_intents, seen_languages = set(), set()
-# Words that must already be normalised in details (rule: '25 watt' -> '25W', 'typc' -> 'Type-C').
-NOT_NORMALISED = re.compile(r"watt|typc|type c|c type|meter|metre", re.IGNORECASE)
 
 for e in examples:
     eid = e["id"]
@@ -71,7 +69,7 @@ for e in examples:
         check(item.item == item.item.lower() and item.item.isascii(),
               f"{eid}: item '{item.item}' must be lowercase English")
         for d in item.details:
-            check(not NOT_NORMALISED.search(d), f"{eid}: detail '{d}' is not normalised (see PARSER_RULES.md)")
+            check(detail_is_normalised(d), f"{eid}: detail '{d}' is not normalised (see PARSER_RULES.md)")
 
 check(seen_languages == {"roman_urdu", "urdu", "english"}, f"examples must cover all 3 languages, found {seen_languages}")
 check(seen_intents == set(Intent), f"examples must cover every intent, missing {set(Intent) - seen_intents}")

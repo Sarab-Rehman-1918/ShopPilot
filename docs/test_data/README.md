@@ -2,7 +2,7 @@
 
 **Week 1 shared file.** 100 test orders and 30 test customers for testing the parser, product matcher, customer finder and the full order flow.
 
-**Everything here is fake.** The names are made up, the phone numbers are placeholders (`+92300000xxxx`), and the products come from [the demo catalogue](../catalogue/).
+**Everything here is fake.** The names are made up, the phone numbers are placeholders (`+92300000xxxx`), and the products come from the demo appliance catalogue, [backend/db/demo/demo_catalogue_appliances.csv](../../backend/db/demo/demo_catalogue_appliances.csv).
 
 ## Files
 | File | What it is |
@@ -15,7 +15,7 @@
 | | Count |
 |---|---|
 | Roman Urdu / Urdu / English | 50 / 25 / 25 |
-| Orders | 84 (139 items) |
+| Orders | 84 (113 items) |
 | Stock, khata and deliver commands | 6 / 4 / 3 |
 | Not an order or command | 3 |
 
@@ -24,10 +24,10 @@
 {
   "id": "T003",
   "language": "roman_urdu",
-  "message": "3 Philips 12 watt bulb bhej do Sana baji ko, cash",
+  "message": "2 TCL 55P7L LED bhej do Sana baji ko, cash",
   "expected": { "intent": "order", "customer_name": "Sana", "payment": "cash", "items": [ ... ], "note": null },
   "customer_match": "ask",
-  "item_matches": [ { "match": "Philips LED Bulb 12W" } ]
+  "item_matches": [ { "match": "TCL 55P7L 4K QLED 55 inch LED TV" } ]
 }
 ```
 | Field | Meaning |
@@ -38,11 +38,11 @@
 | `voice` | Present on 30 orders: which member records it, and whether to record it with background noise |
 
 ## Included on purpose
-- **Names with more than one match:** three Kamrans, two Sanas, two Bilals, and Tahir vs Tariq Mahmood. Some orders give only the business name ("Mirza Batteries") or the area ("bilal hall road").
-- **Vague items:** "2 charger", "1 car charger", "typc cable" without a brand, Audionic earbuds without a colour.
-- **Items not in the catalogue:** a TV, a geyser, a microwave, a soldering iron, phone covers.
-- **Units:** darjan, dabba, jora, meter, coil.
-- **Hard cases:** number words (ek, do, teen, دو), spelling mistakes ("samsng", "typc"), mixed payment, a delivery note, and a message with no customer name.
+- **Names with more than one match:** three Kamrans, two Sanas, two Bilals, two Akhtars, and Tahir vs Tariq Mahmood. Some orders give only the business name ("Mirza Batteries", "Shah Electricals") or the area ("bilal hall road"). Saleem is not a saved customer.
+- **Vague items:** "Dawlance dedh ton AC", "TCL 55 inch LED", "Dawlance microwave", "Super Asia geyser", and models sold in more than one version (SA-270, SD-570, EH-640, DBMO 25, DWSI 3122, 9149 Chrome Pro, Mega Flex 30).
+- **Items not in the catalogue:** Haier and PEL fridges and freezers, an Orient AC, a Samsung LED, copper pipe, an AC stand, a wall bracket, a voltage stabilizer.
+- **Units:** set, adad, darjan, dozen, meter.
+- **Hard cases:** number words (ek, do, teen, دو, تین), spelling mistakes ("dawlence", "super asiya"), dedh ton and 55 انچ, mixed payment, delivery notes, and messages with no customer name.
 
 ## Voice notes (6 per member)
 Read each message aloud the way you would say it in the market. You don't have to read it word for word. Record **with noise** in a busy place (market, road, a shop with a fan running). Record the others somewhere quiet.
@@ -51,10 +51,10 @@ Send the voice notes on WhatsApp to the test number, then save them as `M<member
 
 | Member | Orders (★ = with noise) |
 |---|---|
-| 1 | T001, T005, T008, T033★, T051★, T060 |
-| 2 | T002, T009, T012★, T046, T055★, T063 |
-| 3 | T003, T017, T024★, T047, T058★, T076 |
-| 4 | T006, T018, T026★, T049, T066★, T081 |
-| 5 | T010, T021, T034★, T045, T068★, T086 |
+| 1 | T001, T005, T029★, T051★, T076, T090 |
+| 2 | T002, T009, T012★, T055★, T046, T080 |
+| 3 | T003, T017, T024★, T058★, T047, T085 |
+| 4 | T006, T018, T026★, T063★, T049, T092 |
+| 5 | T010, T021, T034★, T068★, T045, T086 |
 
 Each member reads at least one Urdu-script order. Read it in spoken Urdu.

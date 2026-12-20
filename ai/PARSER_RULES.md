@@ -23,8 +23,8 @@ It reads one message (text, or the transcript of a voice note) and writes down w
   "customer_name": "Kamran",
   "payment": "credit",
   "items": [
-    {"text": "2 darjan Samsung 25W charger", "item": "charger", "brand": "Samsung",
-     "model": null, "details": ["25W"], "quantity": 2, "unit": "dozen"}
+    {"text": "2 set Gree dedh ton inverter AC", "item": "ac", "brand": "Gree",
+     "model": null, "details": ["1.5 ton", "inverter"], "quantity": 2, "unit": "set"}
   ],
   "note": null
 }
@@ -32,16 +32,16 @@ It reads one message (text, or the transcript of a voice note) and writes down w
 
 | Field              | Rule                                                                                                                                                                                                                  |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `intent`           | `order`, `khata_query`, `stock_query` ("Type-C cable ka stock"), `mark_delivered` or `unknown` for anything else.                                                                                                     |
+| `intent`           | `order`, `khata_query`, `stock_query` ("Gree 1.5 ton AC ka stock"), `mark_delivered` or `unknown` for anything else.                                                                                                  |
 | `customer_name`    | The name as typed, without bhai, baji, sahib or ke liye. A place that tells people apart stays in the name ("Bilal Hall Road"). Always in English letters with capital first letters. `null` if there is no name.     |
-| `payment`          | `credit` (udhaar, khate mein) or `cash` (cash, naqd). `null` if not said, **or if it is mixed** ("aadha cash"). Mixed payments go in `note`.                                                                          |
+| `payment`          | `credit` (udhaar, khate mein, on credit) or `cash` (cash, naqd). `null` if not said, **or if it is mixed** ("aadha cash"). Mixed payments go in `note`.                                                               |
 | `items[].text`     | The exact words of that item from the message, including the quantity.                                                                                                                                                |
-| `items[].item`     | The kind of thing, in short lowercase English: charger, data cable, led bulb, handsfree, fan. "adapter" becomes charger and "pankha" becomes fan. If the kind isn't said, use the main word as written ("automatic"). |
-| `items[].brand`    | As written, with obvious spelling mistakes fixed. `null` if not said.                                                                                                                                                 |
-| `items[].model`    | The model code as written ("140", "WM-140A"). `null` if not said.                                                                                                                                                     |
-| `items[].details`  | Other words that pick out the exact product, in standard form: `25W`, `Type-C`, `1m`, `100Ah`, colour, size.                                                                                                          |
+| `items[].item`     | The kind of thing, in short lowercase English: ac, led tv, refrigerator, washing machine, geyser. fridge becomes refrigerator, LED becomes led tv, microwave becomes microwave oven, pankha becomes fan and istri becomes iron. If the kind isn't said, use the main word as written ("automatic"). |
+| `items[].brand`    | In English letters, with obvious spelling mistakes fixed ("dawlence" and "ڈاؤلینس" become Dawlance). `null` if not said.                                                                                              |
+| `items[].model`    | The model code as written ("GS-18PITH11W", "55P7L", "9178"). `null` if not said.                                                                                                                                      |
+| `items[].details`  | Other words that pick out the exact product, in English letters and standard form: `1.5 ton` (dedh ton), `55 inch` (55", 55 انچ), `10 kg`, `inverter` (inv), series ("Chrome Pro"), colour, type ("cabinet").       |
 | `items[].quantity` | A whole number of 1 or more. "ek" becomes 1 and "teen" becomes 3. **1 if there is no number.**                                                                                                                        |
-| `items[].unit`     | Only if the message says it: darjan = dozen, dabba = box, jora = pair, meter = metre. `null` otherwise, so the product's own unit is used.                                                                            |
+| `items[].unit`     | Only if the message says it: set = set, adad = piece, darjan = dozen, dabba = box, jora = pair, meter = metre. `null` otherwise, so the product's own unit is used.                                                   |
 | `note`             | Anything useful left over, kept short ("kal subah bhej dena"). `null` if there is nothing.                                                                                                                            |
 
 Item lists by intent:
@@ -67,4 +67,7 @@ The parser never sets `product_id` or `match_confidence`. The Product matcher ad
 ## Open questions
 
 1. **Unit conversion.** If the order says "2 dozen" but the product is sold by the piece, should Draft bill store `quantity 24, unit piece`? Suggestion: yes. Draft bill converts dozen to 12 pieces, and the parser keeps what was said.
-2. **Missing categories.** Small electronics (charger, data cable, handsfree, LED bulb, switch, battery, wire) only fit under `Accessory` in the database seed. The categories they need are in `docs/catalogue/new_categories.csv`.
+
+## Products
+
+The examples use the demo appliance catalogue, `backend/db/demo/demo_catalogue_appliances.csv` (ACs, LED TVs, fridges, washing machines, geysers and more). The parser does not read it; the Product matcher does.

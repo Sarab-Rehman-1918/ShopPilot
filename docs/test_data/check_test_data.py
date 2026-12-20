@@ -1,5 +1,6 @@
 """
-Checks test_orders.json against the parser format (ai/parser_schema.py), the catalogue and test_customers.csv.
+Checks test_orders.json against the parser format (ai/parser_schema.py), the demo appliance catalogue
+(backend/db/demo/demo_catalogue_appliances.csv) and test_customers.csv.
 Run from this folder:   py check_test_data.py      (needs pydantic: pip install -r ../../ai/requirements.txt)
 Prints OK, or one FAIL line per problem.
 """
@@ -17,7 +18,7 @@ sys.path.insert(0, str(ROOT / "ai"))
 
 from pydantic import ValidationError  # noqa: E402
 
-from parser_schema import SCHEMA_VERSION, Intent, ParsedMessage  # noqa: E402
+from parser_schema import SCHEMA_VERSION, Intent, ParsedMessage, detail_is_normalised  # noqa: E402
 
 problems = []
 
@@ -55,7 +56,7 @@ def customers_matching(typed):
 
 
 # ---------------------------------------------------------------- catalogue
-with open(ROOT / "docs" / "catalogue" / "electronics_catalogue.csv", encoding="utf-8", newline="") as f:
+with open(ROOT / "backend" / "db" / "demo" / "demo_catalogue_appliances.csv", encoding="utf-8", newline="") as f:
     products = {r["display_name"] for r in csv.DictReader(f)}
 
 # ---------------------------------------------------------------- orders
@@ -90,7 +91,7 @@ for o in orders:
         check(item.text in o["message"], f"{oid}: item text '{item.text}' is not in the message word for word")
         check(item.item == item.item.lower() and item.item.isascii(), f"{oid}: item '{item.item}' must be lowercase English")
         for d in item.details:
-            check(not re.search(r"watt|typc|type c|c type|meter|metre", d, re.I), f"{oid}: detail '{d}' is not normalised")
+            check(detail_is_normalised(d), f"{oid}: detail '{d}' is not normalised")
 
     # product matches
     matches = o.get("item_matches", [])
