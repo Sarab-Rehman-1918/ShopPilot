@@ -1,0 +1,51 @@
+name: Bug
+description: Something in ShopPilot does not work as it should (one bug per issue)
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste passwords, tokens, real customer names or real phone numbers here: this repo is public.
+        Use the demo shops, or write "a customer" instead of the name. How bugs are handled: fulltest/BUGS.md
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      description: "P0: a bill, stock or khata is wrong, or the flow stops. P1: wrong, but there is a way around it. P2: small."
+      options: ["P0", "P1", "P2"]
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: ["Production server (real shops)", "Test server (demo shops)", "My own computer"]
+    validations:
+      required: true
+  - type: input
+    id: test_case
+    attributes:
+      label: Test case
+      description: The ID from the test plan (for example F2), or a Full test order (for example F17). Empty if none.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Bill number, time, and what you saw. A screenshot helps (cover any real names or numbers).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Forward the order "..." from test phone 1
+        2. Type the name ...
+        3. ...
