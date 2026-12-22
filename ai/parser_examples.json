@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "about": "Parser rules examples. Each 'expected' is the exact answer the parser must give for 'message'. Products are from the demo appliance catalogue; names are made up. Check with: py check_parser_examples.py",
+  "examples": [
+    {
+      "id": "P01",
+      "language": "roman_urdu",
+      "tests": "set unit, dedh ton -> 1.5 ton, credit payment, bhai removed",
+      "message": "Kamran bhai 2 set Gree dedh ton inverter AC, udhaar",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Kamran",
+        "payment": "credit",
+        "items": [
+          {"text": "2 set Gree dedh ton inverter AC", "item": "ac", "brand": "Gree", "model": null, "details": ["1.5 ton", "inverter"], "quantity": 2, "unit": "set"}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P02",
+      "language": "roman_urdu",
+      "tests": "kind not said (keep main word), number word 'ek', pankha -> fan",
+      "message": "Sana baji ke liye 1 Dawlance DWT 9560 automatic aur ek Gree pankha",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Sana",
+        "payment": null,
+        "items": [
+          {"text": "1 Dawlance DWT 9560 automatic", "item": "automatic", "brand": "Dawlance", "model": "DWT 9560", "details": [], "quantity": 1, "unit": null},
+          {"text": "ek Gree pankha", "item": "fan", "brand": "Gree", "model": null, "details": [], "quantity": 1, "unit": null}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P03",
+      "language": "urdu",
+      "tests": "Urdu script, name and brand written in English letters, Urdu number word, انچ -> inch",
+      "message": "عمران کے لیے تین ڈاؤلینس فریج اور ایک ٹی سی ایل 43 انچ ایل ای ڈی",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Imran",
+        "payment": null,
+        "items": [
+          {"text": "تین ڈاؤلینس فریج", "item": "refrigerator", "brand": "Dawlance", "model": null, "details": [], "quantity": 3, "unit": null},
+          {"text": "ایک ٹی سی ایل 43 انچ ایل ای ڈی", "item": "led tv", "brand": "TCL", "model": null, "details": ["43 inch"], "quantity": 1, "unit": null}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P04",
+      "language": "english",
+      "tests": "English, 55\" -> 55 inch, LED -> led tv, microwave -> microwave oven, cash payment",
+      "message": "For Usman: 2 TCL 55\" LEDs, 1 Dawlance DW-295 microwave, cash",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Usman",
+        "payment": "cash",
+        "items": [
+          {"text": "2 TCL 55\" LEDs", "item": "led tv", "brand": "TCL", "model": null, "details": ["55 inch"], "quantity": 2, "unit": null},
+          {"text": "1 Dawlance DW-295 microwave", "item": "microwave oven", "brand": "Dawlance", "model": "DW-295", "details": [], "quantity": 1, "unit": null}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P05",
+      "language": "roman_urdu",
+      "tests": "spelling 'gyser', no quantity -> 1, place kept in name, note",
+      "message": "bilal hall road ke liye dedh ton wala Gree AC aur Super Asia gyser, kal subah bhej dena",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Bilal Hall Road",
+        "payment": null,
+        "items": [
+          {"text": "dedh ton wala Gree AC", "item": "ac", "brand": "Gree", "model": null, "details": ["1.5 ton"], "quantity": 1, "unit": null},
+          {"text": "Super Asia gyser", "item": "geyser", "brand": "Super Asia", "model": null, "details": [], "quantity": 1, "unit": null}
+        ],
+        "note": "kal subah bhej dena"
+      }
+    },
+    {
+      "id": "P06",
+      "language": "roman_urdu",
+      "tests": "metre unit, mixed payment -> payment null and note",
+      "message": "Hamza ko 10 meter copper pipe aur 2 EcoStar 2 ton AC, aadha cash baqi udhaar",
+      "expected": {
+        "intent": "order",
+        "customer_name": "Hamza",
+        "payment": null,
+        "items": [
+          {"text": "10 meter copper pipe", "item": "copper pipe", "brand": null, "model": null, "details": [], "quantity": 10, "unit": "metre"},
+          {"text": "2 EcoStar 2 ton AC", "item": "ac", "brand": "EcoStar", "model": null, "details": ["2 ton"], "quantity": 2, "unit": null}
+        ],
+        "note": "aadha cash, baqi udhaar"
+      }
+    },
+    {
+      "id": "P07",
+      "language": "roman_urdu",
+      "tests": "forwarded order with no customer name, dozen and piece units, istri -> iron",
+      "message": "1 darjan Dawlance DWSI 2322 istri aur 3 adad Dawlance DWEK-7100 kettle",
+      "expected": {
+        "intent": "order",
+        "customer_name": null,
+        "payment": null,
+        "items": [
+          {"text": "1 darjan Dawlance DWSI 2322 istri", "item": "iron", "brand": "Dawlance", "model": "DWSI 2322", "details": [], "quantity": 1, "unit": "dozen"},
+          {"text": "3 adad Dawlance DWEK-7100 kettle", "item": "electric kettle", "brand": "Dawlance", "model": "DWEK-7100", "details": [], "quantity": 3, "unit": "piece"}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P08",
+      "language": "roman_urdu",
+      "tests": "stock query: one item, no customer (chat command)",
+      "message": "Gree 1.5 ton AC ka stock kitna hai",
+      "expected": {
+        "intent": "stock_query",
+        "customer_name": null,
+        "payment": null,
+        "items": [
+          {"text": "Gree 1.5 ton AC", "item": "ac", "brand": "Gree", "model": null, "details": ["1.5 ton"], "quantity": 1, "unit": null}
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "P09",
+      "language": "roman_urdu",
+      "tests": "khata query: customer only, no items (chat command)",
+      "message": "Kamran ka khata batao",
+      "expected": {
+        "intent": "khata_query",
+        "customer_name": "Kamran",
+        "payment": null,
+        "items": [],
+        "note": null
+      }
+    },
+    {
+      "id": "P10",
+      "language": "roman_urdu",
+      "tests": "mark delivered: customer only, no items (chat command)",
+      "message": "Sana ka order deliver ho gaya",
+      "expected": {
+        "intent": "mark_delivered",
+        "customer_name": "Sana",
+        "payment": null,
+        "items": [],
+        "note": null
+      }
+    },
+    {
+      "id": "P11",
+      "language": "roman_urdu",
+      "tests": "not an order or command -> unknown, everything empty",
+      "message": "Assalam o alaikum bhai, kal shop khuli hogi?",
+      "expected": {
+        "intent": "unknown",
+        "customer_name": null,
+        "payment": null,
+        "items": [],
+        "note": null
+      }
+    }
+  ]
+}

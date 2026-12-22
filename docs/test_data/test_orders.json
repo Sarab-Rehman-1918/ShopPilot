@@ -1,0 +1,3166 @@
+{
+ "schema_version": "1.0",
+ "about": "100 test orders with the correct parser answer, customer match and product match. Products come from backend/db/demo/demo_catalogue_appliances.csv. Demo data only. Check with: py check_test_data.py",
+ "orders": [
+  {
+   "id": "T001",
+   "language": "roman_urdu",
+   "message": "Kamran Raza ke liye 1 Gree GS-18PITH11W AC aur 2 Dawlance DWEK-7100 kettle, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Raza",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "1 Gree GS-18PITH11W AC",
+      "item": "ac",
+      "brand": "Gree",
+      "model": "GS-18PITH11W",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "2 Dawlance DWEK-7100 kettle",
+      "item": "electric kettle",
+      "brand": "Dawlance",
+      "model": "DWEK-7100",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Raza",
+   "item_matches": [
+    {
+     "match": "Gree GS-18PITH11W Split 1.5 ton AC"
+    },
+    {
+     "match": "Dawlance DWEK-7100 Electric Kettle Small Appliance"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": false
+   }
+  },
+  {
+   "id": "T002",
+   "language": "roman_urdu",
+   "message": "Butt sahib 3 set Dawlance dedh ton AC, 2 TCL 43S51K LED",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Butt",
+    "payment": null,
+    "items": [
+     {
+      "text": "3 set Dawlance dedh ton AC",
+      "item": "ac",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [
+       "1.5 ton"
+      ],
+      "quantity": 3,
+      "unit": "set"
+     },
+     {
+      "text": "2 TCL 43S51K LED",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "43S51K",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Butt",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": "TCL 43S51K 2K QLED 43 inch LED TV"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": false
+   }
+  },
+  {
+   "id": "T003",
+   "language": "roman_urdu",
+   "message": "2 TCL 55P7L LED bhej do Sana baji ko, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "2 TCL 55P7L LED",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "55P7L",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": "TCL 55P7L 4K QLED 55 inch LED TV"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": false
+   }
+  },
+  {
+   "id": "T004",
+   "language": "roman_urdu",
+   "message": "bilal hall road ke liye 1 Super Asia SA-270 washing machine aur 1 spinner, kal tak bhej dena",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal Hall Road",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Super Asia SA-270 washing machine",
+      "item": "washing machine",
+      "brand": "Super Asia",
+      "model": "SA-270",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 spinner",
+      "item": "spinner",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": "kal tak bhej dena"
+   },
+   "customer_match": "Bilal Ahmed",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T005",
+   "language": "roman_urdu",
+   "message": "Imran ko ek Dawlance 9178 Chrome Pro fridge, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "ek Dawlance 9178 Chrome Pro fridge",
+      "item": "refrigerator",
+      "brand": "Dawlance",
+      "model": "9178",
+      "details": [
+       "Chrome Pro"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Imran Qureshi",
+   "item_matches": [
+    {
+     "match": "Dawlance 9178 WB Chrome Pro Refrigerator"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": false
+   }
+  },
+  {
+   "id": "T006",
+   "language": "roman_urdu",
+   "message": "Usman Ghani 4 Gree GFN-AC100MW pankhe, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman Ghani",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "4 Gree GFN-AC100MW pankhe",
+      "item": "fan",
+      "brand": "Gree",
+      "model": "GFN-AC100MW",
+      "details": [],
+      "quantity": 4,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": [
+    {
+     "match": "Gree GFN-AC100MW Electric Fan"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": false
+   }
+  },
+  {
+   "id": "T007",
+   "language": "roman_urdu",
+   "message": "Hamza ke liye 1 Dawlance DW-295 microwave aur 1 Dawlance DWT 4220 toaster",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance DW-295 microwave",
+      "item": "microwave oven",
+      "brand": "Dawlance",
+      "model": "DW-295",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DWT 4220 toaster",
+      "item": "toaster",
+      "brand": "Dawlance",
+      "model": "DWT 4220",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [
+    {
+     "match": "Dawlance DW-295 Microwave Oven"
+    },
+    {
+     "match": "Dawlance DWT 4220 W Toaster Small Appliance"
+    }
+   ]
+  },
+  {
+   "id": "T008",
+   "language": "roman_urdu",
+   "message": "Faisal bhai 2 Super Asia EH-640 Plus geyser, aadha cash aadha udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Super Asia EH-640 Plus geyser",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "EH-640",
+      "details": [
+       "Plus"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": "aadha cash, aadha udhaar"
+   },
+   "customer_match": "Faisal Mehmood",
+   "item_matches": [
+    {
+     "match": "Super Asia EH-640 Plus Smart Plus series, electric 44 L Water Heater"
+    }
+   ]
+  },
+  {
+   "id": "T009",
+   "language": "roman_urdu",
+   "message": "Mirza Batteries 2 Super Asia GEH-725Ai gas geyser",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Mirza Batteries",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Super Asia GEH-725Ai gas geyser",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "GEH-725Ai",
+      "details": [
+       "gas"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kashif Mirza",
+   "item_matches": [
+    {
+     "match": "Super Asia GEH-725Ai Dual (gas + electric) 25 gallon Water Heater"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": false
+   }
+  },
+  {
+   "id": "T010",
+   "language": "roman_urdu",
+   "message": "Zubair ke liye 1 TCL dedh ton AC",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 TCL dedh ton AC",
+      "item": "ac",
+      "brand": "TCL",
+      "model": null,
+      "details": [
+       "1.5 ton"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Zubair Hassan",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": false
+   }
+  },
+  {
+   "id": "T011",
+   "language": "roman_urdu",
+   "message": "Adeel 1 Haier fridge aur 1 Dawlance DS 9000 spinner",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Adeel",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Haier fridge",
+      "item": "refrigerator",
+      "brand": "Haier",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DS 9000 spinner",
+      "item": "spinner",
+      "brand": "Dawlance",
+      "model": "DS 9000",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Adeel Anwar",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    },
+    {
+     "match": "Dawlance DS 9000 Spinner Grey Black Washing Machine"
+    }
+   ]
+  },
+  {
+   "id": "T012",
+   "language": "roman_urdu",
+   "message": "Nadeem Shah 2 darjan Dawlance DWSI 2322 istri",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nadeem Shah",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 darjan Dawlance DWSI 2322 istri",
+      "item": "iron",
+      "brand": "Dawlance",
+      "model": "DWSI 2322",
+      "details": [],
+      "quantity": 2,
+      "unit": "dozen"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [
+    {
+     "match": "Dawlance DWSI 2322 CX Steam Iron Small Appliance"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": true
+   }
+  },
+  {
+   "id": "T013",
+   "language": "roman_urdu",
+   "message": "Waqas ko 1 dawlence 9101 bedroom fridge, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Waqas",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 dawlence 9101 bedroom fridge",
+      "item": "refrigerator",
+      "brand": "Dawlance",
+      "model": "9101",
+      "details": [
+       "bedroom"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Waqas Javed",
+   "item_matches": [
+    {
+     "match": "Dawlance 9101.0 Bedroom Refrigerator"
+    }
+   ]
+  },
+  {
+   "id": "T014",
+   "language": "roman_urdu",
+   "message": "Rizwan bhai 1 Gree 2 ton cabinet AC aur 10 meter copper pipe",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rizwan",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Gree 2 ton cabinet AC",
+      "item": "ac",
+      "brand": "Gree",
+      "model": null,
+      "details": [
+       "2 ton",
+       "cabinet"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "10 meter copper pipe",
+      "item": "copper pipe",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 10,
+      "unit": "metre"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rizwan Siddiqui",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ]
+  },
+  {
+   "id": "T015",
+   "language": "roman_urdu",
+   "message": "Asif Nawaz ke liye 3 Gree GEH18-2500C oil heater, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Asif Nawaz",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "3 Gree GEH18-2500C oil heater",
+      "item": "room heater",
+      "brand": "Gree",
+      "model": "GEH18-2500C",
+      "details": [
+       "oil"
+      ],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Asif Nawaz",
+   "item_matches": [
+    {
+     "match": "Gree GEH18-2500C Electric oil heater Room Heater"
+    }
+   ]
+  },
+  {
+   "id": "T016",
+   "language": "roman_urdu",
+   "message": "Tahir sahib 1 TCL 65P6L LED aur 1 wall bracket",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tahir",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 TCL 65P6L LED",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "65P6L",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 wall bracket",
+      "item": "wall bracket",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Tahir Mahmood",
+   "item_matches": [
+    {
+     "match": "TCL 65P6L 4K UHD 65 inch LED TV"
+    },
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ]
+  },
+  {
+   "id": "T017",
+   "language": "roman_urdu",
+   "message": "Shahid ko do adad Dawlance DWAF 3374 air fryer",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shahid",
+    "payment": null,
+    "items": [
+     {
+      "text": "do adad Dawlance DWAF 3374 air fryer",
+      "item": "air fryer",
+      "brand": "Dawlance",
+      "model": "DWAF 3374",
+      "details": [],
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Shahid Latif",
+   "item_matches": [
+    {
+     "match": "Dawlance DWAF 3374 B Air Fryer Small Appliance"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": false
+   }
+  },
+  {
+   "id": "T018",
+   "language": "roman_urdu",
+   "message": "Junaid ke liye 1 EcoStar WD-450F dispenser, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Junaid",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 EcoStar WD-450F dispenser",
+      "item": "water dispenser",
+      "brand": "EcoStar",
+      "model": "WD-450F",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Junaid Aslam",
+   "item_matches": [
+    {
+     "match": "EcoStar WD-450F Water Dispenser"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": false
+   }
+  },
+  {
+   "id": "T019",
+   "language": "roman_urdu",
+   "message": "Naveed 1 Super Asia SA-290 washing machine aur 1 Super Asia SD-570 spinner",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Naveed",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Super Asia SA-290 washing machine",
+      "item": "washing machine",
+      "brand": "Super Asia",
+      "model": "SA-290",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Super Asia SD-570 spinner",
+      "item": "spinner",
+      "brand": "Super Asia",
+      "model": "SD-570",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Naveed Iqbal",
+   "item_matches": [
+    {
+     "match": "Super Asia SA-290 Big Wash 15 kg Washing Machine"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T020",
+   "language": "roman_urdu",
+   "message": "Farhan bhai 2 Dawlance DF-400 Inverter deep freezer, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Farhan",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "2 Dawlance DF-400 Inverter deep freezer",
+      "item": "deep freezer",
+      "brand": "Dawlance",
+      "model": "DF-400",
+      "details": [
+       "inverter"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Farhan Yousaf",
+   "item_matches": [
+    {
+     "match": "Dawlance DF-400 Inverter Stucco Deep Freezer"
+    }
+   ]
+  },
+  {
+   "id": "T021",
+   "language": "roman_urdu",
+   "message": "Saima baji ke liye 1 Dawlance DWHD 7082 hair dryer aur 1 Dawlance DWHB 81762 hand blender",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Saima",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance DWHD 7082 hair dryer",
+      "item": "hair dryer",
+      "brand": "Dawlance",
+      "model": "DWHD 7082",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DWHB 81762 hand blender",
+      "item": "hand blender",
+      "brand": "Dawlance",
+      "model": "DWHB 81762",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Saima Javed",
+   "item_matches": [
+    {
+     "match": "Dawlance DWHD 7082 Hair Dryer Small Appliance"
+    },
+    {
+     "match": "Dawlance DWHB 81762 BX Hand Blender Small Appliance"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": false
+   }
+  },
+  {
+   "id": "T022",
+   "language": "roman_urdu",
+   "message": "Nazia ko ek Gree GA-350W1 air purifier",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nazia",
+    "payment": null,
+    "items": [
+     {
+      "text": "ek Gree GA-350W1 air purifier",
+      "item": "air purifier",
+      "brand": "Gree",
+      "model": "GA-350W1",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nazia Parveen",
+   "item_matches": [
+    {
+     "match": "Gree GA-350W1 Air Purifier"
+    }
+   ]
+  },
+  {
+   "id": "T023",
+   "language": "roman_urdu",
+   "message": "Rabia 1 Dawlance microwave",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rabia",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance microwave",
+      "item": "microwave oven",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rabia Anjum",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T024",
+   "language": "roman_urdu",
+   "message": "Hina ke liye 1 TCL 43P7L LED aur 1 Dawlance DW 560 INV microwave, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hina",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 TCL 43P7L LED",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "43P7L",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DW 560 INV microwave",
+      "item": "microwave oven",
+      "brand": "Dawlance",
+      "model": "DW 560",
+      "details": [
+       "inverter"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hina Sohail",
+   "item_matches": [
+    {
+     "match": "TCL 43P7L 4K QLED 43 inch LED TV"
+    },
+    {
+     "match": "Dawlance DW 560 INV Microwave Oven"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": true
+   }
+  },
+  {
+   "id": "T025",
+   "language": "roman_urdu",
+   "message": "Ayesha ko 1 Super Asia SEH-16 instant geyser",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Ayesha",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Super Asia SEH-16 instant geyser",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "SEH-16",
+      "details": [
+       "instant"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Ayesha Karim",
+   "item_matches": [
+    {
+     "match": "Super Asia SEH-16 Electric (small) 16 L Water Heater"
+    }
+   ]
+  },
+  {
+   "id": "T026",
+   "language": "roman_urdu",
+   "message": "Tariq Electronics 5 set TCL 18T3-PRO-11 AC, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tariq Electronics",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "5 set TCL 18T3-PRO-11 AC",
+      "item": "ac",
+      "brand": "TCL",
+      "model": "18T3-PRO-11",
+      "details": [],
+      "quantity": 5,
+      "unit": "set"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Tariq Mahmood",
+   "item_matches": [
+    {
+     "match": "TCL 18T3-PRO-11 BreezeIN 1.5 ton AC"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": true
+   }
+  },
+  {
+   "id": "T027",
+   "language": "roman_urdu",
+   "message": "Javed Sultan 1 Gree GFN-AE300RW cooler",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Javed Sultan",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Gree GFN-AE300RW cooler",
+      "item": "air cooler",
+      "brand": "Gree",
+      "model": "GFN-AE300RW",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Javed Sultan",
+   "item_matches": [
+    {
+     "match": "Gree GFN-AE300RW Air Cooler"
+    }
+   ]
+  },
+  {
+   "id": "T028",
+   "language": "roman_urdu",
+   "message": "Kamran ke liye 2 EcoStar ES-18PR02W AC",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 EcoStar ES-18PR02W AC",
+      "item": "ac",
+      "brand": "EcoStar",
+      "model": "ES-18PR02W",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": "EcoStar ES-18PR02W ( T3 ) T3 PRINCE Series 1.5 ton AC"
+    }
+   ]
+  },
+  {
+   "id": "T029",
+   "language": "roman_urdu",
+   "message": "Mahmood sahib 1 Dawlance Mega Flex 30 AC",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Mahmood",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance Mega Flex 30 AC",
+      "item": "ac",
+      "brand": "Dawlance",
+      "model": "30",
+      "details": [
+       "Mega Flex"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": true
+   }
+  },
+  {
+   "id": "T030",
+   "language": "roman_urdu",
+   "message": "Kamran Akhtar 1 Dawlance DDW 1470 dishwasher aur 1 Dawlance DHG 590 hob, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Akhtar",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 Dawlance DDW 1470 dishwasher",
+      "item": "dishwasher",
+      "brand": "Dawlance",
+      "model": "DDW 1470",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DHG 590 hob",
+      "item": "hob",
+      "brand": "Dawlance",
+      "model": "DHG 590",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Akhtar",
+   "item_matches": [
+    {
+     "match": "Dawlance DDW 1470 GB INV Dishwasher"
+    },
+    {
+     "match": "Dawlance DHG 590 BI Hob"
+    }
+   ]
+  },
+  {
+   "id": "T031",
+   "language": "roman_urdu",
+   "message": "Sana Malik ko 1 Orient 1.5 ton AC",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana Malik",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Orient 1.5 ton AC",
+      "item": "ac",
+      "brand": "Orient",
+      "model": null,
+      "details": [
+       "1.5 ton"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Sana Malik",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ]
+  },
+  {
+   "id": "T032",
+   "language": "roman_urdu",
+   "message": "Bilal Akhtar 1 TCL 12SVN-AI-21 AC aur 1 AC stand",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal Akhtar",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 TCL 12SVN-AI-21 AC",
+      "item": "ac",
+      "brand": "TCL",
+      "model": "12SVN-AI-21",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 AC stand",
+      "item": "ac stand",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Bilal Akhtar",
+   "item_matches": [
+    {
+     "match": "TCL 12SVN-AI-21 SaveIN 1 ton AC"
+    },
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ]
+  },
+  {
+   "id": "T033",
+   "language": "roman_urdu",
+   "message": "1 Dawlance DBMO 25 built-in oven aur 1 Dawlance DCB 7530 hood",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance DBMO 25 built-in oven",
+      "item": "built-in oven",
+      "brand": "Dawlance",
+      "model": "DBMO 25",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DCB 7530 hood",
+      "item": "hood",
+      "brand": "Dawlance",
+      "model": "DCB 7530",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": "Dawlance DCB 7530 B Hood"
+    }
+   ]
+  },
+  {
+   "id": "T034",
+   "language": "roman_urdu",
+   "message": "Imran Qureshi ke liye 2 Dawlance DWTB-520 blender, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran Qureshi",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "2 Dawlance DWTB-520 blender",
+      "item": "blender",
+      "brand": "Dawlance",
+      "model": "DWTB-520",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Imran Qureshi",
+   "item_matches": [
+    {
+     "match": "Dawlance DWTB-520 B Table Blender Small Appliance"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": true
+   }
+  },
+  {
+   "id": "T035",
+   "language": "roman_urdu",
+   "message": "Usman 1 Gree 1 ton AC aur 2 Gree pankha, kal subah bhej dena",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Gree 1 ton AC",
+      "item": "ac",
+      "brand": "Gree",
+      "model": null,
+      "details": [
+       "1 ton"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "2 Gree pankha",
+      "item": "fan",
+      "brand": "Gree",
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": "kal subah bhej dena"
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T036",
+   "language": "roman_urdu",
+   "message": "Faisal Electric Store 2 Super Asia HH-1045 heater",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal Electric Store",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Super Asia HH-1045 heater",
+      "item": "room heater",
+      "brand": "Super Asia",
+      "model": "HH-1045",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Faisal Mehmood",
+   "item_matches": [
+    {
+     "match": "Super Asia HH-1045 Halogen heater Room Heater"
+    }
+   ]
+  },
+  {
+   "id": "T037",
+   "language": "roman_urdu",
+   "message": "Hamza 1 Dawlance DWT 9560 automatic, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 Dawlance DWT 9560 automatic",
+      "item": "automatic",
+      "brand": "Dawlance",
+      "model": "DWT 9560",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [
+    {
+     "match": "Dawlance DWT 9560 Automatic Washing Machine"
+    }
+   ]
+  },
+  {
+   "id": "T038",
+   "language": "roman_urdu",
+   "message": "Akhtar sahib 1 TCL 55 inch LED",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Akhtar",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 TCL 55 inch LED",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": null,
+      "details": [
+       "55 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T039",
+   "language": "roman_urdu",
+   "message": "Zubair Hassan ke liye teen Dawlance DWVC 70322 vacuum cleaner",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair Hassan",
+    "payment": null,
+    "items": [
+     {
+      "text": "teen Dawlance DWVC 70322 vacuum cleaner",
+      "item": "vacuum cleaner",
+      "brand": "Dawlance",
+      "model": "DWVC 70322",
+      "details": [],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Zubair Hassan",
+   "item_matches": [
+    {
+     "match": "Dawlance DWVC 70322 WI Vacuum Cleaner Small Appliance"
+    }
+   ]
+  },
+  {
+   "id": "T040",
+   "language": "roman_urdu",
+   "message": "Adeel Anwar 1 super asiya SA-240 washing machine",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Adeel Anwar",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 super asiya SA-240 washing machine",
+      "item": "washing machine",
+      "brand": "Super Asia",
+      "model": "SA-240",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Adeel Anwar",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T041",
+   "language": "roman_urdu",
+   "message": "Saleem bhai 1 Gree GW-JL500FS dispenser, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Saleem",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 Gree GW-JL500FS dispenser",
+      "item": "water dispenser",
+      "brand": "Gree",
+      "model": "GW-JL500FS",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "new",
+   "item_matches": [
+    {
+     "match": "Gree GW-JL500FS/FC Water Dispenser"
+    }
+   ]
+  },
+  {
+   "id": "T042",
+   "language": "roman_urdu",
+   "message": "Kashif ko 1 EcoStar EW-F1202DC automatic washing machine, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kashif",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "1 EcoStar EW-F1202DC automatic washing machine",
+      "item": "washing machine",
+      "brand": "EcoStar",
+      "model": "EW-F1202DC",
+      "details": [
+       "automatic"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kashif Mirza",
+   "item_matches": [
+    {
+     "match": "EcoStar EW-F1202DC Fully automatic (top load) 12 kg Washing Machine"
+    }
+   ]
+  },
+  {
+   "id": "T043",
+   "language": "roman_urdu",
+   "message": "Gree 1.5 ton AC ka stock kitna hai",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "Gree 1.5 ton AC",
+      "item": "ac",
+      "brand": "Gree",
+      "model": null,
+      "details": [
+       "1.5 ton"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T044",
+   "language": "roman_urdu",
+   "message": "TCL 55P7L LED ka stock batao",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "TCL 55P7L LED",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "55P7L",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "TCL 55P7L 4K QLED 55 inch LED TV"
+    }
+   ]
+  },
+  {
+   "id": "T045",
+   "language": "roman_urdu",
+   "message": "Super Asia SEH-16 geyser kitne pade hain",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "Super Asia SEH-16 geyser",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "SEH-16",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Super Asia SEH-16 Electric (small) 16 L Water Heater"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": false
+   }
+  },
+  {
+   "id": "T046",
+   "language": "roman_urdu",
+   "message": "Kamran Raza ka khata batao",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Kamran Raza",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Kamran Raza",
+   "item_matches": [],
+   "voice": {
+    "member": 2,
+    "noise": false
+   }
+  },
+  {
+   "id": "T047",
+   "language": "roman_urdu",
+   "message": "Bilal ka khata kitna hai",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Bilal",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [],
+   "voice": {
+    "member": 3,
+    "noise": false
+   }
+  },
+  {
+   "id": "T048",
+   "language": "roman_urdu",
+   "message": "Sana Iqbal ka order deliver ho gaya",
+   "expected": {
+    "intent": "mark_delivered",
+    "customer_name": "Sana Iqbal",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Sana Iqbal",
+   "item_matches": []
+  },
+  {
+   "id": "T049",
+   "language": "roman_urdu",
+   "message": "Nadeem ka order deliver kar diya",
+   "expected": {
+    "intent": "mark_delivered",
+    "customer_name": "Nadeem",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [],
+   "voice": {
+    "member": 4,
+    "noise": false
+   }
+  },
+  {
+   "id": "T050",
+   "language": "roman_urdu",
+   "message": "Bhai kal shop kitne baje khulegi?",
+   "expected": {
+    "intent": "unknown",
+    "customer_name": null,
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": []
+  },
+  {
+   "id": "T051",
+   "language": "urdu",
+   "message": "عمران کے لیے ایک ڈاؤلینس ڈیڑھ ٹن اے سی اور دو گری GFN-AC100MW پنکھے",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ڈاؤلینس ڈیڑھ ٹن اے سی",
+      "item": "ac",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [
+       "1.5 ton"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "دو گری GFN-AC100MW پنکھے",
+      "item": "fan",
+      "brand": "Gree",
+      "model": "GFN-AC100MW",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Imran Qureshi",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    },
+    {
+     "match": "Gree GFN-AC100MW Electric Fan"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": true
+   }
+  },
+  {
+   "id": "T052",
+   "language": "urdu",
+   "message": "کامران کو تین ٹی سی ایل 43S51K ایل ای ڈی، ادھار",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "تین ٹی سی ایل 43S51K ایل ای ڈی",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "43S51K",
+      "details": [],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": "TCL 43S51K 2K QLED 43 inch LED TV"
+    }
+   ]
+  },
+  {
+   "id": "T053",
+   "language": "urdu",
+   "message": "ثنا اقبال کے لیے ایک ڈاؤلینس 9178 Chrome Pro فریج",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana Iqbal",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ڈاؤلینس 9178 Chrome Pro فریج",
+      "item": "refrigerator",
+      "brand": "Dawlance",
+      "model": "9178",
+      "details": [
+       "Chrome Pro"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Sana Iqbal",
+   "item_matches": [
+    {
+     "match": "Dawlance 9178 WB Chrome Pro Refrigerator"
+    }
+   ]
+  },
+  {
+   "id": "T054",
+   "language": "urdu",
+   "message": "عثمان کو دو سپر ایشیا SA-290 واشنگ مشین، نقد",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "دو سپر ایشیا SA-290 واشنگ مشین",
+      "item": "washing machine",
+      "brand": "Super Asia",
+      "model": "SA-290",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Usman Ghani",
+   "item_matches": [
+    {
+     "match": "Super Asia SA-290 Big Wash 15 kg Washing Machine"
+    }
+   ]
+  },
+  {
+   "id": "T055",
+   "language": "urdu",
+   "message": "حمزہ کے لیے ایک سپر ایشیا گیزر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک سپر ایشیا گیزر",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": true
+   }
+  },
+  {
+   "id": "T056",
+   "language": "urdu",
+   "message": "فیصل کو ایک ہائیر فریج اور ایک ڈاؤلینس DW-295 مائیکرو ویو",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ہائیر فریج",
+      "item": "refrigerator",
+      "brand": "Haier",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "ایک ڈاؤلینس DW-295 مائیکرو ویو",
+      "item": "microwave oven",
+      "brand": "Dawlance",
+      "model": "DW-295",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Faisal Mehmood",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    },
+    {
+     "match": "Dawlance DW-295 Microwave Oven"
+    }
+   ]
+  },
+  {
+   "id": "T057",
+   "language": "urdu",
+   "message": "زبیر کے لیے دو گری GS-18PITH11W اے سی، ادھار",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "دو گری GS-18PITH11W اے سی",
+      "item": "ac",
+      "brand": "Gree",
+      "model": "GS-18PITH11W",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Zubair Hassan",
+   "item_matches": [
+    {
+     "match": "Gree GS-18PITH11W Split 1.5 ton AC"
+    }
+   ]
+  },
+  {
+   "id": "T058",
+   "language": "urdu",
+   "message": "ندیم شاہ کو چار ٹی سی ایل 65P6L ایل ای ڈی",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nadeem Shah",
+    "payment": null,
+    "items": [
+     {
+      "text": "چار ٹی سی ایل 65P6L ایل ای ڈی",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "65P6L",
+      "details": [],
+      "quantity": 4,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [
+    {
+     "match": "TCL 65P6L 4K UHD 65 inch LED TV"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": true
+   }
+  },
+  {
+   "id": "T059",
+   "language": "urdu",
+   "message": "وقاص کے لیے ایک ڈاؤلینس DF-400 Inverter ڈیپ فریزر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Waqas",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ڈاؤلینس DF-400 Inverter ڈیپ فریزر",
+      "item": "deep freezer",
+      "brand": "Dawlance",
+      "model": "DF-400",
+      "details": [
+       "inverter"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Waqas Javed",
+   "item_matches": [
+    {
+     "match": "Dawlance DF-400 Inverter Stucco Deep Freezer"
+    }
+   ]
+  },
+  {
+   "id": "T060",
+   "language": "urdu",
+   "message": "رضوان کو ایک گری GEH18-2500C ہیٹر اور ایک سپر ایشیا HH-1045 ہیٹر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rizwan",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک گری GEH18-2500C ہیٹر",
+      "item": "room heater",
+      "brand": "Gree",
+      "model": "GEH18-2500C",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "ایک سپر ایشیا HH-1045 ہیٹر",
+      "item": "room heater",
+      "brand": "Super Asia",
+      "model": "HH-1045",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rizwan Siddiqui",
+   "item_matches": [
+    {
+     "match": "Gree GEH18-2500C Electric oil heater Room Heater"
+    },
+    {
+     "match": "Super Asia HH-1045 Halogen heater Room Heater"
+    }
+   ]
+  },
+  {
+   "id": "T061",
+   "language": "urdu",
+   "message": "طاہر محمود کے لیے ایک ایکو اسٹار WD-450F ڈسپنسر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tahir Mahmood",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ایکو اسٹار WD-450F ڈسپنسر",
+      "item": "water dispenser",
+      "brand": "EcoStar",
+      "model": "WD-450F",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Tahir Mahmood",
+   "item_matches": [
+    {
+     "match": "EcoStar WD-450F Water Dispenser"
+    }
+   ]
+  },
+  {
+   "id": "T062",
+   "language": "urdu",
+   "message": "شاہد کو دو ڈاؤلینس DWEK-7100 کیتلی، نقد",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shahid",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "دو ڈاؤلینس DWEK-7100 کیتلی",
+      "item": "electric kettle",
+      "brand": "Dawlance",
+      "model": "DWEK-7100",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Shahid Latif",
+   "item_matches": [
+    {
+     "match": "Dawlance DWEK-7100 Electric Kettle Small Appliance"
+    }
+   ]
+  },
+  {
+   "id": "T063",
+   "language": "urdu",
+   "message": "جنید کے لیے ایک ٹی سی ایل 55 انچ ایل ای ڈی",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Junaid",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ٹی سی ایل 55 انچ ایل ای ڈی",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": null,
+      "details": [
+       "55 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Junaid Aslam",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": true
+   }
+  },
+  {
+   "id": "T064",
+   "language": "urdu",
+   "message": "نوید کو ایک ڈاؤلینس DS 9000 اسپنر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Naveed",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ڈاؤلینس DS 9000 اسپنر",
+      "item": "spinner",
+      "brand": "Dawlance",
+      "model": "DS 9000",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Naveed Iqbal",
+   "item_matches": [
+    {
+     "match": "Dawlance DS 9000 Spinner Grey Black Washing Machine"
+    }
+   ]
+  },
+  {
+   "id": "T065",
+   "language": "urdu",
+   "message": "فرحان کے لیے پانچ سیٹ ایکو اسٹار ES-18PR02W اے سی، آدھا نقد آدھا ادھار",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Farhan",
+    "payment": null,
+    "items": [
+     {
+      "text": "پانچ سیٹ ایکو اسٹار ES-18PR02W اے سی",
+      "item": "ac",
+      "brand": "EcoStar",
+      "model": "ES-18PR02W",
+      "details": [],
+      "quantity": 5,
+      "unit": "set"
+     }
+    ],
+    "note": "آدھا نقد، آدھا ادھار"
+   },
+   "customer_match": "Farhan Yousaf",
+   "item_matches": [
+    {
+     "match": "EcoStar ES-18PR02W ( T3 ) T3 PRINCE Series 1.5 ton AC"
+    }
+   ]
+  },
+  {
+   "id": "T066",
+   "language": "urdu",
+   "message": "صائمہ کو ایک ڈاؤلینس DWSI 2322 استری",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Saima",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ڈاؤلینس DWSI 2322 استری",
+      "item": "iron",
+      "brand": "Dawlance",
+      "model": "DWSI 2322",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Saima Javed",
+   "item_matches": [
+    {
+     "match": "Dawlance DWSI 2322 CX Steam Iron Small Appliance"
+    }
+   ]
+  },
+  {
+   "id": "T067",
+   "language": "urdu",
+   "message": "نازیہ کے لیے ایک ڈاؤلینس DWAF 3374 ایئر فرائر",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nazia",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ڈاؤلینس DWAF 3374 ایئر فرائر",
+      "item": "air fryer",
+      "brand": "Dawlance",
+      "model": "DWAF 3374",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nazia Parveen",
+   "item_matches": [
+    {
+     "match": "Dawlance DWAF 3374 B Air Fryer Small Appliance"
+    }
+   ]
+  },
+  {
+   "id": "T068",
+   "language": "urdu",
+   "message": "ربیعہ کو ایک سپر ایشیا SA-270 واشنگ مشین",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rabia",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک سپر ایشیا SA-270 واشنگ مشین",
+      "item": "washing machine",
+      "brand": "Super Asia",
+      "model": "SA-270",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rabia Anjum",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": true
+   }
+  },
+  {
+   "id": "T069",
+   "language": "urdu",
+   "message": "حنا کے لیے ایک گری GA-350W1 ایئر پیوریفائر، کل صبح بھیج دینا",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hina",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک گری GA-350W1 ایئر پیوریفائر",
+      "item": "air purifier",
+      "brand": "Gree",
+      "model": "GA-350W1",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": "کل صبح بھیج دینا"
+   },
+   "customer_match": "Hina Sohail",
+   "item_matches": [
+    {
+     "match": "Gree GA-350W1 Air Purifier"
+    }
+   ]
+  },
+  {
+   "id": "T070",
+   "language": "urdu",
+   "message": "کاشف مرزا کو دو سپر ایشیا GEH-725Ai گیزر، ادھار",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kashif Mirza",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "دو سپر ایشیا GEH-725Ai گیزر",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "GEH-725Ai",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kashif Mirza",
+   "item_matches": [
+    {
+     "match": "Super Asia GEH-725Ai Dual (gas + electric) 25 gallon Water Heater"
+    }
+   ]
+  },
+  {
+   "id": "T071",
+   "language": "urdu",
+   "message": "دو ٹی سی ایل 12SVN-AI-21 اے سی بھیج دو",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "دو ٹی سی ایل 12SVN-AI-21 اے سی",
+      "item": "ac",
+      "brand": "TCL",
+      "model": "12SVN-AI-21",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "TCL 12SVN-AI-21 SaveIN 1 ton AC"
+    }
+   ]
+  },
+  {
+   "id": "T072",
+   "language": "urdu",
+   "message": "گری ڈیڑھ ٹن اے سی کا اسٹاک کتنا ہے",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "گری ڈیڑھ ٹن اے سی",
+      "item": "ac",
+      "brand": "Gree",
+      "model": null,
+      "details": [
+       "1.5 ton"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T073",
+   "language": "urdu",
+   "message": "سلیم کا کھاتہ بتاؤ",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Saleem",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "new",
+   "item_matches": []
+  },
+  {
+   "id": "T074",
+   "language": "urdu",
+   "message": "جاوید سلطان کا آرڈر ڈیلیور ہو گیا",
+   "expected": {
+    "intent": "mark_delivered",
+    "customer_name": "Javed Sultan",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Javed Sultan",
+   "item_matches": []
+  },
+  {
+   "id": "T075",
+   "language": "urdu",
+   "message": "السلام علیکم، آج دکان کب تک کھلی ہے؟",
+   "expected": {
+    "intent": "unknown",
+    "customer_name": null,
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": []
+  },
+  {
+   "id": "T076",
+   "language": "english",
+   "message": "For Kamran Raza: 2 Gree GS-18PITH11W ACs and 1 Dawlance DW-295 microwave, on credit",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Raza",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "2 Gree GS-18PITH11W ACs",
+      "item": "ac",
+      "brand": "Gree",
+      "model": "GS-18PITH11W",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DW-295 microwave",
+      "item": "microwave oven",
+      "brand": "Dawlance",
+      "model": "DW-295",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Raza",
+   "item_matches": [
+    {
+     "match": "Gree GS-18PITH11W Split 1.5 ton AC"
+    },
+    {
+     "match": "Dawlance DW-295 Microwave Oven"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": false
+   }
+  },
+  {
+   "id": "T077",
+   "language": "english",
+   "message": "Butt Electronics needs 4 TCL 43P7L LEDs",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Butt Electronics",
+    "payment": null,
+    "items": [
+     {
+      "text": "4 TCL 43P7L LEDs",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "43P7L",
+      "details": [],
+      "quantity": 4,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kamran Butt",
+   "item_matches": [
+    {
+     "match": "TCL 43P7L 4K QLED 43 inch LED TV"
+    }
+   ]
+  },
+  {
+   "id": "T078",
+   "language": "english",
+   "message": "Send 1 Dawlance 1.5 ton inverter AC to Sana",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sana",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance 1.5 ton inverter AC",
+      "item": "ac",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [
+       "1.5 ton",
+       "inverter"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "ask",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T079",
+   "language": "english",
+   "message": "Bilal Ahmed: 1 Super Asia SA-290 washing machine and 1 Super Asia SD-570 spinner, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal Ahmed",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 Super Asia SA-290 washing machine",
+      "item": "washing machine",
+      "brand": "Super Asia",
+      "model": "SA-290",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Super Asia SD-570 spinner",
+      "item": "spinner",
+      "brand": "Super Asia",
+      "model": "SD-570",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Bilal Ahmed",
+   "item_matches": [
+    {
+     "match": "Super Asia SA-290 Big Wash 15 kg Washing Machine"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T080",
+   "language": "english",
+   "message": "For Hamza: 1 Samsung 55 inch LED",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Samsung 55 inch LED",
+      "item": "led tv",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "55 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hamza Tariq",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ],
+   "voice": {
+    "member": 2,
+    "noise": false
+   }
+  },
+  {
+   "id": "T081",
+   "language": "english",
+   "message": "Imran wants 2 Dawlance DWHD 7082 hair dryers and 1 Dawlance DWT 4220 toaster",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Dawlance DWHD 7082 hair dryers",
+      "item": "hair dryer",
+      "brand": "Dawlance",
+      "model": "DWHD 7082",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DWT 4220 toaster",
+      "item": "toaster",
+      "brand": "Dawlance",
+      "model": "DWT 4220",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Imran Qureshi",
+   "item_matches": [
+    {
+     "match": "Dawlance DWHD 7082 Hair Dryer Small Appliance"
+    },
+    {
+     "match": "Dawlance DWT 4220 W Toaster Small Appliance"
+    }
+   ]
+  },
+  {
+   "id": "T082",
+   "language": "english",
+   "message": "Faisal Mehmood: 1 Dawlance 9149 Chrome Pro fridge",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal Mehmood",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance 9149 Chrome Pro fridge",
+      "item": "refrigerator",
+      "brand": "Dawlance",
+      "model": "9149",
+      "details": [
+       "Chrome Pro"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Faisal Mehmood",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T083",
+   "language": "english",
+   "message": "For Zubair: 3 Gree GEH18-2500C oil heaters, half cash half credit",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair",
+    "payment": null,
+    "items": [
+     {
+      "text": "3 Gree GEH18-2500C oil heaters",
+      "item": "room heater",
+      "brand": "Gree",
+      "model": "GEH18-2500C",
+      "details": [
+       "oil"
+      ],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": "half cash, half credit"
+   },
+   "customer_match": "Zubair Hassan",
+   "item_matches": [
+    {
+     "match": "Gree GEH18-2500C Electric oil heater Room Heater"
+    }
+   ]
+  },
+  {
+   "id": "T084",
+   "language": "english",
+   "message": "Mirza Batteries: 2 Super Asia EH-640 geysers",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Mirza Batteries",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Super Asia EH-640 geysers",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "EH-640",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Kashif Mirza",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T085",
+   "language": "english",
+   "message": "Please send 1 dozen Dawlance DWEK-7100 kettles to Shah Electricals",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shah Electricals",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 dozen Dawlance DWEK-7100 kettles",
+      "item": "electric kettle",
+      "brand": "Dawlance",
+      "model": "DWEK-7100",
+      "details": [],
+      "quantity": 1,
+      "unit": "dozen"
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Nadeem Shah",
+   "item_matches": [
+    {
+     "match": "Dawlance DWEK-7100 Electric Kettle Small Appliance"
+    }
+   ],
+   "voice": {
+    "member": 3,
+    "noise": false
+   }
+  },
+  {
+   "id": "T086",
+   "language": "english",
+   "message": "Waqas Javed: 1 TCL 18T3-PRO-11 AC and 1 voltage stabilizer",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Waqas Javed",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 TCL 18T3-PRO-11 AC",
+      "item": "ac",
+      "brand": "TCL",
+      "model": "18T3-PRO-11",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 voltage stabilizer",
+      "item": "voltage stabilizer",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Waqas Javed",
+   "item_matches": [
+    {
+     "match": "TCL 18T3-PRO-11 BreezeIN 1.5 ton AC"
+    },
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ],
+   "voice": {
+    "member": 5,
+    "noise": false
+   }
+  },
+  {
+   "id": "T087",
+   "language": "english",
+   "message": "For Rizwan: 1 EcoStar 2 ton floor standing AC",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rizwan",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 EcoStar 2 ton floor standing AC",
+      "item": "ac",
+      "brand": "EcoStar",
+      "model": null,
+      "details": [
+       "2 ton",
+       "floor standing"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Rizwan Siddiqui",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T088",
+   "language": "english",
+   "message": "Asif needs 2 Gree GW-JL500FS water dispensers",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Asif",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Gree GW-JL500FS water dispensers",
+      "item": "water dispenser",
+      "brand": "Gree",
+      "model": "GW-JL500FS",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Asif Nawaz",
+   "item_matches": [
+    {
+     "match": "Gree GW-JL500FS/FC Water Dispenser"
+    }
+   ]
+  },
+  {
+   "id": "T089",
+   "language": "english",
+   "message": "Tariq Mahmood: 1 Dawlance DMB 4467 mini bar fridge, deliver tomorrow morning",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tariq Mahmood",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance DMB 4467 mini bar fridge",
+      "item": "refrigerator",
+      "brand": "Dawlance",
+      "model": "DMB 4467",
+      "details": [
+       "mini bar"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": "deliver tomorrow morning"
+   },
+   "customer_match": "Tariq Mahmood",
+   "item_matches": [
+    {
+     "match": "Dawlance DMB 4467 Mini-Bar Bedroom Refrigerator"
+    }
+   ]
+  },
+  {
+   "id": "T090",
+   "language": "english",
+   "message": "Shahid Latif wants 1 Dawlance Kore 43 inch LED",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shahid Latif",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance Kore 43 inch LED",
+      "item": "led tv",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [
+       "Kore",
+       "43 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Shahid Latif",
+   "item_matches": [
+    {
+     "match": "Dawlance Kore QLED FHD Google TV 43\" 43 inch LED TV"
+    }
+   ],
+   "voice": {
+    "member": 1,
+    "noise": false
+   }
+  },
+  {
+   "id": "T091",
+   "language": "english",
+   "message": "Junaid: 1 PEL deep freezer",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Junaid",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 PEL deep freezer",
+      "item": "deep freezer",
+      "brand": "PEL",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Junaid Aslam",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "not in catalogue"
+    }
+   ]
+  },
+  {
+   "id": "T092",
+   "language": "english",
+   "message": "For Naveed Iqbal: 1 Super Asia SEH-16 instant geyser and 1 Dawlance DWHB 81762 hand blender",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Naveed Iqbal",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Super Asia SEH-16 instant geyser",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "SEH-16",
+      "details": [
+       "instant"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DWHB 81762 hand blender",
+      "item": "hand blender",
+      "brand": "Dawlance",
+      "model": "DWHB 81762",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Naveed Iqbal",
+   "item_matches": [
+    {
+     "match": "Super Asia SEH-16 Electric (small) 16 L Water Heater"
+    },
+    {
+     "match": "Dawlance DWHB 81762 BX Hand Blender Small Appliance"
+    }
+   ],
+   "voice": {
+    "member": 4,
+    "noise": false
+   }
+  },
+  {
+   "id": "T093",
+   "language": "english",
+   "message": "Farhan: 2 Dawlance DWSI 3122 steam irons",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Farhan",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Dawlance DWSI 3122 steam irons",
+      "item": "steam iron",
+      "brand": "Dawlance",
+      "model": "DWSI 3122",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Farhan Yousaf",
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T094",
+   "language": "english",
+   "message": "Hina Sohail: 1 Gree GFN-AE300RW air cooler, cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hina Sohail",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 Gree GFN-AE300RW air cooler",
+      "item": "air cooler",
+      "brand": "Gree",
+      "model": "GFN-AE300RW",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "Hina Sohail",
+   "item_matches": [
+    {
+     "match": "Gree GFN-AE300RW Air Cooler"
+    }
+   ]
+  },
+  {
+   "id": "T095",
+   "language": "english",
+   "message": "1 Dawlance DDW 1470 dishwasher and 1 Dawlance DBMO 25 built-in oven",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance DDW 1470 dishwasher",
+      "item": "dishwasher",
+      "brand": "Dawlance",
+      "model": "DDW 1470",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DBMO 25 built-in oven",
+      "item": "built-in oven",
+      "brand": "Dawlance",
+      "model": "DBMO 25",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Dawlance DDW 1470 GB INV Dishwasher"
+    },
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T096",
+   "language": "english",
+   "message": "For Saleem: 1 TCL 65P6L LED",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Saleem",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 TCL 65P6L LED",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "65P6L",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": "new",
+   "item_matches": [
+    {
+     "match": "TCL 65P6L 4K UHD 65 inch LED TV"
+    }
+   ]
+  },
+  {
+   "id": "T097",
+   "language": "english",
+   "message": "How many Dawlance DF-400 Inverter freezers are in stock?",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "Dawlance DF-400 Inverter freezers",
+      "item": "deep freezer",
+      "brand": "Dawlance",
+      "model": "DF-400",
+      "details": [
+       "inverter"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": "Dawlance DF-400 Inverter Stucco Deep Freezer"
+    }
+   ]
+  },
+  {
+   "id": "T098",
+   "language": "english",
+   "message": "Stock of TCL 55 inch LEDs?",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "TCL 55 inch LEDs",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": null,
+      "details": [
+       "55 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": [
+    {
+     "match": null,
+     "why": "several fit"
+    }
+   ]
+  },
+  {
+   "id": "T099",
+   "language": "english",
+   "message": "Show Tariq Mahmood's khata",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Tariq Mahmood",
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": "Tariq Mahmood",
+   "item_matches": []
+  },
+  {
+   "id": "T100",
+   "language": "english",
+   "message": "Thanks, see you tomorrow",
+   "expected": {
+    "intent": "unknown",
+    "customer_name": null,
+    "payment": null,
+    "items": [],
+    "note": null
+   },
+   "customer_match": null,
+   "item_matches": []
+  }
+ ]
+}
