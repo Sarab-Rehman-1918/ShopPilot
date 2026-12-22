@@ -1,1 +1,2 @@
 pydantic>=2.7,<3
+google-genai>=3.12

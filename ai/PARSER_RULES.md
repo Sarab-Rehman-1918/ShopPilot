@@ -71,3 +71,16 @@ The parser never sets `product_id` or `match_confidence`. The Product matcher ad
 ## Products
 
 The examples use the demo appliance catalogue, `backend/db/demo/demo_catalogue_appliances.csv` (ACs, LED TVs, fridges, washing machines, geysers and more). The parser does not read it; the Product matcher does.
+
+## Running the parser
+
+`parser.py` sends one message to Gemini Flash-Lite (structured output, the schema in `parser_schema.py`) and returns a `ParsedMessage`. Set `GEMINI_API_KEY` first; `GEMINI_MODEL` changes the model.
+
+```
+pip install -r ai/requirements.txt
+py ai/eval_parser.py                 # all 100 test orders, prints a score table
+py ai/eval_parser.py --ids T001 T051 # only some orders
+py -m pytest ai/tests                # tests with a fake Gemini, no key needed
+```
+
+`eval_parser.py` writes every wrong answer to `ai/parser_eval.json` (not kept in git).
