@@ -18,3 +18,6 @@ dist/
 
 # PDF previews (py -m pdf.preview)
 pdf/out/
+
+# Full test results (py fulltest/run_full_test.py)
+fulltest/results/

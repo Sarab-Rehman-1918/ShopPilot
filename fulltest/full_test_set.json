@@ -1,0 +1,1062 @@
+{
+ "schema_version": "1.0",
+ "about": "Full test (WBS Week 4): 30 text and 20 voice orders for ABC Traders (DEMO). Demo data only. Made by fulltest/make_set.py; run with fulltest/run_full_test.py.",
+ "shop_phone": "+923000000001",
+ "orders": [
+  {
+   "id": "F01",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 microwave",
+   "items": [
+    {
+     "model": "DW 230 QB",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F02",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 2 geyser",
+   "items": [
+    {
+     "model": "GEH-725Ai",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F03",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 2 EcoStar 1.5 ton AC aur 2 washing machine aur 1 LED",
+   "items": [
+    {
+     "model": "ES-18DU01/18EM01/02",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "SA-240",
+     "variant": "Excel",
+     "quantity": 2
+    },
+    {
+     "model": "Canvas X UHD Google TV 65\"",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F04",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 TCL 2 ton AC aur 1 fridge aur 1 washing machine",
+   "items": [
+    {
+     "model": "24T3-PRO-12",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DTM 7650 INV GD IoT",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DWT 1470 PL",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F05",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 Gree 1.5 ton AC aur 2 deep freezer",
+   "items": [
+    {
+     "model": "GS-18PITH11G/11S",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "91998-H Signature Inverter",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": true,
+   "confirm_twice": false
+  },
+  {
+   "id": "F06",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 microwave aur 2 washing machine",
+   "items": [
+    {
+     "model": "DW-162HZP",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "SA-814i",
+     "variant": "White / Graphite",
+     "quantity": 2
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F07",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 Gree 1 ton AC aur 1 Dawlance 1.5 ton AC aur 1 LED",
+   "items": [
+    {
+     "model": "GS-12AITH21W/B (T3)",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "Magna T3 Inverter 30 (Silver)",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "43T69D",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": true
+  },
+  {
+   "id": "F08",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 washing machine aur 1 water dispenser",
+   "items": [
+    {
+     "model": "DWT 9560",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "WD-351FB/FC",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F09",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 Dawlance 1 ton AC",
+   "items": [
+    {
+     "model": "SPRINTER X 15 T3",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F10",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 2 washing machine aur 2 LED",
+   "items": [
+    {
+     "model": "DWT-1775",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "50S51K",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F11",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 2 EcoStar 2 ton AC aur 1 water dispenser aur 2 hair dryer",
+   "items": [
+    {
+     "model": "ES-24DU01/02 Black/Grey",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "WD- 1051 HC WHITE",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DWHD 7082",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F12",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 geyser aur 2 geyser",
+   "items": [
+    {
+     "model": "EH-660 Auto",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "SEH-16",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F13",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 Dawlance 2 ton AC aur 1 pankha aur 1 washing machine",
+   "items": [
+    {
+     "model": "Dual Pro T3 Inverter 45",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "FN-100",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "SA-245",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F14",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 LED",
+   "items": [
+    {
+     "model": "Kore QLED FHD Google TV 43\"",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": true
+  },
+  {
+   "id": "F15",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 2 hard juicer aur 2 fridge aur 1 fridge",
+   "items": [
+    {
+     "model": "DWHJ 4002 B",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "9169WB IceMax Midnight Blue",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "91999 DigitalPro Magnetic Red",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": true,
+   "confirm_twice": false
+  },
+  {
+   "id": "F16",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 2 Gree 1.5 ton AC aur 1 microwave",
+   "items": [
+    {
+     "model": "GS-18PIT10W",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "MD-10",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F17",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 electric kettle aur 2 EcoStar 1.5 ton AC aur 2 washing machine",
+   "items": [
+    {
+     "model": "DWEK 4215 White",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "ES-18DU01/18EM01/02",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "SA-814i",
+     "variant": "White / Graphite",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F18",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 fridge aur 1 washing machine",
+   "items": [
+    {
+     "model": "9193 WB Avante+ GD INV",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "SD-540",
+     "variant": "Crystal - Shower Spin",
+     "quantity": 1
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F19",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 TCL 1.5 ton AC",
+   "items": [
+    {
+     "model": "18SVN-AI-CO-31G",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F20",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 2 washing machine aur 1 microwave aur 2 deep freezer",
+   "items": [
+    {
+     "model": "DWT 9560",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "DW-295",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DF-400 ES",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F21",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 2 geyser aur 2 washing machine",
+   "items": [
+    {
+     "model": "EH-640 Plus",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "SA-814i",
+     "variant": "White / Graphite",
+     "quantity": 2
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": true
+  },
+  {
+   "id": "F22",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 Gree 1 ton AC aur 1 washing machine aur 2 microwave",
+   "items": [
+    {
+     "model": "GS-12ZITH1W/2W/3W",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "SD-540",
+     "variant": "Crystal - Shower Spin",
+     "quantity": 1
+    },
+    {
+     "model": "DW 230 QB",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F23",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 washing machine",
+   "items": [
+    {
+     "model": "DWT 1016 DDM INV PRIMA",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F24",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 2 fridge aur 2 washing machine",
+   "items": [
+    {
+     "model": "9178 WB Chrome Pro",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "SD-572",
+     "variant": "Crystal - Fast Spin Plus",
+     "quantity": 2
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F25",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 Gree 1 ton AC",
+   "items": [
+    {
+     "model": "GS-12PITC12W (T3)",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": true,
+   "confirm_twice": false
+  },
+  {
+   "id": "F26",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 microwave aur 2 fridge",
+   "items": [
+    {
+     "model": "DW-299DS",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "9191 WB Chrome Pro",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F27",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 washing machine",
+   "items": [
+    {
+     "model": "DWT 1470 PL",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F28",
+   "source": "whatsapp_text",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 2 EcoStar 1 ton AC",
+   "items": [
+    {
+     "model": "12EMC1WS",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": true
+  },
+  {
+   "id": "F29",
+   "source": "whatsapp_text",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 EcoStar 1.5 ton AC aur 1 heater aur 1 dishwasher",
+   "items": [
+    {
+     "model": "ES-18DU01/02 Black/Grey",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "GEH-800 B/G",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DDW 1470 GB INV",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F30",
+   "source": "whatsapp_text",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 TCL 1.5 ton AC aur 1 Gree 1.5 ton AC aur 1 fridge",
+   "items": [
+    {
+     "model": "18T3-PRO-11",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "GS-18CM12",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "9173 WB Avante+ GD INV",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": true,
+   "confirm_twice": false
+  },
+  {
+   "id": "F31",
+   "source": "whatsapp_voice",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 2 Gree 1.5 ton AC aur 1 water dispenser",
+   "items": [
+    {
+     "model": "GS-18AITH21W/B (T3)",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "GW-JL500FS/FC",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F32",
+   "source": "whatsapp_voice",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 2 fridge aur 1 air purifier aur 1 geyser",
+   "items": [
+    {
+     "model": "91999 Chrome FH",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "GA-350W1",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "GEH-725Ai",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F33",
+   "source": "whatsapp_voice",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 food processor",
+   "items": [
+    {
+     "model": "DWFP-5240 W",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F34",
+   "source": "whatsapp_voice",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 washing machine",
+   "items": [
+    {
+     "model": "SA-809P",
+     "variant": "Black",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F35",
+   "source": "whatsapp_voice",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 2 washing machine aur 1 geyser aur 1 microwave",
+   "items": [
+    {
+     "model": "DWF 95-1415 MG INV",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "EH-660",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DW-525AF",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": true,
+   "confirm_twice": true
+  },
+  {
+   "id": "F36",
+   "source": "whatsapp_voice",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 Dawlance DWAP-400 FS",
+   "items": [
+    {
+     "model": "DWAP-400 FS",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F37",
+   "source": "whatsapp_voice",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 washing machine",
+   "items": [
+    {
+     "model": "SD-561",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F38",
+   "source": "whatsapp_voice",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 washing machine aur 2 TCL 1 ton AC",
+   "items": [
+    {
+     "model": "SA-272",
+     "variant": "Crystal - Fast Wash Plus",
+     "quantity": 1
+    },
+    {
+     "model": "12T5-VOX-13",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F39",
+   "source": "whatsapp_voice",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 Gree 1.5 ton AC aur 1 washing machine",
+   "items": [
+    {
+     "model": "GS-18ZITH1W/2W/3W",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DWT 1470 PL",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F40",
+   "source": "whatsapp_voice",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 2 geyser",
+   "items": [
+    {
+     "model": "EH-630 Auto",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": true,
+   "confirm_twice": false
+  },
+  {
+   "id": "F41",
+   "source": "whatsapp_voice",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 Gree 2 ton AC aur 1 fridge aur 1 steam iron",
+   "items": [
+    {
+     "model": "GF-24TF",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "9173 WB Avante+ GD INV",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DWSI 3122",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F42",
+   "source": "whatsapp_voice",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 geyser aur 1 Gree 1.5 ton AC",
+   "items": [
+    {
+     "model": "GEH-725Ai",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "GS-18PITH11G/11S",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": true
+  },
+  {
+   "id": "F43",
+   "source": "whatsapp_voice",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 electric kettle aur 1 fridge aur 1 TCL 1.5 ton AC",
+   "items": [
+    {
+     "model": "DWEK 4215 White",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "9191WB DigitalPro Magnetic Red",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "18T3-PRO-11",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F44",
+   "source": "whatsapp_voice",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 water dispenser aur 1 Dawlance 1 ton AC",
+   "items": [
+    {
+     "model": "WD- 1051 HC WHITE",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "ECONO+ X INVERTER 15",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F45",
+   "source": "whatsapp_voice",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 Gree 1 ton AC",
+   "items": [
+    {
+     "model": "GS-12PIT10W",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": true,
+   "confirm_twice": false
+  },
+  {
+   "id": "F46",
+   "source": "whatsapp_voice",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 1 fridge aur 1 Gree 1 ton AC aur 1 Dawlance DWAP-400 FS",
+   "items": [
+    {
+     "model": "9169 WB Chrome FH",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "GS-12ZITH1W/2W/3W",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DWAP-400 FS",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "cash_full",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F47",
+   "source": "whatsapp_voice",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 2 geyser aur 1 water dispenser",
+   "items": [
+    {
+     "model": "EH-670 Plus",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "WD- 1051 HC WHITE",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "screenshot_paid",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F48",
+   "source": "whatsapp_voice",
+   "customer": "Sana Iqbal (DEMO)",
+   "order_text": "Sana baji ke liye 1 washing machine aur 1 microwave",
+   "items": [
+    {
+     "model": "DW 11095 C Twin Tub Clear lid",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DW-133 G",
+     "variant": "",
+     "quantity": 1
+    }
+   ],
+   "payment": "credit",
+   "change": false,
+   "confirm_twice": false
+  },
+  {
+   "id": "F49",
+   "source": "whatsapp_voice",
+   "customer": "Bilal Ahmed (DEMO)",
+   "order_text": "Bilal bhai ke liye 2 washing machine aur 2 washing machine",
+   "items": [
+    {
+     "model": "DWT-1775",
+     "variant": "",
+     "quantity": 2
+    },
+    {
+     "model": "SA-809G",
+     "variant": "White / Graphite",
+     "quantity": 2
+    }
+   ],
+   "payment": "cash_part",
+   "change": false,
+   "confirm_twice": true
+  },
+  {
+   "id": "F50",
+   "source": "whatsapp_voice",
+   "customer": "Usman Raza (DEMO)",
+   "order_text": "Usman sahib ke liye 1 table blender aur 2 washing machine",
+   "items": [
+    {
+     "model": "DWTB-520 B",
+     "variant": "",
+     "quantity": 1
+    },
+    {
+     "model": "DW 90080 Twin Tub Black Opaque Lid",
+     "variant": "",
+     "quantity": 2
+    }
+   ],
+   "payment": "screenshot_not_paid",
+   "change": true,
+   "confirm_twice": false
+  }
+ ]
+}

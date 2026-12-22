@@ -122,6 +122,78 @@ Then change `PROD_SERVER_URL` to `https://app.<our domain>`; Sarab puts that add
 
 ---
 
+## Launch day (WBS Week 5: "Deploy to the real server, load the electronics catalogue, connect the live number and pass one live bill")
+
+### Ready to launch? All of these must be true
+- [ ] Sections 1 to 6 above are done, and the restore check (below) worked once.
+- [ ] The Full test passed on the test server: `py fulltest/run_full_test.py --base <test server>/api/v1 --yes`
+      (50 of 50), and the same orders sent from the test phones once the bot and the parser are on it.
+- [ ] No open P0 bug: `py fulltest/bug_board.py`.
+- [ ] The bug labels exist (fulltest/BUGS.md, "Set up once").
+- [ ] The pilot shop owner has agreed, and we know their name, phone and plan.
+
+### 1. Release
+```
+git fetch origin && git tag v0.5.0 origin/main && git push origin v0.5.0
+```
+When Actions is green:
+```
+py server/launch_check.py https://<production> --release v0.5.0 --origin https://<dashboard>
+```
+Everything must PASS except **WhatsApp bot is on** (it comes on in step 4).
+`launch_check.py` only reads; it is safe to run any time.
+
+### 2. Make the pilot shop
+In the Azure portal: **Cloud Shell** (Bash), which may reach the database:
+```
+git clone https://github.com/Sarab-Rehman-1918/ShopPilot.git && cd ShopPilot
+pip install --user "psycopg[binary]==3.3.10" "bcrypt==5.1.0"
+read -s -p "shoppilot_prod password: " P; echo
+export DATABASE_URL="postgresql://shoppilot_prod:$P@shoppilot-db.postgres.database.azure.com:5432/shoppilot_prod?sslmode=require"; unset P
+python3 -m server.create_shop --name "Shop Name" --owner-name "Owner" --owner-phone 0300-1234567 --plan retail
+python3 -m server.create_shop --name "Shop Name" --owner-name "Owner" --owner-phone 0300-1234567 --plan retail --confirm --pin
+```
+The first run is a dry run. The second asks for the owner's password and the shop PIN (they are not
+shown, not saved in the history). Give the password to the owner in person. Then close Cloud Shell.
+The script refuses the test database `shoppilot`.
+
+### 3. Load the electronics catalogue
+From any computer (it uses the API, not the database):
+```
+py server/load_catalogue.py --base https://<production>/api/v1 --phone 0300-1234567 --csv catalogue.csv
+py server/load_catalogue.py --base https://<production>/api/v1 --phone 0300-1234567 --csv catalogue.csv --confirm "Shop Name"
+```
+The first run lists the rows with problems and saves nothing. Fix them in the CSV and run it again.
+The second run saves, only if the shop name is typed exactly.
+
+### 4. Connect the live number (Sarab)
+1. Web app `shoppilot-prod` → Environment variables → add the four `WA_...` settings of the **live**
+   number → Apply (the app restarts).
+2. Meta → WhatsApp → Configuration → Callback URL `https://<production>/bot/webhook`, the same verify
+   token → **Verify and save** → subscribe to **messages**.
+3. `py server/launch_check.py https://<production> --release v0.5.0 --origin https://<dashboard>`
+   → now **everything** passes.
+
+### 5. Pass one live bill
+A team member is the customer, from their own phone (they agree to get bills first).
+1. The shop owner forwards a small real order to the live number and types the customer's name.
+2. The invoice PDF arrives on the customer's phone → **Confirm**.
+3. Dashboard: the bill has a number, the item's stock went down by the quantity, the khata shows the total.
+4. The customer sends a payment screenshot → the owner taps **Paid** → the khata goes back to 0.
+5. The owner marks it delivered.
+6. `GET /ops/usage` (team only, section "Team-only checks") shows the messages of this bill and their cost.
+
+Write it in the test plan as passed, with the bill number and time. **ShopPilot is live.**
+From now on: the daily bug sort (fulltest/BUGS.md).
+
+### If the live bill goes wrong
+- Wrong money, stock or khata, or a customer gets the wrong bill: **switch the bot off** at once
+  (remove one `WA_...` setting from `shoppilot-prod` → Apply). Customers then get nothing more.
+- Cancel the bad bill on the dashboard (stock and khata go back exactly).
+- Open a P0 bug, fix it on the test server, release the next tag, run steps 4 and 5 again.
+
+---
+
 ## Releasing (one command)
 Everything merged into `main` is on the test server first. When it has been tested there:
 ```
