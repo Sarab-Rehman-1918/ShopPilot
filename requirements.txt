@@ -16,3 +16,6 @@ pydantic-settings==2.16.4
 pyjwt==2.15.0
 bcrypt==5.1.0
 python-multipart==0.0.32
+# ai (Abbas): order parser (Gemini), customer finder and product matcher. See ai/requirements.txt
+google-genai==3.12.0
+rapidfuzz==4.0.1

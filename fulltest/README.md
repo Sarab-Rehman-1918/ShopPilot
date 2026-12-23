@@ -13,6 +13,9 @@ forward to confirm, payment and delivery, with stock and khata checked by hand.
 | `make_set.py` | Makes the set from the demo catalogue and the 3 demo customers (always the same 50 orders) |
 | `run_full_test.py` | Runs every order through the backend and checks each step |
 | `tests/test_full_test.py` | Runs all 50 in the automatic tests too, on every push |
+| `ai_chain.py` | The AI part: Abbas's 100 test orders through Parser, Customer finder and Product matcher; fills Read / Customer / Items / Bill right in the test plan |
+| `bug_board.py`, `BUGS.md` | Week 5: the daily bug sort |
+| `demo_check.py`, `DEMO_DRY_RUN.md` | Week 6: is the demo server ready, and the dry run checklist |
 
 Each order is paid in one of five ways, in turn: cash in full, screenshot marked Paid, udhaar,
 half in cash, screenshot marked Not paid. One order in 5 has a Change from the customer, and one in 7
@@ -48,12 +51,22 @@ On the test server:
   shop. Tell the team first, and reset the demo data afterwards (backend/README.md).
 - `--only F01,F02` runs a few orders. Results go to `fulltest/results/` (not committed).
 
+## The AI part (ai_chain.py)
+
+    py fulltest/ai_chain.py                          the right Parser answers: checks the finder and matcher
+    py fulltest/ai_chain.py --parser gemini --delay 4    the real Parser (GEMINI_API_KEY, like ai/eval_parser.py)
+    py fulltest/ai_chain.py --parser gemini --transcripts voice.json    voice orders from Voice to text
+
+For each order it says whether the bot would make the right bill, or rightly ask first (a customer
+name that fits two people, an item that fits several products). Copy the Yes/No columns from its CSV
+into the Order checks tab. The 30 voice orders are the ones the members record (docs/test_data/README.md);
+once Voice to text turns them into text, pass the transcripts and the voice orders are tested from the
+voice note on.
+
 ## What this does not test yet
 
 Until the bot and the parser are on the test server, the script plays their part: it takes the
 right answer for each order from the test set. When they are ready, the same 50 orders are sent from
 the test phones (voice orders read aloud), and the parser's answers are compared with the set.
 
-Abbas's 100 test orders (Week 1) are about chargers and cables. The demo shops now hold an appliance
-catalogue, so those orders would not match any product. This set uses the appliance catalogue
-instead. If the demo catalogue changes, run `py fulltest/make_set.py` again (a test fails until you do).
+If the demo catalogue changes, run `py fulltest/make_set.py` again (a test fails until you do).
