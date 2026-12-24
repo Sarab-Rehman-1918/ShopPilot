@@ -21,7 +21,7 @@ from urllib.parse import urlparse
 
 import httpx
 
-from bot.messages import BUTTONS, LIMITS, TEMPLATES
+from bot.messages import BUTTONS, LIMITS, TEMPLATES, fit
 
 MAX_DOWNLOAD_BYTES = 16 * 1024 * 1024                      # WhatsApp's own limit for voice notes
 MEDIA_HOSTS = ("fbsbx.com", "facebook.com", "fbcdn.net", "whatsapp.net")   # our token goes only to Meta
@@ -88,6 +88,28 @@ def read_button_id(value: str) -> tuple[str, int] | None:
 # ------------------------------------------------------------------------------- sending
 async def send_text(to: str, text: str) -> str:
     return await _send(to, "text", {"body": text})
+
+
+async def send_buttons(to: str, text: str, buttons: list[str], ref_id: int) -> str:
+    """A question with up to 3 buttons."""
+    return await _send(to, "interactive", {"type": "button", "body": {"text": text}, "action": {"buttons": [
+        {"type": "reply", "reply": {"id": button_id(k, ref_id), "title": BUTTONS[k]}} for k in buttons]}})
+
+
+async def send_list(to: str, text: str, button: str, rows: list[tuple[str, str, str]]) -> str:
+    """A menu of up to 10 choices. rows: (hidden id, title, small text)."""
+    out = []
+    for hidden, title, small in rows[:LIMITS["list_rows"]]:
+        row = {"id": hidden, "title": fit(title, LIMITS["list_row_title"])}
+        if small:
+            row["description"] = fit(small, LIMITS["list_row_description"])
+        out.append(row)
+    return await _send(to, "interactive", {"type": "list", "body": {"text": text},
+                                           "action": {"button": button, "sections": [{"rows": out}]}})
+
+
+async def send_pdf(to: str, media_id: str, filename: str, caption: str) -> str:
+    return await _send(to, "document", {"id": media_id, "filename": filename, "caption": caption})
 
 
 async def send_pdf_buttons(to: str, media_id: str, filename: str, body: str, buttons: list[str], bill_id: int) -> str:
