@@ -53,6 +53,7 @@ class Incoming:
     choice: tuple | None = None                            # row of a list: ("CUSTOMER", order id, customer id)
     contacts: list[dict] = field(default_factory=list)     # [{"name": "Ali", "phone": "+923001234567"}]
     forwarded: bool = False
+    reply_to: str | None = None                            # a button tap: the id of the message it was under
 
 
 def read_message(m: dict) -> Incoming:
@@ -62,6 +63,7 @@ def read_message(m: dict) -> Incoming:
     out = Incoming(id=m["id"], sender=m["from"], kind=kind)
     context = m.get("context") or {}
     out.forwarded = bool(context.get("forwarded") or context.get("frequently_forwarded"))
+    out.reply_to = context.get("id")
     if kind == "text":
         out.text = part["body"]
     elif kind in ("audio", "image"):
@@ -257,9 +259,9 @@ async def handle_test(m: Incoming) -> bool:
     if m.kind == "text" and clean(m.text) == "test bill":
         media = await upload_pdf(await run_in_threadpool(_sample_pdf), "test_bill.pdf")
         wamid = await send_pdf_buttons(m.sender, media, "test_bill.pdf", "TEST: ye sample bill hai.",
-                                       ["CONFIRM", "CHANGE"], bill_id=1)
+                                       ["CONFIRM", "CHANGE"], bill_id=0)     # 0 = not a real bill
         await run_in_threadpool(save_sent, wamid, m.sender, "interactive")
-    elif m.kind == "button" and (m.button is None or m.button[0] not in ("YES", "NO")):
+    elif m.kind == "button" and (_engine() is None or m.button in (("CONFIRM", 0), ("CHANGE", 0))):
         await reply(m.sender, f"TEST: button mila: {m.button[0] if m.button else 'unknown'}")
     elif m.kind in ("audio", "image"):
         content, mime = await download_media(m.media_id)   # kept in memory only, never saved

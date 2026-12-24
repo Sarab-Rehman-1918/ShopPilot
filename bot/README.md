@@ -7,6 +7,8 @@ WhatsApp webhook, bot messages and templates.
 | `webhook.py` | Receives everything from WhatsApp: text, voice notes, contact cards, pictures, button taps |
 | `whatsapp.py` | Sends text, PDF bills with buttons and templates; downloads voice notes and pictures |
 | `order_flow.py` | Forwarded order -> customer's name -> bill PDF to the customer. Also PIN, contact cards, STOP/START |
+| `confirm_change.py` | The customer taps Confirm (numbered bill, stock, khata) or Change (new invoice, two at most) |
+| `change_reader.py` | Reads a change such as `2 ki jagah 1 AC` with Gemini. Never sees or sets a price |
 | `set_pin.py` | Sets a shop's WhatsApp PIN, so a phone other than the owner's can use the bot |
 | `messages.py` | Every message the bot says, in Roman Urdu (`py test_messages.py` checks it) |
 | `tests/` | Automatic tests with a fake WhatsApp (`py -m pytest bot/tests`, from the repo root) |
@@ -32,6 +34,9 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
    who wrote to the bot in the last 24 hours.
 4. Forward `2 Alpha FN-100 fan` to the bot, then type the teammate's name. The PDF bill arrives on their phone.
 
+5. On the teammate's phone: tap **Change**, write `2 ki jagah 1 fan`. A new invoice arrives. Tap **Confirm** on it.
+   Both phones get the bill number, and the dashboard shows less stock and the khata.
+
 ## Rules it follows
 - A name inside a **forwarded** message is ignored (it may be the shopkeeper's own). Only a name he types counts.
 - An unsure item or two fitting customers are always asked, never guessed.
@@ -39,7 +44,10 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
   delivered: the shopkeeper gets the PDF instead.
 - The server must run as one process (as now), because messages from one phone are handled one by one.
 
+- A button works only for that bill's own customer, and only on the newest invoice.
+- A change that is not fully clear (or asks for a discount) is never guessed: the shopkeeper gets it with a Change button.
+
 ## Not here yet
-- After the customer taps Confirm or Change: the task "Confirm and change". Other customer messages get no answer yet.
+- Payment screenshots: the task "Payment check". Other customer messages get no answer yet.
 - Voice orders: Abbas's "Voice to text", then call `new_order(its text, "whatsapp_voice")` in `order_flow.py`.
 - "Ali ka khata" and other chat commands: Abbas's "Chat commands".

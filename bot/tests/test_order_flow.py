@@ -83,6 +83,10 @@ def phone(client, monkeypatch):
         p.sql("DELETE FROM message_log WHERE direction = 'in' AND id NOT IN "
               "(SELECT message_id FROM orders WHERE message_id IS NOT NULL)")
         p.sql("DELETE FROM whatsapp_consents WHERE method = 'whatsapp_reply'")
+        # Confirmed bills take fans out of the stock: count it back to 6, the demo number.
+        p.sql("""INSERT INTO stock_movements (shop_id, product_id, movement_type, quantity_change, reason)
+                 SELECT p.shop_id, p.id, 'adjustment', 6 - p.stock_qty, 'Bot tests' FROM products p
+                 JOIN shops s ON s.id = p.shop_id WHERE s.name LIKE 'ABC%' AND p.model = 'FN-100' AND p.stock_qty <> 6""")
     clear()
     with web:                                              # keeps the "ask for the name" timer alive
         yield p
