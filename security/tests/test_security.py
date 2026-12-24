@@ -12,6 +12,7 @@ import hmac
 import importlib
 import json
 import logging
+import uuid
 import os
 import sys
 import time
@@ -202,9 +203,12 @@ def test_server_log_hides_what_comes_after_the_question_mark():
     assert "SECRET1" not in record.getMessage() and "/bot/webhook?..." in record.getMessage()
 
 
-@pytest.mark.xfail(strict=False, reason="FINDING S2 (P1, Sarab): bot/webhook.py prints the customer's phone and "
-                                        "the whole order text in the server log. See security/CHECKLIST.md")
-def test_bot_does_not_print_customer_messages(monkeypatch, capsys):
+def test_bot_does_not_print_customer_messages(monkeypatch, capsys, caplog):
+    """Finding S2, fixed by Sarab on 22 Dec 2026: the bot logs only the type and the last 4 digits."""
+    bot_log = logging.getLogger("uvicorn.error")            # the bot's logger (other tests may change it)
+    monkeypatch.setattr(bot_log, "disabled", False)
+    monkeypatch.setattr(bot_log, "level", logging.DEBUG)
+    bot_log.addHandler(caplog.handler)
     settings = {"WA_VERIFY_TOKEN": "v", "WA_APP_SECRET": "app-secret", "WA_ACCESS_TOKEN": "t",
                 "WA_PHONE_NUMBER_ID": "1"}
     for k, v in settings.items():
@@ -216,17 +220,21 @@ def test_bot_does_not_print_customer_messages(monkeypatch, capsys):
         return None
 
     monkeypatch.setattr(webhook, "send_text", no_send)                 # never call Meta from a test
+    monkeypatch.setattr(webhook, "_engine", lambda: None)              # no database: the message is always new
     body = json.dumps({"entry": [{"changes": [{"value": {"messages": [{
-        "id": "wamid.SECURITY1", "from": "923001234567", "type": "text",
+        "id": f"wamid.SECURITY.{uuid.uuid4().hex}", "from": "923001234567", "type": "text",
         "text": {"body": "Bilal ke liye 2 charger udhaar"}}]}}]}]}).encode()
     sig = "sha256=" + hmac.new(b"app-secret", body, hashlib.sha256).hexdigest()
     try:
         r = TestClient(webhook.app).post("/webhook", content=body, headers={
             "X-Hub-Signature-256": sig, "Content-Type": "application/json"})
         assert r.status_code == 200
-        out = capsys.readouterr().out
+        printed = capsys.readouterr()
+        out = printed.out + printed.err + caplog.text
     finally:
         sys.modules.pop("bot.webhook", None)
+        bot_log.removeHandler(caplog.handler)
+    assert "***4567" in out, "the bot did not handle the message, so this test checks nothing"
     assert "Bilal ke liye" not in out and "923001234567" not in out
 
 
