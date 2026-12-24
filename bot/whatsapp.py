@@ -114,13 +114,27 @@ async def send_pdf(to: str, media_id: str, filename: str, caption: str) -> str:
 
 async def send_pdf_buttons(to: str, media_id: str, filename: str, body: str, buttons: list[str], bill_id: int) -> str:
     """A PDF with up to 3 buttons under it. Works only within 24 hours of the person's last message."""
+    return await _file_buttons(to, {"type": "document", "document": {"id": media_id, "filename": filename}}, body,
+                               buttons, bill_id)
+
+
+async def send_image_buttons(to: str, media_id: str, body: str, buttons: list[str], ref_id: int) -> str:
+    """A picture with up to 3 buttons under it."""
+    return await _file_buttons(to, {"type": "image", "image": {"id": media_id}}, body, buttons, ref_id)
+
+
+async def send_image(to: str, media_id: str, caption: str) -> str:
+    return await _send(to, "image", {"id": media_id, "caption": caption})
+
+
+async def _file_buttons(to: str, header: dict, body: str, buttons: list[str], ref_id: int) -> str:
     if not 1 <= len(buttons) <= 3 or len(body) > LIMITS["template_body"]:
         raise ValueError("1 to 3 buttons, and a body of at most 1024 characters")
     return await _send(to, "interactive", {
         "type": "button",
-        "header": {"type": "document", "document": {"id": media_id, "filename": filename}},
+        "header": header,
         "body": {"text": body},
-        "action": {"buttons": [{"type": "reply", "reply": {"id": button_id(k, bill_id), "title": BUTTONS[k]}}
+        "action": {"buttons": [{"type": "reply", "reply": {"id": button_id(k, ref_id), "title": BUTTONS[k]}}
                                for k in buttons]},
     })
 
@@ -153,10 +167,14 @@ async def send_template(to: str, name: str, params: list[str], *, ref_id: int | 
 
 # ------------------------------------------------------------------------------- files
 async def upload_pdf(content: bytes, filename: str) -> str:
-    """Give WhatsApp a PDF. Returns the media id that the send functions need."""
+    return await upload_media(content, filename, "application/pdf")
+
+
+async def upload_media(content: bytes, filename: str, mime: str) -> str:
+    """Give WhatsApp a PDF or picture. Returns the media id that the send functions need."""
     data = await _request("POST", f"{os.environ['WA_PHONE_NUMBER_ID']}/media",
-                          data={"messaging_product": "whatsapp", "type": "application/pdf"},
-                          files={"file": (filename, content, "application/pdf")})
+                          data={"messaging_product": "whatsapp", "type": mime},
+                          files={"file": (filename, content, mime)})
     if not data.get("id"):
         raise WhatsAppError(200)
     return data["id"]

@@ -8,6 +8,7 @@ WhatsApp webhook, bot messages and templates.
 | `whatsapp.py` | Sends text, PDF bills with buttons and templates; downloads voice notes and pictures |
 | `order_flow.py` | Forwarded order -> customer's name -> bill PDF to the customer. Also PIN, contact cards, STOP/START |
 | `confirm_change.py` | The customer taps Confirm (numbered bill, stock, khata) or Change (new invoice, two at most) |
+| `payment_check.py` | The customer's payment screenshot goes to the shopkeeper with Paid and Not paid |
 | `change_reader.py` | Reads a change such as `2 ki jagah 1 AC` with Gemini. Never sees or sets a price |
 | `set_pin.py` | Sets a shop's WhatsApp PIN, so a phone other than the owner's can use the bot |
 | `messages.py` | Every message the bot says, in Roman Urdu (`py test_messages.py` checks it) |
@@ -36,6 +37,8 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
 
 5. On the teammate's phone: tap **Change**, write `2 ki jagah 1 fan`. A new invoice arrives. Tap **Confirm** on it.
    Both phones get the bill number, and the dashboard shows less stock and the khata.
+6. From the teammate's phone, send any picture as the payment screenshot. Your phone gets it with **Paid** and
+   **Not paid**. Tap **Paid**: the bill is paid, the khata goes down, and the teammate gets a receipt.
 
 ## Rules it follows
 - A name inside a **forwarded** message is ignored (it may be the shopkeeper's own). Only a name he types counts.
@@ -46,8 +49,11 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
 
 - A button works only for that bill's own customer, and only on the newest invoice.
 - A change that is not fully clear (or asks for a discount) is never guessed: the shopkeeper gets it with a Change button.
+- Only the shopkeeper decides whether money came. A screenshot changes nothing in the khata until he taps Paid.
+- ANY picture from a customer counts as a payment screenshot, and for an invoice he has not confirmed it also confirms it.
 
 ## Not here yet
-- Payment screenshots: the task "Payment check". Other customer messages get no answer yet.
+- Other messages from customers (a question, for example) get no answer.
+- If less money came than the bill: tap Not paid, then write the real amount on the dashboard.
 - Voice orders: Abbas's "Voice to text", then call `new_order(its text, "whatsapp_voice")` in `order_flow.py`.
 - "Ali ka khata" and other chat commands: Abbas's "Chat commands".
