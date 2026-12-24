@@ -48,7 +48,8 @@ class Incoming:
     sender: str                                            # "923001234567"
     kind: str                                              # text, audio, image, contacts, button, ...
     text: str = ""                                         # the text, or the words under a picture
-    media_id: str | None = None                            # voice note or picture: give it to download_media()
+    media_id: str | None = None                            # voice note, picture or file: give it to download_media()
+    mime: str = ""                                         # the file's type, such as "image/jpeg"
     button: tuple[str, int] | None = None                  # ("CONFIRM", bill id) or ("PAID", payment id)
     choice: tuple | None = None                            # row of a list: ("CUSTOMER", order id, customer id)
     contacts: list[dict] = field(default_factory=list)     # [{"name": "Ali", "phone": "+923001234567"}]
@@ -66,11 +67,12 @@ def read_message(m: dict) -> Incoming:
     out.reply_to = context.get("id")
     if kind == "text":
         out.text = part["body"]
-    elif kind in ("audio", "image"):
+    elif kind in ("audio", "image", "document"):
         out.media_id, out.text = part["id"], part.get("caption") or ""
+        out.mime = str(part.get("mime_type") or ("image/jpeg" if kind == "image" else "")).split(";")[0].strip()
     elif kind == "interactive":                            # tap on a button of a normal message
         if part.get("list_reply"):
-            picked = re.fullmatch(r"(CUSTOMER|ITEM)((?::[0-9]{1,18}){2,3})", str(part["list_reply"].get("id")))
+            picked = re.fullmatch(r"(CUSTOMER|ITEM|BILL)((?::[0-9]{1,18}){2,3})", str(part["list_reply"].get("id")))
             out.kind = "choice"
             out.choice = (picked[1], *map(int, picked[2][1:].split(":"))) if picked else None
         else:
@@ -263,7 +265,7 @@ async def handle_test(m: Incoming) -> bool:
         await run_in_threadpool(save_sent, wamid, m.sender, "interactive")
     elif m.kind == "button" and (_engine() is None or m.button in (("CONFIRM", 0), ("CHANGE", 0))):
         await reply(m.sender, f"TEST: button mila: {m.button[0] if m.button else 'unknown'}")
-    elif m.kind in ("audio", "image"):
+    elif m.kind == "audio" or (m.kind == "image" and _engine() is None):
         content, mime = await download_media(m.media_id)   # kept in memory only, never saved
         await reply(m.sender, f"TEST: file mil gayi: {mime}, {len(content) // 1024 + 1} KB")
     elif m.kind == "contacts" and _engine() is None:

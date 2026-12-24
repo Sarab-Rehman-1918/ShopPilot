@@ -8,7 +8,7 @@ Owner: Sarab (WBS task "Order to customer", Week 3).
     everything clear               -> Ali's draft bill -> Hannan's PDF -> the customer, with Confirm and Change
 
 Also here: linking a phone to a shop with the PIN, saving customers from contact cards, STOP and START.
-What happens after the customer taps Confirm or Change is in bot/confirm_change.py.
+What happens after the customer taps Confirm or Change is in bot/confirm_change.py, payments in bot/payment_check.py.
 
 What the bot is waiting for is kept in Ali's table bot_sessions, so a restart does not forget it. Messages from
 one phone are handled one after the other; that works because the server runs as ONE process (server/start.sh).
@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import text
 
-from bot import confirm_change, whatsapp
+from bot import confirm_change, payment_check, whatsapp
 from bot.messages import (CANCEL_WORDS, HELP_WORDS, LIST_BUTTONS, SETTINGS, START_WORDS, STOP_WORDS, TEMPLATES, fit,
                           is_word, msg, rs)
 
@@ -192,14 +192,31 @@ class Chat:
                     return await self.say(answer)
         if m.kind == "button" and m.button and m.button[0] in ("CONFIRM", "CHANGE"):
             await confirm_change.button_tapped(self)
+        elif m.kind == "button" and m.button and m.button[0] in ("PAID", "NOT_PAID"):
+            await payment_check.paid_tapped(self)
+        elif m.kind == "choice" and m.choice and m.choice[0] == "BILL":
+            if len(m.choice) == 3:
+                await payment_check.bill_picked(self)
         elif self.session["state"] == confirm_change.CHANGE and not self.session["expired"]:
             await confirm_change.change_written(self)
+        elif m.kind in ("image", "document") and await self.is_payment():
+            pass
         elif self.who.role == "shopkeeper":
             await self.shopkeeper()
         elif self.who.role == "unknown":
             await self.unknown()
-        else:                                               # "Payment check" answers a screenshot
+        else:                                               # other messages from customers
             log.info("bot: a customer sent %s, not answered yet", m.button[0] if m.button else m.kind)
+
+    async def is_payment(self) -> bool:
+        """A picture from a customer is his payment screenshot. A shopkeeper's is one only if he has a bill to pay."""
+        if self.who.role == "unknown":
+            return False
+        bills = await self.db(payment_check.unpaid_bills, self.phone)
+        if self.who.role == "shopkeeper" and not bills:
+            return False
+        await payment_check.screenshot(self, bills)
+        return True
 
     async def unknown(self) -> None:
         """A number we do not know. The right shop PIN links it to that shop."""

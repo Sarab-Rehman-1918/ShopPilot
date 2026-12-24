@@ -89,6 +89,7 @@ LIST_BUTTONS = {
     "CUSTOMER": "Customer chunein",
     "ITEM": "Item chunein",
     "SHOP": "Dukaan chunein",
+    "BILL": "Bill chunein",
 }
 
 # ---------------------------------------------------------------------------
@@ -249,6 +250,16 @@ REPLIES = {
     # When: the shopkeeper tapped Not paid.
     "PAYMENT_MARKED_NOT_PAID":
         "Theek hai, ye payment record nahi hui. {customer} ko bata diya hai.",
+    # When: the shopkeeper tapped Not paid, but WhatsApp does not let us write to the customer now.
+    "PAYMENT_NOT_PAID_TELL_HIM":
+        "Theek hai, ye payment record nahi hui. {customer} ko message nahi ja saka, aap khud bata dein.",
+    # When: Paid was tapped, but cash was recorded for the same bill after the screenshot came.
+    "PAYMENT_MORE_THAN_DUE":
+        "Bill #{bill_no} pe is screenshot ke baad aur paise likhe gaye hain, is liye Paid nahi hua. "
+        "Not paid dabayein aur sahi raqam dashboard pe likh dein.",
+    # When: a customer sent a picture but has no unpaid bill (sent with the picture).
+    "SCREENSHOT_NO_BILL":
+        "{customer} ne ye tasveer bheji hai, lekin un ka koi unpaid bill nahi mila. Paise aaye hain to dashboard pe likh dein.",
     # When: the shopkeeper taps Paid or Not paid again on the same screenshot.
     "PAYMENT_ALREADY_CHECKED":
         "Ye payment pehle hi check ho chuki hai.",
@@ -332,6 +343,15 @@ REPLIES = {
     # When: the customer sends another screenshot for a bill that is already being checked.
     "SCREENSHOT_ALREADY_SENT":
         "Is bill ka screenshot pehle hi {shop} ko bhej diya hai. Woh check kar rahe hain.",
+    # When: the customer has two or more unpaid bills (sent with a list menu of the bills).
+    "BILL_PICK":
+        "Ye payment kis bill ki hai? Chunein:",
+    # When: the customer sent the receipt as a PDF or another file.
+    "SCREENSHOT_AS_PHOTO":
+        "Ye file nahi khul saki. Payment ka screenshot photo ki tarah bhejein.",
+    # When: a picture arrived, there is no unpaid bill, and it cannot be passed on to one shop.
+    "SCREENSHOT_NO_SHOP":
+        "Aap ka koi unpaid bill nahi mila. Baraye meherbani dukaan se seedha rabta karein.",
     # When: a screenshot arrived but the customer has no unpaid bill; it still goes to the shopkeeper.
     "NO_UNPAID_BILL":
         "Shukriya! Screenshot {shop} ko bhej diya hai, woh check kar ke batayenge.",
