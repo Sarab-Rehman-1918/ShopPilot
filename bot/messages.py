@@ -136,9 +136,9 @@ REPLIES = {
     # When: the shopkeeper writes "cancel" while an order waits.
     "ORDER_CANCELLED":
         "Theek hai, ye order chhor diya.",
-    # When: an order waited too long for a customer name and was dropped.
+    # When: an order waited too long for a customer name or an item, and was dropped.
     "ORDER_TIMED_OUT":
-        "Pichla order {minutes} minute tak customer ke naam ke baghair para raha, is liye band kar diya. "
+        "Pichla order {minutes} minute tak mukammal nahi hua, is liye band kar diya. "
         "Zaroorat ho to dobara forward karein.",
     # When: two or more saved customers match the typed name (sent with a list menu).
     "CUSTOMER_PICK":

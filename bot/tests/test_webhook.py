@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import hmac
 import importlib
+import itertools
 import json
 import logging
 import sys
@@ -13,13 +14,15 @@ import pytest
 from fastapi.testclient import TestClient
 
 PHONE = "923001234567"
+OUT = itertools.count(1)                                   # a new id for every message, as Meta does
 
 
 class FakeMeta:
     """Answers like graph.facebook.com and remembers what the bot sent."""
 
     def __init__(self):
-        self.sent, self.uploads, self.fail = [], [], False
+        self.sent, self.ids, self.uploads, self.fail = [], [], [], False
+        self.fail_to = None                                # this phone cannot be reached
         self.media_url = "https://lookaside.fbsbx.com/file"
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
@@ -28,8 +31,12 @@ class FakeMeta:
             return httpx.Response(400, json={"error": {"code": 131030, "message": "private " + PHONE}})
         path = request.url.path
         if path.endswith("/messages"):
-            self.sent.append(json.loads(request.content))
-            return httpx.Response(200, json={"messages": [{"id": f"wamid.OUT{len(self.sent)}"}]})
+            body = json.loads(request.content)
+            if body["to"] == self.fail_to:
+                return httpx.Response(400, json={"error": {"code": 131026}})
+            self.sent.append(body)
+            self.ids.append(f"wamid.OUT{next(OUT)}")
+            return httpx.Response(200, json={"messages": [{"id": self.ids[-1]}]})
         if path.endswith("/media"):
             self.uploads.append(request.content)
             return httpx.Response(200, json={"id": "MEDIA1"})
@@ -174,11 +181,12 @@ def test_database_stops_duplicates_after_a_restart(client, monkeypatch):
         web, meta = start(monkeypatch)
         monkeypatch.setenv("DATABASE_URL", url)
         post(web, message("text", {"body": "2 charger"}, "wamid.RESTART"))
+        answer = meta.ids[0] if restart == 0 else answer
         assert len(meta.sent) == (1 if restart == 0 else 0)
     engine = create_engine(url)
     with engine.connect() as conn:
         rows = conn.execute(text("SELECT direction, counterpart_phone, message_type FROM message_log "
-                                 "WHERE wa_message_id IN ('wamid.RESTART', 'wamid.OUT1') ORDER BY id")).all()
+                                 "WHERE wa_message_id IN ('wamid.RESTART', :a) ORDER BY id"), {"a": answer}).all()
     engine.dispose()
     assert [tuple(r) for r in rows] == [("in", "+" + PHONE, "text"), ("out", "+" + PHONE, "text")]
     sys.modules.pop("bot.webhook", None)
