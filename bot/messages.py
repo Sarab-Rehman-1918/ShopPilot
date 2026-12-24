@@ -221,7 +221,19 @@ REPLIES = {
         "{customer} ne bill #{bill_no} confirm kar diya. Total Rs {total}.",
     # When: the customer wrote what to change.
     "CHANGE_FORWARD":
-        "{customer} ne invoice mein change maanga hai: '{text}'. Bill theek kar ke dobara bhejein (change {n} of 2).",
+        "{customer} ne invoice mein change maanga hai: '{text}'. Bill theek karne ke liye Change dabayein (change {n} of 2).",
+    # When: the customer's change was clear, so the bot corrected the bill and sent the new invoice by itself.
+    "CHANGE_DONE":
+        "{customer} ne invoice mein change kiya: '{text}'. Naya invoice bhej diya, total Rs {total} (change {n} of 2).",
+    # When: the shopkeeper wrote a change that the bot could not understand.
+    "CHANGE_NOT_CLEAR":
+        "Ye change samajh nahi aaya. Aise likhein: 'fan hata dein', '2 ki jagah 1 AC' ya '1 Gree AC add karein'.",
+    # When: the shopkeeper wants to change a bill that is already confirmed or cancelled.
+    "BILL_NOT_EDITABLE":
+        "Ye bill confirm ya cancel ho chuka hai, is liye ab change nahi ho sakta.",
+    # When: somebody writes "cancel" after tapping Change (customer or shopkeeper).
+    "CHANGE_CANCELLED":
+        "Theek hai, kuch change nahi kiya. Pehle wala invoice hi chalega.",
     # When: the customer asked for a third change.
     "CHANGE_LIMIT_SHOPKEEPER":
         "{customer} teesri dafa change chahte hain. Unse seedha baat kar lein.",
@@ -287,6 +299,9 @@ REPLIES = {
     # When: the customer sent a payment screenshot before tapping Confirm; the bill is confirmed for them.
     "CONFIRMED_BY_PAYMENT":
         "Shukriya! Payment ke saath aap ka order bhi confirm ho gaya (bill #{bill_no}). {shop} payment check kar ke batayega.",
+    # When: the customer tapped Confirm but the shop's plan has no bills left this month.
+    "CONFIRM_LATER":
+        "Aap ka confirm mil gaya, lekin bill abhi pakka nahi hua. {shop} aap se khud rabta karenge.",
     # When: the customer taps Confirm again on a bill that is already confirmed.
     "ALREADY_CONFIRMED":
         "Ye bill pehle hi confirm ho chuka hai. Payment ke baad screenshot isi chat mein bhej dein.",

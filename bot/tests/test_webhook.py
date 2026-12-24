@@ -119,7 +119,7 @@ def test_sample_bill_with_buttons(phone_test, monkeypatch):
     sent = meta.sent[0]["interactive"]
     assert sent["header"]["document"] == {"id": "MEDIA1", "filename": "test_bill.pdf"}
     assert [b["reply"] for b in sent["action"]["buttons"]] == [
-        {"id": "CONFIRM:1", "title": "Confirm"}, {"id": "CHANGE:1", "title": "Change"}]
+        {"id": "CONFIRM:0", "title": "Confirm"}, {"id": "CHANGE:0", "title": "Change"}]
 
 
 def phone_testh_kinds_of_button_taps(phone_test):

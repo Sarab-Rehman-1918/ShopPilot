@@ -8,7 +8,7 @@ Owner: Sarab (WBS task "Order to customer", Week 3).
     everything clear               -> Ali's draft bill -> Hannan's PDF -> the customer, with Confirm and Change
 
 Also here: linking a phone to a shop with the PIN, saving customers from contact cards, STOP and START.
-NOT here: what happens after the customer taps Confirm or Change ("Confirm and change", Week 4).
+What happens after the customer taps Confirm or Change is in bot/confirm_change.py.
 
 What the bot is waiting for is kept in Ali's table bot_sessions, so a restart does not forget it. Messages from
 one phone are handled one after the other; that works because the server runs as ONE process (server/start.sh).
@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import text
 
-from bot import whatsapp
+from bot import confirm_change, whatsapp
 from bot.messages import (CANCEL_WORDS, HELP_WORDS, LIST_BUTTONS, SETTINGS, START_WORDS, STOP_WORDS, TEMPLATES, fit,
                           is_word, msg, rs)
 
@@ -110,6 +110,15 @@ def shop_products(conn, shop_id: int) -> dict[int, dict]:
     return {r["id"]: dict(r) for r in rows}
 
 
+def stock_warnings(conn, bill_id: int) -> list[str]:
+    rows = conn.execute(text("""
+        SELECT p.display_name AS item, p.stock_qty AS qty, sum(i.quantity) AS ordered
+        FROM bill_items i JOIN products p ON p.id = i.product_id
+        WHERE i.bill_id = :b AND p.stock_qty IS NOT NULL
+        GROUP BY p.id HAVING sum(i.quantity) > p.stock_qty ORDER BY p.id"""), {"b": bill_id}).mappings().all()
+    return [msg("STOCK_SHORT_WARNING", **r) for r in rows]
+
+
 def payment_line(details: list | None) -> str:
     names = {"bank_transfer": "Bank", "jazzcash": "JazzCash", "easypaisa": "Easypaisa"}
     parts = [f"{d.get('bank_name') or names.get(d.get('method'), '')} {d.get('account_number', '')} "
@@ -130,6 +139,7 @@ class Chat:
     def __init__(self, m, engine, reply, lock):
         self.m, self.engine, self._reply, self.lock = m, engine, reply, lock
         self.phone = "+" + m.sender
+        self.to = m.sender                                  # who gets the answers
         self.who = Sender("unknown")
         self.session: dict = {}
 
@@ -141,7 +151,10 @@ class Chat:
         return await run_in_threadpool(run)
 
     async def say(self, key: str, **values) -> None:
-        await self._reply(self.m.sender, msg(key, **values), self.who.shop_id)
+        await self.write(msg(key, **values))
+
+    async def write(self, words: str) -> None:
+        await self._reply(self.to, words, self.who.shop_id)
 
     async def log_sent(self, wamid: str, to: str, kind: str, bill_id: int | None = None,
                        template: str | None = None) -> None:
@@ -150,11 +163,10 @@ class Chat:
                                              to_phone="+" + to.lstrip("+"), message_type=kind,
                                              template_name=template, bill_id=bill_id))
 
-    async def wait_for(self, state: str, context: dict) -> None:
+    async def wait_for(self, state: str, context: dict, minutes: int = SETTINGS["ORDER_TIMEOUT_MINUTES"]) -> None:
         self.session = {"state": state, "context": context, "expired": False}
-        await self.db(lambda c: save_session(c, self.phone, state, context, role="shopkeeper",
-                                             shop_id=self.who.shop_id,
-                                             minutes=None if state == "idle" else SETTINGS["ORDER_TIMEOUT_MINUTES"]))
+        await self.db(lambda c: save_session(c, self.phone, state, context, role=self.who.role,
+                                             shop_id=self.who.shop_id, minutes=None if state == "idle" else minutes))
 
     async def close_order(self) -> None:
         order_id = self.session["context"].get("order_id")
@@ -178,11 +190,15 @@ class Chat:
             for words, stop, answer in ((STOP_WORDS, True, "STOP_CONFIRMED"), (START_WORDS, False, "START_CONFIRMED")):
                 if is_word(m.text, words) and await self.db(set_consent, self.phone, stop):
                     return await self.say(answer)
-        if self.who.role == "shopkeeper":
+        if m.kind == "button" and m.button and m.button[0] in ("CONFIRM", "CHANGE"):
+            await confirm_change.button_tapped(self)
+        elif self.session["state"] == confirm_change.CHANGE and not self.session["expired"]:
+            await confirm_change.change_written(self)
+        elif self.who.role == "shopkeeper":
             await self.shopkeeper()
         elif self.who.role == "unknown":
             await self.unknown()
-        else:                                               # "Confirm and change" answers customers
+        else:                                               # "Payment check" answers a screenshot
             log.info("bot: a customer sent %s, not answered yet", m.button[0] if m.button else m.kind)
 
     async def unknown(self) -> None:
@@ -244,6 +260,8 @@ class Chat:
             await (self.say("ORDER_STILL_WAITING") if m.forwarded else self.name_typed())
         elif state == ITEM:
             await (self.next_step() if m.forwarded or "item" not in self.session["context"] else self.item_typed())
+        elif state == confirm_change.FIX and not self.session["expired"] and not m.forwarded:
+            await confirm_change.fix_written(self)
         else:
             await self.new_order(m.text, "whatsapp_text", quiet=timed_out)
 
@@ -326,8 +344,8 @@ class Chat:
             await self.next_step()
 
     async def send_list(self, body: str, button: str, rows: list[tuple]) -> None:
-        wamid = await whatsapp.send_list(self.m.sender, body, LIST_BUTTONS[button], rows)
-        await self.log_sent(wamid, self.m.sender, "interactive")
+        wamid = await whatsapp.send_list(self.to, body, LIST_BUTTONS[button], rows)
+        await self.log_sent(wamid, self.to, "interactive")
 
     # --------------------------------------------------------------------------- items
     async def load_items(self):
@@ -377,7 +395,7 @@ class Chat:
         await self.wait_for(ITEM, context)
         question = msg("ITEM_NOT_UNDERSTOOD", text=fit(words, 100))
         if not choices:
-            return await self._reply(self.m.sender, question, self.who.shop_id)
+            return await self.write(question)
         await self.send_list(question, "ITEM", [
             (f"ITEM:{context['order_id']}:{n}:{i}", products[i]["display_name"],
              f"{fit(products[i]['display_name'], 50)}, Rs {rs(float(products[i]['retail_price']))}") for i in choices])
@@ -425,20 +443,16 @@ class Chat:
         def draft(conn):
             from backend.app.routers.orders import DraftBillIn, draft_bill
             bill = draft_bill(order_id, DraftBillIn(items=lines), user=self.who.user, conn=conn)
-            short = conn.execute(text("""
-                SELECT p.display_name AS item, p.stock_qty AS qty, sum(i.quantity) AS ordered
-                FROM bill_items i JOIN products p ON p.id = i.product_id
-                WHERE i.bill_id = :b AND p.stock_qty IS NOT NULL
-                GROUP BY p.id HAVING sum(i.quantity) > p.stock_qty ORDER BY p.id"""), {"b": bill["id"]}).mappings().all()
-            return bill, [msg("STOCK_SHORT_WARNING", **r) for r in short]
+            return bill, stock_warnings(conn, bill["id"])
 
         bill, warnings = await self.db(draft)
         if warnings:
-            await self._reply(self.m.sender, "\n".join(warnings), self.who.shop_id)
+            await self.write("\n".join(warnings))
         await self.send_bill(bill["id"], bill["customer"]["name"])
 
-    async def send_bill(self, bill_id: int, customer: str) -> None:
-        """The PDF goes only to the phone saved for this bill's customer (security check 4.4)."""
+    async def send_bill(self, bill_id: int, customer: str, done: str = "INVOICE_SENT", **more) -> bool:
+        """The PDF goes only to the phone saved for this bill's customer (security check 4.4).
+        True if it was sent to him; False if the shopkeeper got it instead. done: what the shopkeeper is told."""
         from backend.app.errors import AppError
         from counter.usage import budget_check
 
@@ -467,7 +481,8 @@ class Chat:
         problem, bill, recent = await self.db(prepare)
         media, filename = await upload_bill(self.db, self.who.user, bill_id)
         if problem:
-            return await self.pdf_to_shopkeeper(media, filename, problem, bill_id)
+            await self.pdf_to_shopkeeper(media, filename, problem, bill_id)
+            return False
 
         values = [bill["customer"]["name"], bill["shop"]["name"], rs(bill["total"]),
                   payment_line(bill["payment_details"]), time_text(bill["expires_at"])]
@@ -484,14 +499,16 @@ class Chat:
                                                      filename=filename)
         except whatsapp.WhatsAppError as e:
             log.error("bot: invoice not sent, %s", e)
-            return await self.pdf_to_shopkeeper(media, filename, msg("INVOICE_NOT_DELIVERED", customer=customer), bill_id)
+            await self.pdf_to_shopkeeper(media, filename, msg("INVOICE_NOT_DELIVERED", customer=customer), bill_id)
+            return False
         await self.log_sent(wamid, to, "interactive" if recent else "template", bill_id,
                             None if recent else "invoice_pdf")
-        await self.say("INVOICE_SENT", customer=customer, total=rs(bill["total"]))
+        await self.say(done, customer=customer, total=rs(bill["total"]), **more)
+        return True
 
     async def pdf_to_shopkeeper(self, media: str, filename: str, why: str, bill_id: int) -> None:
-        wamid = await whatsapp.send_pdf(self.m.sender, media, filename, why)
-        await self.log_sent(wamid, self.m.sender, "document", bill_id)
+        wamid = await whatsapp.send_pdf(self.to, media, filename, why)
+        await self.log_sent(wamid, self.to, "document", bill_id)
 
     # --------------------------------------------------------------------------- contact cards
     async def contacts_arrived(self) -> None:
@@ -507,9 +524,9 @@ class Chat:
         # Kept in the session only until the shopkeeper answers. An order that is waiting stays waiting.
         await self.wait_for(self.session["state"] if self.session["state"] in (NAME, ITEM) else "waiting_consent",
                             {**self.session["context"], "contacts": list(good.values())})
-        wamid = await whatsapp.send_buttons(self.m.sender, msg("CONTACTS_CONSENT_ASK", count=len(good)),
+        wamid = await whatsapp.send_buttons(self.to, msg("CONTACTS_CONSENT_ASK", count=len(good)),
                                             ["YES", "NO"], 0)
-        await self.log_sent(wamid, self.m.sender, "interactive")
+        await self.log_sent(wamid, self.to, "interactive")
 
     async def contacts_answer(self, agreed: bool) -> None:
         context = dict(self.session["context"])
