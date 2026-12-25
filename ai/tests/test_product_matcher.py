@@ -93,3 +93,45 @@ def test_product_from_api_row():
 
 def test_squash():
     assert squash("GW-JL500FS / FC") == "gwjl500fsfc"
+
+
+@pytest.mark.parametrize("parsed, name", [
+    (item("microwave oven", "Dawlance", "DW 230 QP"), "Dawlance DW 230 QB Microwave Oven"),   # one letter off
+    (item("ac", "Gree", "GF 24 ESH", ["2 ton"]), "Gree GF-24ISH (T3) Floor standing 2 ton AC"),
+    (item("air purifier", "Gree", "GA-170"), "Gree GA-170W1 Air Purifier"),                    # code cut short
+    (item("ac", "Dawlance", None, ["Prime Pure Sense", "1.5 ton", "inverter"]),
+     "Dawlance Prima PurSense Inverter 30 Split 1.5 ton AC"),
+    (item("ac", "Dawlance", "Prime PureSense", ["1.5 ton", "inverter"]),                       # series as model
+     "Dawlance Prima PurSense Inverter 30 Split 1.5 ton AC"),
+])
+def test_one_close_product_is_used_and_marked(parsed, name):
+    r = match_item(parsed, PRODUCTS)
+    assert r.status == "close" and name_of(r) == name
+    assert r.matched.match_confidence == 0.8 and not r.matched.needs_review
+
+
+@pytest.mark.parametrize("kind, brand, model", [
+    ("water dispenser", "EcoStar", "WD-460F"),   # only WD-450F looks like it
+    ("room heater", "Gree", "GEH-900"),          # only GEH-800 looks like it
+    ("led tv", "TCL", "55P8L"),
+])
+def test_other_digits_are_never_chosen(kind, brand, model):
+    r = match_item(item(kind, brand, model), PRODUCTS)
+    assert r.status == "not_found" and r.matched.product_id is None and r.matched.needs_review
+    assert r.choices   # look-alikes to show the shopkeeper
+
+
+def test_several_close_products_are_asked_about():
+    r = match_item(item("geyser", "Super Asia", "E630"), PRODUCTS)
+    assert r.status == "several" and r.matched.product_id is None and len(r.choices) >= 3
+
+
+def test_close_series_never_changes_the_size():
+    r = match_item(item("ac", "Dawlance", None, ["Prime Pure Sense", "1 ton"]), PRODUCTS)
+    assert r.matched.product_id is None and r.matched.needs_review   # sold in 1.5 ton only
+
+
+def test_another_series_with_the_same_size_is_not_close():
+    without = [p for p in PRODUCTS if p.model != "ELEGANCE PRO INVERTER 15"]
+    r = match_item(item("ac", "Dawlance", "ELEGANCE PRO INVERTER 15"), without)
+    assert r.matched.product_id is None and r.matched.needs_review
