@@ -2,11 +2,12 @@
 bot/order_flow.py - from a forwarded order to the bill on the customer's phone.
 Owner: Sarab (WBS task "Order to customer", Week 3).
 
-    shopkeeper forwards an order   -> Abbas's Parser reads the items
+    shopkeeper forwards an order   -> Abbas's Parser reads the items (a voice note is turned into text first)
     shopkeeper types the name      -> Abbas's Customer finder (asks if two customers fit)
     unsure item                    -> Abbas's Product matcher gives choices, the shopkeeper picks
     everything clear               -> Ali's draft bill -> Hannan's PDF -> the customer, with Confirm and Change
 
+"Ali ka khata", "Gree AC ka stock" and "Ali ka order deliver" are answered by Abbas's ai/chat_commands.py.
 Also here: linking a phone to a shop with the PIN, saving customers from contact cards, STOP and START.
 What happens after the customer taps Confirm or Change is in bot/confirm_change.py, payments in bot/payment_check.py.
 
@@ -25,14 +26,16 @@ from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import text
 
 from bot import confirm_change, payment_check, whatsapp
-from bot.messages import (CANCEL_WORDS, HELP_WORDS, LIST_BUTTONS, SETTINGS, START_WORDS, STOP_WORDS, TEMPLATES, fit,
-                          is_word, msg, rs)
+from bot.messages import (CANCEL_WORDS, HELP_WORDS, LIMITS, LIST_BUTTONS, SETTINGS, START_WORDS, STOP_WORDS,
+                          TEMPLATES, fit, is_word, msg, rs)
 
 log = logging.getLogger("uvicorn.error")
 NAME, ITEM = "waiting_customer_name", "waiting_item"
 PHONE = re.compile(r"^\+[1-9][0-9]{7,14}$")
 UNIT_OK = {("dozen", "piece"), ("pair", "piece")}           # Ali's billing turns these into pieces by itself
 MAX_CONTACTS = 50
+# Only a message with one of these words can be a command while the bot waits for a name or an item.
+COMMAND_HINT = re.compile(r"khata|stock|deliver|udhaa?r|baqi|balance|کھات|اسٹاک|سٹاک|ڈیلیور|ادھار|باقی", re.IGNORECASE)
 _later: set[asyncio.Task] = set()                           # keeps the "ask for the name" timers alive
 
 
@@ -248,12 +251,18 @@ class Chat:
 
     # --------------------------------------------------------------------------- the shopkeeper
     async def shopkeeper(self) -> None:
-        m, timed_out = self.m, False
+        m, timed_out, source = self.m, False, "whatsapp_text"
         if self.session["state"] in (NAME, ITEM) and self.session["expired"]:
             await self.close_order()
             await self.say("ORDER_TIMED_OUT", minutes=SETTINGS["ORDER_TIMEOUT_MINUTES"])
             timed_out = True
         state = self.session["state"]
+        if m.kind == "audio":                               # from here on a voice note is the same as typed text
+            if state == NAME and m.forwarded:               # a second order: do not pay for hearing it
+                return await self.say("ORDER_STILL_WAITING")
+            if not await self.hear():
+                return
+            source = "whatsapp_voice"
 
         if m.kind == "contacts":
             await self.contacts_arrived()
@@ -262,8 +271,6 @@ class Chat:
                 await self.contacts_answer(m.button[0] == "YES")
         elif m.kind == "choice":
             await self.picked()
-        elif m.kind == "audio":
-            await self.say("VOICE_NOT_CLEAR")               # until Abbas's "Voice to text": then new_order(its text)
         elif m.kind == "image":
             await self.say("PHOTO_NOT_SUPPORTED")
         elif m.kind != "text":
@@ -273,6 +280,8 @@ class Chat:
         elif state in (NAME, ITEM) and is_word(m.text, CANCEL_WORDS):
             await self.close_order()
             await self.say("ORDER_CANCELLED")
+        elif state in (NAME, ITEM, confirm_change.FIX) and await self.command_meanwhile():
+            pass                                            # answered; the bot still waits for the name or item
         elif state == NAME:
             await (self.say("ORDER_STILL_WAITING") if m.forwarded else self.name_typed())
         elif state == ITEM:
@@ -280,7 +289,36 @@ class Chat:
         elif state == confirm_change.FIX and not self.session["expired"] and not m.forwarded:
             await confirm_change.fix_written(self)
         else:
-            await self.new_order(m.text, "whatsapp_text", quiet=timed_out)
+            await self.new_order(m.text, source, quiet=timed_out)
+
+    async def hear(self) -> bool:
+        """Voice note -> self.m.text, with Abbas's voice_orders. False if it could not be used (the sender is told)."""
+        from ai.voice_orders import read_voice
+        content, mime = await whatsapp.download_media(self.m.media_id)      # kept in memory only, never saved
+        heard = await run_in_threadpool(read_voice, content, mime or "audio/ogg", SETTINGS["VOICE_MAX_SECONDS"])
+        if heard.problem == "too_long":
+            await self.say("VOICE_TOO_LONG", seconds=SETTINGS["VOICE_MAX_SECONDS"])
+        elif heard.problem:
+            await self.say("VOICE_NOT_CLEAR")
+        else:
+            self.m.kind, self.m.text = "text", heard.text
+        return heard.problem is None
+
+    async def command(self, parsed, words: str) -> bool:
+        """Khata, stock or delivered: answer it. A forwarded message is a customer's words, never a command."""
+        from ai.chat_commands import answer
+        if self.m.forwarded:
+            return False
+        reply = await self.db(answer, self.who.user, parsed, words)
+        if reply:
+            await self.write(fit(reply, LIMITS["text"]))
+        return bool(reply)
+
+    async def command_meanwhile(self) -> bool:
+        """"Bilal ka khata" while an order waits for its name must not send that order to Bilal."""
+        if self.m.forwarded or not COMMAND_HINT.search(self.m.text):
+            return False
+        return await self.command(await self.read(self.m.text), self.m.text)
 
     async def read(self, words: str):
         from ai import parser
@@ -289,8 +327,10 @@ class Chat:
     async def new_order(self, words: str, source: str, quiet: bool = False) -> None:
         started = asyncio.get_running_loop().time()
         parsed = await self.read(words)
+        if await self.command(parsed, words):
+            return
         intent = getattr(parsed.intent, "value", parsed.intent)
-        if intent != "order":                               # khata, stock, deliver: Abbas's "Chat commands"
+        if intent != "order":
             if not quiet:
                 await self.say("UNKNOWN_MESSAGE")
             return

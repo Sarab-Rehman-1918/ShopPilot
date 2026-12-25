@@ -144,8 +144,8 @@ async def change(chat, bill: dict) -> None:
 async def change_written(chat) -> None:
     """The customer's answer to "what should change?"."""
     m = chat.m
-    if m.kind == "audio":
-        return await chat.say("VOICE_NOT_CLEAR")            # until "Voice to text" is ready
+    if m.kind == "audio" and not await chat.hear():         # a spoken change is read like a written one
+        return
     if m.kind != "text":
         return await chat.say("CHANGE_ASK")
     bill = await chat.db(load_bill, chat.session["context"]["bill_id"])
