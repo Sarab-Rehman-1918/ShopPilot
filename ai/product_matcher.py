@@ -94,7 +94,7 @@ class Product:
             parts = [p for p in parts if p]
             for n in range(1, MODEL_RUN + 1):
                 runs.update("".join(parts[i:i + n]) for i in range(len(parts) - n + 1))
-        return runs
+        return runs | {squash(self.model)} - {""}      # a whole long code ("9191 WB Avante GD") fits too
 
 
 @dataclass
@@ -193,6 +193,11 @@ def match_item(item: OrderItem, products: list[Product]) -> MatchResult:
         return _result(item, "not_found", _similar_codes(wanted, same_kind) if wanted.model else [])
 
     with_details = [p for p in fits if _details_fit(wanted, p.text_words())]
+    if len(with_details) > 1 and wanted.model is not None and wanted.details:
+        # "9191 WB" + "Avante GD" is one product's whole code, although "Avante+ GD INV" has these words too.
+        whole = squash(" ".join([wanted.model, *wanted.details]))
+        same_code = [p for p in with_details if squash(p.model) == whole]
+        with_details = same_code if len(same_code) == 1 else with_details
     if with_details:
         if len(with_details) > 1:
             return _ask(item, with_details)

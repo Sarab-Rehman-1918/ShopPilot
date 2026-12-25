@@ -134,3 +134,44 @@ def test_every_key_is_required():
     assert set(schema["required"]) == set(schema["properties"])
     item = schema["properties"]["items"]["items"]
     assert set(item["required"]) == set(item["properties"])
+
+
+def _cleaned(message, **fields):
+    from ai.parser import clean
+    from ai.parser_schema import ParsedMessage
+    item = {"text": message, "item": "x", **fields}
+    return clean(ParsedMessage.model_validate({"intent": "order", "items": [item]}), message).items[0]
+
+
+@pytest.mark.parametrize("message, quantity, unit, want", [
+    ("aadha darjan pankhe", 6, "dozen", (6, None)), ("half a dozen irons", 1, "dozen", (6, None)),
+    ("ڈیڑھ درجن پنکھے", 1, "dozen", (18, None)), ("dhai darjan istri", 3, "dozen", (30, None)),
+    ("2 darjan pankhe", 2, "dozen", (2, "dozen")), ("dedh ton AC", 1, None, (1, None)),
+])
+def test_part_dozens_are_counted_in_pieces(message, quantity, unit, want):
+    got = _cleaned(message, quantity=quantity, unit=unit)
+    assert (got.quantity, got.unit and got.unit.value) == want
+
+
+@pytest.mark.parametrize("message, details, want", [
+    ("14 kg washing machine", ["10 kg"], ["14 kg"]), ("۱۴ کلو واشنگ مشین", ["10 kg"], ["14 kg"]),
+    ("das kilo washing machine", ["10 kg"], ["10 kg"]), ("55 inch LED", ["55 inch"], ["55 inch"]),
+    ("43\" LED", ["55 inch"], ["43 inch"]), ("dedh ton inverter", ["1.5 ton", "inverter"], ["1.5 ton", "inverter"]),
+    ("pachpan inch LED", ["55 inch"], ["55 inch"]),
+])
+def test_a_size_is_the_one_in_the_message(message, details, want):
+    assert _cleaned(message, details=details).details == want
+
+
+def test_the_word_null_is_nothing():
+    got = _cleaned("2 istri", brand="null", model="None")
+    assert got.brand is None and got.model is None
+
+
+@pytest.mark.parametrize("message, quantity, want", [
+    ("do ton Gree AC", 2, 1), ("دو ٹن اے سی", 2, 1), ("4 ton cabinet AC", 4, 1),
+    ("do do ton AC", 2, 2), ("2 Gree do ton AC", 2, 2), ("do ton AC 2 adad", 2, 2), ("دو عدد دو ٹن اے سی", 2, 2),
+    ("3 Gree do ton AC", 3, 3), ("2 dedh ton AC", 2, 2),
+])
+def test_tons_are_not_the_quantity(message, quantity, want):
+    assert _cleaned(message, quantity=quantity).quantity == want

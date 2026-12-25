@@ -135,3 +135,9 @@ def test_another_series_with_the_same_size_is_not_close():
     without = [p for p in PRODUCTS if p.model != "ELEGANCE PRO INVERTER 15"]
     r = match_item(item("ac", "Dawlance", "ELEGANCE PRO INVERTER 15"), without)
     assert r.matched.product_id is None and r.matched.needs_review
+
+
+@pytest.mark.parametrize("model, details", [("9169 WB Avante GD", []), ("9169 WB", ["Avante GD"]), ("9169", ["WB", "Avante GD"])])
+def test_a_whole_long_code_is_not_confused_with_a_longer_one(model, details):
+    r = match_item(item("refrigerator", "Dawlance", model, details), PRODUCTS)
+    assert r.status == "found" and name_of(r) == "Dawlance 9169 WB Avante GD Refrigerator"
