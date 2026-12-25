@@ -3,6 +3,10 @@ Owner: Abdul Hannan (WBS Week 3, "Production server").
 "Set up the real server and database on the domain, with nightly backups. A release goes live with one command."
 
 The production server is where the live WhatsApp number will point from launch (WBS Week 5).
+
+**Status (25 Dec 2026):** set up, sections 1 to 6 done. Release `v0.5.0` is live at
+`https://shoppilot-prod-dvh6feeycbegdygg.uaenorth-01.azurewebsites.net`, and the nightly backup works.
+The bot there is off until the live number is connected on launch day.
 It runs the **same Docker image** as the test server, but:
 
 | | Test server | Production server |
@@ -44,11 +48,17 @@ Never paste a password, key or publish profile into the team group, an issue or 
    ```
    CREATE ROLE shoppilot_prod LOGIN;
    \password shoppilot_prod
+   GRANT shoppilot_prod TO shoppilot_admin;
    CREATE DATABASE shoppilot_prod OWNER shoppilot_prod;
    \c shoppilot_prod
+   ALTER SCHEMA public OWNER TO shoppilot_prod;
+   GRANT ALL ON SCHEMA public TO shoppilot_prod;
    CREATE EXTENSION IF NOT EXISTS pg_trgm;
    \q
    ```
+   Use only letters and numbers in the password: `@ / : #` break the address in `DATABASE_URL`.
+   On Azure the new database's `public` schema is not the new login's, so without the two `public` lines the
+   first start stops with *permission denied for schema public* (found 25 Dec 2026).
    The app uses the `shoppilot_prod` login, which owns only this database, not the admin login.
    Careful: the database called just `shoppilot` is the **test** server's, with demo shops. Never put real shops in it.
 
@@ -70,9 +80,14 @@ It goes in its **own** resource group, so deleting the main group by mistake can
 1. **Create → Web App**, the same way as the test server (server/README.md), with:
    name `shoppilot-prod`, resource group `shoppilot`, **Container**, Linux, **UAE North**,
    pricing plan: pick the existing **`shoppilot-plan`** (no new plan).
-2. **Settings → Configuration → General settings**: **HTTPS Only: On**, **Always on: On**,
+   Database tab: no new database. Container tab: **Other container registries**, access **Public**, registry
+   `https://ghcr.io`, image and tag `sarab-rehman-1918/shoppilot:latest`. Monitor tab: Application Insights **No**.
+2. **Deployment → Deployment Center → Containers** → the `main` container → **Port `8000`** → Save.
+   The newer Azure container set-up reads the port from here and ignores `WEBSITES_PORT`: with the default 80
+   the site never answers, Azure restarts it every few minutes and `/health` gives 503 (found 25 Dec 2026).
+3. **Settings → Configuration → General settings**: **HTTPS Only: On**, **Always on: On**,
    **SCM Basic Auth Publishing: On** (needed for the publish profile, as on the test server). Save.
-3. **Settings → Environment variables → App settings** (values are private):
+4. **Settings → Environment variables → App settings** (values are private):
 
    | Name | Value |
    |---|---|
@@ -86,7 +101,10 @@ It goes in its **own** resource group, so deleting the main group by mistake can
    | `WA_...` | the live number's settings, added by Sarab at launch (Week 5) |
 
    Make each random text with: `py -c "import secrets; print(secrets.token_urlsafe(48))"`
-4. **Overview → Download publish profile**. Send it to Sarab **privately**, then delete your copy.
+5. **Overview → Download publish profile**. Send it to Sarab **privately**, then delete your copy.
+
+   If it does not start: **Development Tools → Advanced Tools → Go → Browse Log Files** → the newest
+   `..._default_docker.log` (not the `scm` one) shows the server's own error.
 
 ### 4. GitHub (Sarab: repo → Settings → Secrets and variables → Actions)
 | Name | Kind | Value |
@@ -95,6 +113,10 @@ It goes in its **own** resource group, so deleting the main group by mistake can
 | `AZURE_PROD_PUBLISH_PROFILE` | Secret | the publish profile file's contents |
 | `PROD_SERVER_URL` | Variable | the web app's address (later the domain), no `/` at the end |
 | `PROD_JOBS_SECRET` | Secret | the same text as `JOBS_SECRET` in step 3 |
+
+Put the two **Variables** on the *Variables* tab, not the *Secrets* tab: the release job reads
+`vars.AZURE_PROD_WEBAPP_NAME`, and when it is a secret the job is **skipped** without an error (found 25 Dec 2026).
+After fixing it, open the tag's run in Actions → **Re-run all jobs**.
 
 Optional, and recommended: **Settings → Environments → production → Required reviewers**: Sarab and Hannan.
 Then every release waits for one of you to click **Approve** before it goes live.
@@ -168,7 +190,8 @@ The second run saves, only if the shop name is typed exactly.
 
 ### 4. Connect the live number (Sarab)
 1. Web app `shoppilot-prod` → Environment variables → add the four `WA_...` settings of the **live**
-   number → Apply (the app restarts).
+   number, plus `GEMINI_API_KEY` (Parser, change reader, voice) and `GROQ_API_KEY` (voice backup), and
+   `CORS_ORIGINS` (the dashboard's address, from Shahwaiz) → Apply (the app restarts). Never `BOT_TEST_MODE`.
 2. Meta → WhatsApp → Configuration → Callback URL `https://<production>/bot/webhook`, the same verify
    token → **Verify and save** → subscribe to **messages**.
 3. `py server/launch_check.py https://<production> --release v0.5.0 --origin https://<dashboard>`
