@@ -5,19 +5,26 @@ ai/product_matcher.py - matches each item the parser read to one product of the 
     products = [Product.from_row(r) for r in rows]   # rows from GET /products/{id} or the catalogue CSV
     result = match_item(parsed.items[0], products)
     result.matched        # MatchedItem: product_id, match_confidence (0-1), needs_review
-    result.status         # "found", "several" (ask the shopkeeper) or "not_found" (flag as unknown)
-    result.choices        # the products that fit, best first: show these when status is "several"
+    result.status         # "found", "close", "several" (ask the shopkeeper) or "not_found" (ask too)
+    result.choices        # the products that fit, best first: show these when asking
 
 A product fits when it has the brand, the model code, the kind of thing and every detail the item gives.
 Model codes are compared without spaces, dashes and case ("dw 295" = "DW-295") and must be the whole
 code, so "55P7L" is not "55P79L". Words are compared with RapidFuzz so small spelling mistakes still fit.
-Anything that is not exactly one product is flagged for the shopkeeper.
+
+If nothing fits exactly but only one product comes close, that product is used with status "close" and
+match_confidence 0.8, so the bill can mark it. Close means:
+- a model code with the same digits and nearly the same letters ("DW 230 QP" -> "DW 230 QB"), or a code
+  cut short ("GA-170" -> "GA-170W1"). Different digits are a different model and are never close.
+- a series name that is a little off ("Prime PureSense" -> "Prima PurSense").
+Everything else is flagged for the shopkeeper.
 """
 
 import re
 from dataclasses import dataclass, field
 
 from rapidfuzz import fuzz
+from rapidfuzz.distance import Indel
 
 try:
     from ai.parser_schema import MatchedItem, OrderItem
@@ -26,6 +33,11 @@ except ModuleNotFoundError:  # run from inside the ai folder
 
 WORD_FIT = 85        # rapidfuzz ratio (0-100) at which a word counts as the same word
 MAX_CHOICES = 5      # most products to show when asking
+CODE_SIMILAR = 75    # ratio at which a code is worth showing to the shopkeeper
+CODE_CLOSE = 85      # ratio at which a code with the same digits is close
+CODE_EDITS = 2       # and at most this many letters added or removed (one letter swapped = 2)
+SERIES_CLOSE = 75    # ratio at which a series name is close
+CLOSE_CONFIDENCE = 0.8
 MODEL_RUN = 3        # a model code may be written as up to 3 words ("DW 560 INV")
 
 # Words in a product's text that mean the same as a word the parser writes.
@@ -88,7 +100,7 @@ class Product:
 @dataclass
 class MatchResult:
     matched: MatchedItem
-    status: str                                    # found, several or not_found
+    status: str                                    # found, close, several or not_found
     choices: list[Product] = field(default_factory=list)
 
 
@@ -114,34 +126,91 @@ def _details_fit(item: OrderItem, have: list[str]) -> bool:
     return all(_has_words(words(d), have) for d in item.details)
 
 
-def candidates(item: OrderItem, products: list[Product]) -> tuple[list[Product], bool]:
-    """Products with the item's brand, model and kind. If some also have every detail, only those, and
-    the second value is True; if none do, all of them, and False (a detail did not fit)."""
-    fits = []
+def _digits(code: str) -> str:
+    return re.sub(r"[^0-9]", "", code)
+
+
+def _close_codes(item: OrderItem, products: list[Product]) -> list[Product]:
+    """Products whose code is the item's code cut short; if none, those with the same digits and close letters."""
+    code = squash(item.model)
+    if not _digits(code):
+        return []
+    cut_short = [p for p in products
+                 if any(r.startswith(code) and not r[len(code):len(code) + 1].isdigit() for r in p.code_runs())]
+    if cut_short:
+        return cut_short
+    return [p for p in products
+            if any(_digits(r) == _digits(code) and fuzz.ratio(code, r) >= CODE_CLOSE
+                   and Indel.distance(code, r) <= CODE_EDITS for r in p.code_runs())]
+
+
+def _similar_codes(item: OrderItem, products: list[Product]) -> list[Product]:
+    """Products with a code that only looks like the item's: never chosen, only shown to the shopkeeper."""
+    code = squash(item.model)
+    scored = [(max((fuzz.ratio(code, r) for r in p.code_runs()), default=0), p) for p in products]
+    return [p for score, p in sorted(scored, key=lambda t: -t[0]) if score >= CODE_SIMILAR]
+
+
+def _close_series(item: OrderItem, products: list[Product]) -> list[Product]:
+    """Products where the details that do not fit exactly are, read together, close to words of the name."""
+    close = []
     for p in products:
         have = p.text_words()
-        if _brand_fits(item, p) and _model_fits(item, p) and (item.model is not None or _kind_fits(item, have)):
-            fits.append((p, have))
-    with_details = [p for p, have in fits if _details_fit(item, have)]
-    if with_details:
-        return with_details, True
-    return [p for p, _ in fits], not item.details
+        missing = squash(" ".join(d for d in item.details if not _has_words(words(d), have)))
+        parts = [squash(w) for w in words(p.display_name)]
+        runs = {"".join(parts[a:a + n]) for n in range(1, MODEL_RUN + 1) for a in range(len(parts) - n + 1)}
+        if len(missing) >= 5 and max((fuzz.ratio(missing, r) for r in runs), default=0) >= SERIES_CLOSE:
+            close.append(p)
+    return close
+
+
+def _result(item: OrderItem, status: str, choices: list[Product], product: Product | None = None,
+            confidence: float = 0.0, review: bool = True) -> MatchResult:
+    matched = MatchedItem(item=item, product_id=product.id if product else None,
+                          match_confidence=confidence, needs_review=review)
+    return MatchResult(matched, status, choices[:MAX_CHOICES])
+
+
+def _ask(item: OrderItem, fits: list[Product]) -> MatchResult:
+    return _result(item, "several", fits, confidence=round(1 / len(fits), 2))
 
 
 def match_item(item: OrderItem, products: list[Product]) -> MatchResult:
-    fits, details_ok = candidates(item, products)
-    if len(fits) == 1:
-        p = fits[0]
-        if not details_ok:                 # the only product of that model/kind, but a detail differs
-            confidence, review = 0.6, True
-        else:
-            confidence, review = (1.0 if item.model is not None else 0.9), False
-        return MatchResult(MatchedItem(item=item, product_id=p.id, match_confidence=confidence, needs_review=review),
-                           "found", fits)
-    if fits:
-        return MatchResult(MatchedItem(item=item, product_id=None, match_confidence=round(1 / len(fits), 2),
-                                       needs_review=True), "several", fits[:MAX_CHOICES])
-    return MatchResult(MatchedItem(item=item, product_id=None, match_confidence=0.0, needs_review=True), "not_found")
+    wanted = item
+    if item.model is not None and not _digits(item.model):
+        # A "model" without digits is a series name ("Prime PureSense"): look for it like a detail.
+        if not any(_brand_fits(item, p) and _model_fits(item, p) for p in products):
+            wanted = item.model_copy(update={"model": None, "details": [*item.details, item.model]})
+
+    same_kind = [p for p in products if _brand_fits(wanted, p) and _kind_fits(wanted, p.text_words())]
+    if wanted.model is None:
+        fits, exact = same_kind, True
+    else:
+        fits, exact = [p for p in products if _brand_fits(wanted, p) and _model_fits(wanted, p)], True
+        if not fits:
+            fits, exact = _close_codes(wanted, same_kind), False
+    if not fits:
+        return _result(item, "not_found", _similar_codes(wanted, same_kind) if wanted.model else [])
+
+    with_details = [p for p in fits if _details_fit(wanted, p.text_words())]
+    if with_details:
+        if len(with_details) > 1:
+            return _ask(item, with_details)
+        p = with_details[0]
+        if not exact:
+            return _result(item, "close", [p], p, CLOSE_CONFIDENCE, review=False)
+        return _result(item, "found", [p], p, 1.0 if wanted.model is not None else 0.9, review=False)
+
+    # A detail does not fit any product. Sizes and tonnage (details with a digit) must still be right.
+    sizes = [d for d in wanted.details if _digits(d)]
+    right_size = [p for p in fits if all(_has_words(words(d), p.text_words()) for d in sizes)]
+    close = _close_series(wanted, right_size)
+    if len(close) == 1:
+        return _result(item, "close", close, close[0], CLOSE_CONFIDENCE, review=False)
+    fits = close or right_size or fits
+    if len(fits) == 1:             # the only product of that model or kind, but a detail differs
+        return _result(item, "found" if exact else "several", fits, fits[0] if exact else None, 0.6)
+    return _ask(item, fits)
 
 
 def match_items(items: list[OrderItem], products: list[Product]) -> list[MatchResult]:

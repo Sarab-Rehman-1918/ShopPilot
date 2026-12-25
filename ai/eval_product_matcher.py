@@ -32,7 +32,7 @@ def load_catalogue() -> list[Product]:
 
 def answer(result, products) -> dict:
     """The matcher's result written the way test_orders.json writes item_matches."""
-    if result.status == "found":
+    if result.status in ("found", "close"):
         return {"match": next(p.display_name for p in products if p.id == result.matched.product_id)}
     return {"match": None, "why": WHY[result.status]}
 
