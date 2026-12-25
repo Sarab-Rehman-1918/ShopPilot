@@ -12,6 +12,7 @@ Customer finder do that next.
 
 import json
 import os
+import re
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -35,7 +36,8 @@ intent: "order" (a customer's order), "khata_query" ("Kamran ka khata": balance 
   "stock_query" ("Gree 1.5 ton AC ka stock"), "mark_delivered" ("Kamran ka order deliver"),
   "unknown" (greeting, question, anything else).
 customer_name: the name as typed WITHOUT bhai, baji, sahib, ke liye, ko, ka. A place or business name that
-  tells people apart stays ("bilal hall road" -> "Bilal Hall Road", "Mirza Batteries"). Always English
+  tells people apart stays ("bilal hall road" -> "Bilal Hall Road", "Mirza Batteries"), also when it is joined
+  with from, se, wale or a comma ("Nasir from Saddar" -> "Nasir Saddar"). Always English
   letters with capital first letters ("عمران" -> "Imran"). null if there is no name.
 payment: "credit" (udhaar, ادھار, khate mein, baad mein, on credit) or "cash" (cash, naqd, نقد).
   null if not said, or if it is mixed ("aadha cash"); a mixed payment goes in note.
@@ -44,7 +46,8 @@ items: for an order every item asked for; for a stock_query the one item asked a
   text: the exact words of this item from the message, quantity included, copied character for character.
   item: the kind of thing in short lowercase English: ac, led tv, refrigerator, deep freezer,
     washing machine, spinner, microwave oven, built-in oven, hob, hood, dishwasher, geyser,
-    water dispenser, room heater, fan, air cooler, air fryer, electric kettle, iron, steam iron. fridge/فریج -> refrigerator, LED/ایل ای ڈی -> led tv,
+    water dispenser, room heater, fan, air cooler, air fryer, electric kettle, iron, steam iron, hair dryer,
+    juicer, toaster. fridge/فریج -> refrigerator, LED/ایل ای ڈی -> led tv,
     microwave -> microwave oven, gyser/گیزر -> geyser, dispenser -> water dispenser, heater -> room heater,
     pankha/پنکھا -> fan, cooler -> air cooler, kettle/کیتلی -> electric kettle, istri/استری -> iron.
     If the kind is not said, use the main word as written ("1 Dawlance DWT 9560 automatic" -> "automatic").
@@ -52,18 +55,25 @@ items: for an order every item asked for; for a stock_query the one item asked a
     "washing machine", details ["automatic"]).
   brand: in English letters, obvious spelling fixed: dawlence/ڈاؤلینس -> Dawlance, گری -> Gree,
     ٹی سی ایل -> TCL, super asiya/سپر ایشیا -> Super Asia, ایکو اسٹار -> EcoStar. null if not said.
-  model: the model code as written ("GS-18PITH11W", "55P7L", "9178", "DW 560"). A number right after a
+    The kind of thing is never the brand: "ہیئر ڈرائر" is a hair dryer without a brand, not Haier.
+  model: the model code as written ("GS-18PITH11W", "55P7L", "9178", "DW 560").
+    Short capital letters written with the number belong to it ("9173 WB", "DF-400 ES", "DW 220 S"); the
+    series words after them are details. A number right after a
     series name is the model ("Mega Flex 30" -> model "30", details ["Mega Flex"]). null if not said.
   details: other words that pick out the exact product, in English letters and standard form:
     ek ton -> "1 ton", dedh ton/ڈیڑھ ٹن -> "1.5 ton", do ton -> "2 ton", 55" / 55 inch / 55 انچ -> "55 inch",
-    10 kilo -> "10 kg", inv/Inverter -> "inverter", series names ("Chrome Pro", "Mega Flex", "Plus"),
+    kilo -> "kg" and لیٹر -> "litre" with exactly the number that is said, inv/Inverter -> "inverter", series names ("Chrome Pro", "Mega Flex", "Plus"),
     types ("cabinet", "floor standing", "gas", "instant", "oil", "bedroom", "mini bar"), colours.
     Only from words in the message: never work a size or tonnage out of a model code
     ("TCL 55P7L" has no "55 inch"). Not the brand, model, kind, quantity or unit. [] if none.
   quantity: a whole number of 1 or more. Number words become numbers: ek/ایک 1, do/دو 2, teen/تین 3,
     char/چار 4, paanch/پانچ 5, chay 6, saat 7, aath 8, nau 9, das 10. 1 if there is no number.
+    Part of a dozen is counted in pieces, with unit null: aadha/half darjan -> 6, dedh darjan -> 18,
+    dhai/ڈھائی darjan -> 30. Whole dozens stay dozens: "2 darjan" -> quantity 2, unit "dozen".
+    If the customer corrects a number, the last one counts.
   unit: only if the message says it: set/سیٹ -> "set", adad -> "piece", darjan/dozen -> "dozen",
-    dabba -> "box", jora -> "pair", meter/gaz -> "metre". null otherwise.
+    dabba -> "box", carton -> "box", jora -> "pair", meter/gaz -> "metre". null otherwise, also for roll and packet.
+Write a missing value as JSON null, never as the word "null".
 note: anything useful left over, kept short and in the message's own words ("kal subah bhej dena").
   null if there is nothing.
 """
@@ -145,7 +155,7 @@ def parse_message(message: str, client=None, model: str | None = None) -> Parsed
     wait = WAIT_SECONDS
     for attempt in range(TRIES):
         try:
-            return clean(ParsedMessage.model_validate_json(_ask_gemini(client, message, model)))
+            return clean(ParsedMessage.model_validate_json(_ask_gemini(client, message, model)), message)
         except ValidationError as e:
             last_error = f"answer does not fit the schema: {e.errors()[:3]}"
         except ParserError:
@@ -158,18 +168,71 @@ def parse_message(message: str, client=None, model: str | None = None) -> Parsed
     raise ParserError(last_error)
 
 
-def clean(parsed: ParsedMessage) -> ParsedMessage:
-    """Small fixes the model sometimes misses: blank strings become null, items only where they belong."""
-    if parsed.customer_name is not None and not parsed.customer_name.strip():
+# "aadha darjan" cannot be a whole number of dozens, so it is counted in pieces.
+DOZEN = r"\s*(?:a\s+)?(?:darjan|darzan|dozen|درجن)"
+PART_DOZENS = [(re.compile(rf"(?<!\w)(?:{words}){DOZEN}", re.IGNORECASE), pieces) for words, pieces in (
+    ("aadha|adha|aadhi|adhi|half|آدھا|آدھی", 6), ("dedh|derh|ڈیڑھ", 18), ("dhai|dhaai|ڈھائی", 30))]
+
+# Sizes that are always said as a number. Tons are left out: "dedh ton" has no digits in the message.
+SIZE_UNITS = {"kg": "kg|kgs|kilo|kilogram|کلو|کلوگرام", "inch": "inch|inches|in|\"|″|انچ",
+              "litre": "litres?|liters?|ltr|l|لیٹر"}
+SIZE = re.compile(r"(\d+(?:\.\d+)?) ?(kg|inch|litre|liter|l)", re.IGNORECASE)
+SMALLEST_CHECKED = 11        # smaller numbers are often said in words ("das kilo")
+
+
+def _said_size(detail: str, message: str) -> str | None:
+    """A size detail with the number the message really says. None if the message has no such number."""
+    m = SIZE.fullmatch(detail.strip())
+    if not m or float(m[1]) < SMALLEST_CHECKED - 1:
+        return detail
+    digits = message.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٫", "0123456789."))
+    if re.search(rf"(?<![\d.]){re.escape(m[1])}(?![\d.])", digits):
+        return detail
+    unit = m[2].lower() if m[2].lower() in SIZE_UNITS else "litre"
+    said = set(re.findall(rf"(\d+(?:\.\d+)?)\s*-?\s*(?:{SIZE_UNITS[unit]})(?!\w)", digits, re.IGNORECASE))
+    if len(said) == 1:
+        return f"{said.pop()} {m[2]}"
+    return detail if float(m[1]) < SMALLEST_CHECKED or not said else None
+
+
+# "do ton Gree AC" is one AC of 2 tons, not two ACs.
+NUMBER_WORDS = {2: "2|۲|do|two|دو", 3: "3|۳|teen|three|تین", 4: "4|۴|char|chaar|four|چار"}
+
+
+def _tons_as_quantity(item) -> bool:
+    """True if the quantity is only the number in front of "ton" and is not said anywhere else."""
+    words = NUMBER_WORDS.get(item.quantity)
+    if not words:
+        return False
+    rest, tons = re.subn(rf"(?<![\w.])(?:{words})\s*-?\s*(?:tons?|ٹن)(?!\w)", " ", item.text, flags=re.IGNORECASE)
+    return tons > 0 and not re.search(rf"(?<![\w.-])(?:{words})(?![\w.-])", rest, re.IGNORECASE)
+
+
+def _blank(value: str | None) -> bool:
+    return value is not None and value.strip().lower() in ("", "null", "none")
+
+
+def clean(parsed: ParsedMessage, message: str = "") -> ParsedMessage:
+    """Small fixes the model sometimes misses: blank strings become null, items only where they belong,
+    part dozens in pieces, and no size that the message does not say."""
+    if _blank(parsed.customer_name):
         parsed.customer_name = None
-    if parsed.note is not None and not parsed.note.strip():
+    if _blank(parsed.note):
         parsed.note = None
     if parsed.intent in (Intent.KHATA_QUERY, Intent.MARK_DELIVERED, Intent.UNKNOWN):
         parsed.items = []
     for item in parsed.items:
-        if item.brand is not None and not item.brand.strip():
+        if _blank(item.brand):
             item.brand = None
-        if item.model is not None and not item.model.strip():
+        if _blank(item.model):
             item.model = None
         item.item = item.item.strip().lower()
+        for words, pieces in PART_DOZENS:
+            if words.search(item.text):
+                item.quantity, item.unit = pieces, None
+        if _tons_as_quantity(item):
+            item.quantity = 1
+        if message:
+            sizes = [_said_size(d, message) for d in item.details]
+            item.details = [d for d in sizes if d is not None]
     return parsed

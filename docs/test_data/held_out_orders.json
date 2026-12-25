@@ -1,0 +1,1952 @@
+{
+ "about": "Orders kept aside for the Better parser task. H01-H34 were written by the team; their first run showed the mistakes that were then fixed with general rules. H35-H50 were written before those fixes and first run after them. Do not copy any of them into the parser's rules or examples. 'accept' lists other answers that are also right. in_catalogue false: the appliance catalogue does not sell these things. Names are invented.",
+ "orders": [
+  {
+   "id": "H01",
+   "language": "roman_urdu",
+   "in_catalogue": false,
+   "message": "Salam bhai, 2 darjan type C cable aur 10 charger 20 watt walay bhej dein. Rafiq Mobile Center",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rafiq Mobile Center",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 darjan type C cable",
+      "item": "cable",
+      "brand": null,
+      "model": null,
+      "details": [
+       "type c"
+      ],
+      "quantity": 2,
+      "unit": "dozen",
+      "accept": {
+       "item": [
+        "type c cable"
+       ],
+       "details": [
+        [],
+        [
+         "type-c"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "10 charger 20 watt walay",
+      "item": "charger",
+      "brand": null,
+      "model": null,
+      "details": [
+       "20 watt"
+      ],
+      "quantity": 10,
+      "unit": null,
+      "accept": {
+       "details": [
+        [
+         "20w"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H02",
+   "language": "roman_urdu",
+   "in_catalogue": false,
+   "message": "Bhai Osaka ka 12 watt LED bulb 1 carton, aur extension board 5 meter wala 6 piece. Bill Tariq Electric Store k naam",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tariq Electric Store",
+    "payment": null,
+    "items": [
+     {
+      "text": "Osaka ka 12 watt LED bulb 1 carton",
+      "item": "led bulb",
+      "brand": "Osaka",
+      "model": null,
+      "details": [
+       "12 watt"
+      ],
+      "quantity": 1,
+      "unit": "box",
+      "accept": {
+       "item": [
+        "bulb"
+       ],
+       "details": [
+        [
+         "12w"
+        ],
+        [
+         "12 watt",
+         "led"
+        ]
+       ],
+       "unit": [
+        null
+       ]
+      }
+     },
+     {
+      "text": "extension board 5 meter wala 6 piece",
+      "item": "extension board",
+      "brand": null,
+      "model": null,
+      "details": [
+       "5 meter"
+      ],
+      "quantity": 6,
+      "unit": "piece",
+      "accept": {
+       "details": [
+        [
+         "5 metre"
+        ],
+        [
+         "5m"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H03",
+   "language": "roman_urdu",
+   "in_catalogue": false,
+   "message": "yar kal wali handfree 15 pcs aur bhej do, aur 32gb memory card 8. nahi 8 nahi 10 kr do. Usman",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman",
+    "payment": null,
+    "items": [
+     {
+      "text": "handfree 15 pcs",
+      "item": "handfree",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 15,
+      "unit": "piece",
+      "accept": {
+       "item": [
+        "handsfree",
+        "hands free",
+        "hand free"
+       ],
+       "details": [
+        [
+         "kal wali"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "32gb memory card 8. nahi 8 nahi 10",
+      "item": "memory card",
+      "brand": null,
+      "model": null,
+      "details": [
+       "32 gb"
+      ],
+      "quantity": 10,
+      "unit": null,
+      "accept": {
+       "details": [
+        [
+         "32gb"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "kal wali handfree"
+   }
+  },
+  {
+   "id": "H04",
+   "language": "urdu",
+   "in_catalogue": false,
+   "message": "السلام علیکم، 5 عدد پاور بینک 10000 ایم اے ایچ اور آدھا درجن بلوٹوتھ ہینڈ فری بھیج دیں۔ عمران موبائلز",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran Mobiles",
+    "payment": null,
+    "items": [
+     {
+      "text": "5 عدد پاور بینک 10000 ایم اے ایچ",
+      "item": "power bank",
+      "brand": null,
+      "model": null,
+      "details": [
+       "10000 mah"
+      ],
+      "quantity": 5,
+      "unit": "piece",
+      "accept": {
+       "details": [
+        [
+         "10000mah"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "آدھا درجن بلوٹوتھ ہینڈ فری",
+      "item": "handsfree",
+      "brand": null,
+      "model": null,
+      "details": [
+       "bluetooth"
+      ],
+      "quantity": 6,
+      "unit": null,
+      "accept": {
+       "item": [
+        "bluetooth handsfree",
+        "hands free",
+        "handfree",
+        "bluetooth hands free",
+        "bluetooth handfree"
+       ],
+       "details": [
+        []
+       ],
+       "unit": [
+        "piece"
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H05",
+   "language": "roman_urdu",
+   "in_catalogue": false,
+   "message": "Dhai darjan button cell, 4 packet AA cell, aur aik Dawlance ki microwave 20 litre. warranty card sath zaroor dena. Haji Nadeem",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Haji Nadeem",
+    "payment": null,
+    "items": [
+     {
+      "text": "Dhai darjan button cell",
+      "item": "button cell",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 30,
+      "unit": null,
+      "accept": {
+       "item": [
+        "cell"
+       ],
+       "details": [
+        [
+         "button"
+        ]
+       ],
+       "unit": [
+        "piece"
+       ]
+      }
+     },
+     {
+      "text": "4 packet AA cell",
+      "item": "cell",
+      "brand": null,
+      "model": null,
+      "details": [
+       "aa"
+      ],
+      "quantity": 4,
+      "unit": null,
+      "accept": {
+       "item": [
+        "aa cell",
+        "battery"
+       ],
+       "details": [
+        []
+       ],
+       "unit": [
+        "box"
+       ]
+      }
+     },
+     {
+      "text": "aik Dawlance ki microwave 20 litre",
+      "item": "microwave oven",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [
+       "20 litre"
+      ],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "details": [
+        [
+         "20 l"
+        ],
+        [
+         "20 liter"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "warranty card sath zaroor dena"
+   }
+  },
+  {
+   "id": "H06",
+   "language": "roman_urdu",
+   "in_catalogue": false,
+   "message": "Bhai jaan GFC k ceiling fan 56 inch 3 adad, white color. regulator b 3 laga dena. pese agle hafte dun ga, khate me likh lena. Kashif Butt",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kashif Butt",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "GFC k ceiling fan 56 inch 3 adad, white color",
+      "item": "fan",
+      "brand": "GFC",
+      "model": null,
+      "details": [
+       "ceiling",
+       "56 inch",
+       "white"
+      ],
+      "quantity": 3,
+      "unit": "piece",
+      "accept": {
+       "item": [
+        "ceiling fan"
+       ],
+       "details": [
+        [
+         "56 inch",
+         "white"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "regulator b 3",
+      "item": "regulator",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 3,
+      "unit": null,
+      "accept": {
+       "item": [
+        "fan regulator"
+       ]
+      }
+     }
+    ],
+    "note": "pese agle hafte"
+   }
+  },
+  {
+   "id": "H07",
+   "language": "english",
+   "in_catalogue": false,
+   "message": "Hi, please send 4 wireless mouse, 2 Logitech keyboards and 1 TP-Link router. Bill to Bilal Computers.",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal Computers",
+    "payment": null,
+    "items": [
+     {
+      "text": "4 wireless mouse",
+      "item": "mouse",
+      "brand": null,
+      "model": null,
+      "details": [
+       "wireless"
+      ],
+      "quantity": 4,
+      "unit": null,
+      "accept": {
+       "item": [
+        "wireless mouse"
+       ],
+       "details": [
+        []
+       ]
+      }
+     },
+     {
+      "text": "2 Logitech keyboards",
+      "item": "keyboard",
+      "brand": "Logitech",
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 TP-Link router",
+      "item": "router",
+      "brand": "TP-Link",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H08",
+   "language": "urdu",
+   "in_catalogue": false,
+   "message": "ایک ڈبہ HDMI کیبل 1.5 میٹر، ڈیڑھ درجن ملٹی پلگ، اور سام سنگ کا 25 واٹ چارجر 7 پیس۔ ریٹ وہی پچھلے والا لگانا۔ فیصل ٹریڈرز",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal Traders",
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک ڈبہ HDMI کیبل 1.5 میٹر",
+      "item": "cable",
+      "brand": null,
+      "model": null,
+      "details": [
+       "hdmi",
+       "1.5 meter"
+      ],
+      "quantity": 1,
+      "unit": "box",
+      "accept": {
+       "item": [
+        "hdmi cable"
+       ],
+       "details": [
+        [
+         "hdmi",
+         "1.5 metre"
+        ],
+        [
+         "1.5 meter"
+        ],
+        [
+         "1.5 metre"
+        ],
+        [
+         "1.5m"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "ڈیڑھ درجن ملٹی پلگ",
+      "item": "multi plug",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 18,
+      "unit": null,
+      "accept": {
+       "item": [
+        "multiplug"
+       ],
+       "unit": [
+        "piece"
+       ]
+      }
+     },
+     {
+      "text": "سام سنگ کا 25 واٹ چارجر 7 پیس",
+      "item": "charger",
+      "brand": "Samsung",
+      "model": null,
+      "details": [
+       "25 watt"
+      ],
+      "quantity": 7,
+      "unit": "piece",
+      "accept": {
+       "details": [
+        [
+         "25w"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "ریٹ وہی پچھلے والا"
+   }
+  },
+  {
+   "id": "H09",
+   "language": "urdu",
+   "in_catalogue": false,
+   "message": "بھائی ۳ عدد استری فلپس والی اور ۲ جوسر بلینڈر چاہیے۔ بل ندیم صاحب کے نام بنا دیں",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nadeem",
+    "payment": null,
+    "items": [
+     {
+      "text": "۳ عدد استری فلپس والی",
+      "item": "iron",
+      "brand": "Philips",
+      "model": null,
+      "details": [],
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "text": "۲ جوسر بلینڈر",
+      "item": "juicer blender",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null,
+      "accept": {
+       "item": [
+        "juicer",
+        "blender"
+       ],
+       "details": [
+        [
+         "blender"
+        ],
+        [
+         "juicer"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H10",
+   "language": "english",
+   "in_catalogue": false,
+   "message": "Need 12 pcs 9W LED bulbs, 3 rolls of 3/29 wire and some switch sockets. Deliver by Monday. Regards, Hamza Electric",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza Electric",
+    "payment": null,
+    "items": [
+     {
+      "text": "12 pcs 9W LED bulbs",
+      "item": "led bulb",
+      "brand": null,
+      "model": null,
+      "details": [
+       "9 watt"
+      ],
+      "quantity": 12,
+      "unit": "piece",
+      "accept": {
+       "item": [
+        "bulb"
+       ],
+       "details": [
+        [
+         "9w"
+        ],
+        [
+         "9 watt",
+         "led"
+        ],
+        [
+         "9w",
+         "led"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "3 rolls of 3/29 wire",
+      "item": "wire",
+      "brand": null,
+      "model": null,
+      "details": [
+       "3/29"
+      ],
+      "quantity": 3,
+      "unit": null,
+      "accept": {
+       "details": [
+        [
+         "3/29",
+         "roll"
+        ],
+        []
+       ],
+       "model": [
+        "3/29"
+       ]
+      }
+     },
+     {
+      "text": "some switch sockets",
+      "item": "switch socket",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "item": [
+        "socket",
+        "switch"
+       ],
+       "details": [
+        [
+         "switch"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "Deliver by Monday"
+   }
+  },
+  {
+   "id": "H11",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Bhai Kamran Butt ke liye 2 Dawlance Chillex Inverter 30 dedh ton AC bhej do, aadhe paise abhi cash, baqi udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Butt",
+    "payment": null,
+    "items": [
+     {
+      "text": "2 Dawlance Chillex Inverter 30 dedh ton AC",
+      "item": "ac",
+      "brand": "Dawlance",
+      "model": "30",
+      "details": [
+       "Chillex",
+       "inverter",
+       "1.5 ton"
+      ],
+      "quantity": 2,
+      "unit": null,
+      "accept": {
+       "model": [
+        "Chillex Inverter 30",
+        "Chillex 30",
+        "Inverter 30"
+       ],
+       "details": [
+        [
+         "1.5 ton"
+        ],
+        [
+         "inverter",
+         "1.5 ton"
+        ],
+        [
+         "Chillex Inverter",
+         "1.5 ton"
+        ],
+        [
+         "Chillex",
+         "1.5 ton"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "aadhe paise abhi cash, baqi udhaar"
+   }
+  },
+  {
+   "id": "H12",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Imran Qureshi: ek TCL 65T69D LED aur 1 Dawlance DW-295 microwave, payment JazzCash pe karega",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Imran Qureshi",
+    "payment": null,
+    "items": [
+     {
+      "text": "ek TCL 65T69D LED",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "65T69D",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Dawlance DW-295 microwave",
+      "item": "microwave oven",
+      "brand": "Dawlance",
+      "model": "DW-295",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": "payment JazzCash pe karega"
+   }
+  },
+  {
+   "id": "H13",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Hamza Tariq ko teen geyser chahiye Super Asia wale 44 litre EH-640A, sab udhaar mein likh do",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamza Tariq",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "teen geyser chahiye Super Asia wale 44 litre EH-640A",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "EH-640A",
+      "details": [
+       "44 litre"
+      ],
+      "quantity": 3,
+      "unit": null,
+      "accept": {
+       "details": [
+        [
+         "44 liter"
+        ],
+        [
+         "44 l"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H14",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Faisal Electric Store wale Faisal Mehmood ka order: 4 Super Asia SA-812 washing machine black aur 2 Gree pankhe. Cash on delivery",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Faisal Mehmood Faisal Electric Store",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "4 Super Asia SA-812 washing machine black",
+      "item": "washing machine",
+      "brand": "Super Asia",
+      "model": "SA-812",
+      "details": [
+       "black"
+      ],
+      "quantity": 4,
+      "unit": null
+     },
+     {
+      "text": "2 Gree pankhe",
+      "item": "fan",
+      "brand": "Gree",
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": "Cash on delivery",
+    "accept": {
+     "customer_name": [
+      "Faisal Mehmood",
+      "Faisal Electric Store Faisal Mehmood"
+     ]
+    }
+   }
+  },
+  {
+   "id": "H15",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "عثمان غنی کے لیے ایک ڈاؤلینس ڈیپ فریزر DF-400 ES اور دو ہیئر ڈرائر DWHD 7082 بھیج دیں، پیسے ادھار میں لکھ دیں",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Usman Ghani",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "ایک ڈاؤلینس ڈیپ فریزر DF-400 ES",
+      "item": "deep freezer",
+      "brand": "Dawlance",
+      "model": "DF-400 ES",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "دو ہیئر ڈرائر DWHD 7082",
+      "item": "hair dryer",
+      "brand": null,
+      "model": "DWHD 7082",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H16",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "بلال اختر کو دو واٹر ڈسپنسر Dawlance DBD-1035 چاہئیں، آدھی رقم ابھی کیش، باقی اگلے ہفتے",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Bilal Akhtar",
+    "payment": null,
+    "items": [
+     {
+      "text": "دو واٹر ڈسپنسر Dawlance DBD-1035",
+      "item": "water dispenser",
+      "brand": "Dawlance",
+      "model": "DBD-1035",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": "آدھی رقم ابھی کیش، باقی اگلے ہفتے"
+   }
+  },
+  {
+   "id": "H17",
+   "language": "english",
+   "in_catalogue": true,
+   "message": "Please send 1 Dawlance 9191 WB Avante GD fridge and 1 DWAF 6321 L air fryer for Kamran Raza. He will pay by bank transfer.",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Raza",
+    "payment": null,
+    "items": [
+     {
+      "text": "1 Dawlance 9191 WB Avante GD fridge",
+      "item": "refrigerator",
+      "brand": "Dawlance",
+      "model": "9191 WB Avante GD",
+      "details": [],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "model": [
+        "9191 WB"
+       ],
+       "details": [
+        [
+         "Avante GD"
+        ],
+        [
+         "Avante",
+         "GD"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "1 DWAF 6321 L air fryer",
+      "item": "air fryer",
+      "brand": null,
+      "model": "DWAF 6321 L",
+      "details": [],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "model": [
+        "DWAF 6321"
+       ],
+       "details": [
+        [
+         "L"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "pay by bank transfer"
+   }
+  },
+  {
+   "id": "H18",
+   "language": "english",
+   "in_catalogue": true,
+   "message": "Order for Kamran from Johar Town: 3 TCL 50S51K 50 inch LEDs, full payment in cash",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Kamran Johar Town",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "3 TCL 50S51K 50 inch LEDs",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "50S51K",
+      "details": [
+       "50 inch"
+      ],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H19",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Rizwan bhai Ichhra wale ko 2 Gree 1 ton split AC GS-12AITH21W/B bhej do, udhaar",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rizwan Ichhra",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "2 Gree 1 ton split AC GS-12AITH21W/B",
+      "item": "ac",
+      "brand": "Gree",
+      "model": "GS-12AITH21W/B",
+      "details": [
+       "1 ton",
+       "split"
+      ],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H20",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Hamid sahib: 3 adad dawlence juicer DWHJ 4002 B aur ek microwave DW 220 S, naqd",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Hamid",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "3 adad dawlence juicer DWHJ 4002 B",
+      "item": "juicer",
+      "brand": "Dawlance",
+      "model": "DWHJ 4002 B",
+      "details": [],
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "text": "ek microwave DW 220 S",
+      "item": "microwave oven",
+      "brand": null,
+      "model": "DW 220 S",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H21",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Tariq ke liye do ton Gree cabinet AC GF-24ISH, payment baad mein dega",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Tariq",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "do ton Gree cabinet AC GF-24ISH",
+      "item": "ac",
+      "brand": "Gree",
+      "model": "GF-24ISH",
+      "details": [
+       "2 ton",
+       "cabinet"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": "payment baad mein dega"
+   }
+  },
+  {
+   "id": "H22",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Nadia baji ko EcoStar 12 kg washing machine EW-F1202DC aur 1 Super Asia geyser EH-630 Plus, 20 hazar cash baqi khate mein. Kal shaam deliver karna",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Nadia",
+    "payment": null,
+    "items": [
+     {
+      "text": "EcoStar 12 kg washing machine EW-F1202DC",
+      "item": "washing machine",
+      "brand": "EcoStar",
+      "model": "EW-F1202DC",
+      "details": [
+       "12 kg"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "1 Super Asia geyser EH-630 Plus",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "EH-630 Plus",
+      "details": [],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "model": [
+        "EH-630"
+       ],
+       "details": [
+        [
+         "Plus"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "20 hazar cash, baqi khate mein; kal shaam deliver karna"
+   }
+  },
+  {
+   "id": "H23",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "زبیر بھائی کے لیے دو ڈاؤلینس واٹر ڈسپنسر WD 1051 GD اور ایک گری ایئر کولر، ادھار",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Zubair",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "دو ڈاؤلینس واٹر ڈسپنسر WD 1051 GD",
+      "item": "water dispenser",
+      "brand": "Dawlance",
+      "model": "WD 1051 GD",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "ایک گری ایئر کولر",
+      "item": "air cooler",
+      "brand": "Gree",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H24",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "آصف کو ایک ٹی سی ایل 50 انچ ایل ای ڈی 50P7L چاہیے، نقد",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Asif",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "ایک ٹی سی ایل 50 انچ ایل ای ڈی 50P7L",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "50P7L",
+      "details": [
+       "50 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H25",
+   "language": "english",
+   "in_catalogue": true,
+   "message": "Please book for Farhan, Hall Road: 1 Dawlance deep freezer 91997-H Signature Inverter and 2 Gree fans GFN-DC200RS. Cash payment.",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Farhan Hall Road",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 Dawlance deep freezer 91997-H Signature Inverter",
+      "item": "deep freezer",
+      "brand": "Dawlance",
+      "model": "91997-H Signature Inverter",
+      "details": [],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "model": [
+        "91997-H"
+       ],
+       "details": [
+        [
+         "Signature",
+         "inverter"
+        ],
+        [
+         "Signature Inverter"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "2 Gree fans GFN-DC200RS",
+      "item": "fan",
+      "brand": "Gree",
+      "model": "GFN-DC200RS",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null,
+    "accept": {
+     "customer_name": [
+      "Farhan, Hall Road"
+     ]
+    }
+   }
+  },
+  {
+   "id": "H26",
+   "language": "english",
+   "in_catalogue": true,
+   "message": "Do you have Gree 3 ton AC GF-36TFIH in stock?",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "Gree 3 ton AC GF-36TFIH",
+      "item": "ac",
+      "brand": "Gree",
+      "model": "GF-36TFIH",
+      "details": [
+       "3 ton"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H27",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Ayesha ka khata kitna baqi hai?",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Ayesha",
+    "payment": null,
+    "items": [],
+    "note": null
+   }
+  },
+  {
+   "id": "H28",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Rizwan Ichhra ka order deliver ho gaya hai",
+   "expected": {
+    "intent": "mark_delivered",
+    "customer_name": "Rizwan Ichhra",
+    "payment": null,
+    "items": [],
+    "note": null
+   }
+  },
+  {
+   "id": "H29",
+   "language": "roman_urdu",
+   "in_catalogue": false,
+   "message": "SB-18INV-TEST ke 3 sets chahiye wholesale rate pe, aur saath 2 fridge bhi add kr dein.",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "SB-18INV-TEST ke 3 sets",
+      "item": "sb-18inv-test",
+      "brand": null,
+      "model": "SB-18INV-TEST",
+      "details": [],
+      "quantity": 3,
+      "unit": "set",
+      "accept": {
+       "item": [
+        "ac",
+        "inverter",
+        "set"
+       ]
+      }
+     },
+     {
+      "text": "2 fridge",
+      "item": "refrigerator",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": "wholesale rate"
+   }
+  },
+  {
+   "id": "H30",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "السلام علیکم، مجھے ایک عدد ڈیڑھ ٹن اے سی اور دو واشنگ مشینیں چاہئیں۔",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "ایک عدد ڈیڑھ ٹن اے سی",
+      "item": "ac",
+      "brand": null,
+      "model": null,
+      "details": [
+       "1.5 ton"
+      ],
+      "quantity": 1,
+      "unit": "piece"
+     },
+     {
+      "text": "دو واشنگ مشینیں",
+      "item": "washing machine",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H31",
+   "language": "english",
+   "in_catalogue": false,
+   "message": "Need 4 washing machines (SB-WM-10-TEST) and 1 fridge urgently.",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "4 washing machines (SB-WM-10-TEST)",
+      "item": "washing machine",
+      "brand": null,
+      "model": "SB-WM-10-TEST",
+      "details": [],
+      "quantity": 4,
+      "unit": null
+     },
+     {
+      "text": "1 fridge",
+      "item": "refrigerator",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": "urgently"
+   }
+  },
+  {
+   "id": "H32",
+   "language": "english",
+   "in_catalogue": false,
+   "message": "Please book an order for 2 sets of SampleBrand SB-18INV-TEST Inverter 1.5 ton AC and 1 piece of SB-FR-200-TEST Refrigerator.",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "2 sets of SampleBrand SB-18INV-TEST Inverter 1.5 ton AC",
+      "item": "ac",
+      "brand": "SampleBrand",
+      "model": "SB-18INV-TEST",
+      "details": [
+       "inverter",
+       "1.5 ton"
+      ],
+      "quantity": 2,
+      "unit": "set"
+     },
+     {
+      "text": "1 piece of SB-FR-200-TEST Refrigerator",
+      "item": "refrigerator",
+      "brand": null,
+      "model": "SB-FR-200-TEST",
+      "details": [],
+      "quantity": 1,
+      "unit": "piece"
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H33",
+   "language": "roman_urdu",
+   "in_catalogue": false,
+   "message": "Yar ek SampleBrand ka fridge aur 2 washing machines pack krwa do, aaj hi delivery chahiye.",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "ek SampleBrand ka fridge",
+      "item": "refrigerator",
+      "brand": "SampleBrand",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "2 washing machines",
+      "item": "washing machine",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": "aaj hi delivery chahiye"
+   }
+  },
+  {
+   "id": "H34",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "براہ کرم 1 فریج اور 3 واشنگ مشینوں کا آرڈر بک کر لیں۔",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "1 فریج",
+      "item": "refrigerator",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "3 واشنگ مشینوں",
+      "item": "washing machine",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H35",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "asghar bhai k liye 2 tcl 55P7L led or 1 dawlance DW 395 HCG oven bhejo udhar pe",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Asghar",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "2 tcl 55P7L led",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "55P7L",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     },
+     {
+      "text": "1 dawlance DW 395 HCG oven",
+      "item": "microwave oven",
+      "brand": "Dawlance",
+      "model": "DW 395 HCG",
+      "details": [],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "item": [
+        "oven",
+        "built-in oven"
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H36",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Shahid Mehmood Gulberg wale ko 1 dawlanc 9149 chrome pro inverter fridge, cash dega",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Shahid Mehmood Gulberg",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "1 dawlanc 9149 chrome pro inverter fridge",
+      "item": "refrigerator",
+      "brand": "Dawlance",
+      "model": "9149",
+      "details": [
+       "Chrome Pro",
+       "inverter"
+      ],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "model": [
+        "9149 Chrome Pro",
+        "9149 chrome pro inverter"
+       ],
+       "details": [
+        [
+         "inverter"
+        ],
+        [],
+        [
+         "Chrome Pro inverter"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H37",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "adha darjan gree pankhe GFN-AC101RW aur 2 super asia heater HH-1045. Javed Electronics, khate me",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Javed Electronics",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "adha darjan gree pankhe GFN-AC101RW",
+      "item": "fan",
+      "brand": "Gree",
+      "model": "GFN-AC101RW",
+      "details": [],
+      "quantity": 6,
+      "unit": null,
+      "accept": {
+       "unit": [
+        "piece"
+       ]
+      }
+     },
+     {
+      "text": "2 super asia heater HH-1045",
+      "item": "room heater",
+      "brand": "Super Asia",
+      "model": "HH-1045",
+      "details": [],
+      "quantity": 2,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H38",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "رضوان صاحب کو ایک ایکو اسٹار واٹر ڈسپنسر WD-450F اور ایک ڈاؤلینس کیتلی بھیج دیں، نقد",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Rizwan",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "ایک ایکو اسٹار واٹر ڈسپنسر WD-450F",
+      "item": "water dispenser",
+      "brand": "EcoStar",
+      "model": "WD-450F",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "ایک ڈاؤلینس کیتلی",
+      "item": "electric kettle",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H39",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "bhai 3 ton ka gree cabinet ac chahiye ek, rate bhi bata dena",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "3 ton ka gree cabinet ac chahiye ek",
+      "item": "ac",
+      "brand": "Gree",
+      "model": null,
+      "details": [
+       "3 ton",
+       "cabinet"
+      ],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": "rate bhi bata dena"
+   }
+  },
+  {
+   "id": "H40",
+   "language": "english",
+   "in_catalogue": true,
+   "message": "Kindly send two 16 litre Super Asia SEH-16 geysers to Waqar Ahmed, he will pay cash on delivery.",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Waqar Ahmed",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "two 16 litre Super Asia SEH-16 geysers",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "SEH-16",
+      "details": [
+       "16 litre"
+      ],
+      "quantity": 2,
+      "unit": null,
+      "accept": {
+       "details": [
+        [
+         "16 liter"
+        ],
+        [
+         "16 l"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H41",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Sohail: super asia SA-242 twin tub 8 kg washing machine 1 pc, aadhi payment abhi aadhi baad mein",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Sohail",
+    "payment": null,
+    "items": [
+     {
+      "text": "super asia SA-242 twin tub 8 kg washing machine 1 pc",
+      "item": "washing machine",
+      "brand": "Super Asia",
+      "model": "SA-242",
+      "details": [
+       "twin tub",
+       "8 kg"
+      ],
+      "quantity": 1,
+      "unit": "piece",
+      "accept": {
+       "unit": [
+        null
+       ]
+      }
+     }
+    ],
+    "note": "aadhi payment abhi aadhi baad mein"
+   }
+  },
+  {
+   "id": "H42",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "نوید کے لیے دو عدد ڈاؤلینس استری اور ایک ٹوسٹر DWT 4220 W، ادھار میں لکھ لیں",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Naveed",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "دو عدد ڈاؤلینس استری",
+      "item": "iron",
+      "brand": "Dawlance",
+      "model": null,
+      "details": [],
+      "quantity": 2,
+      "unit": "piece"
+     },
+     {
+      "text": "ایک ٹوسٹر DWT 4220 W",
+      "item": "toaster",
+      "brand": null,
+      "model": "DWT 4220 W",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H43",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Arshad ko 2 nahi 3 dawlance DWAF 6322 D air fryer bhej do",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Arshad",
+    "payment": null,
+    "items": [
+     {
+      "text": "3 dawlance DWAF 6322 D air fryer",
+      "item": "air fryer",
+      "brand": "Dawlance",
+      "model": "DWAF 6322 D",
+      "details": [],
+      "quantity": 3,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H44",
+   "language": "english",
+   "in_catalogue": true,
+   "message": "1 Dawlance dishwasher DDW 1471 I INV and 1 hob DHG 590 BI for Mrs. Saima, on credit",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Saima",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "1 Dawlance dishwasher DDW 1471 I INV",
+      "item": "dishwasher",
+      "brand": "Dawlance",
+      "model": "DDW 1471 I INV",
+      "details": [],
+      "quantity": 1,
+      "unit": null,
+      "accept": {
+       "model": [
+        "DDW 1471 I"
+       ],
+       "details": [
+        [
+         "inverter"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "1 hob DHG 590 BI",
+      "item": "hob",
+      "brand": null,
+      "model": "DHG 590 BI",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H45",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Waseem Model Town se: tcl 75 inch led 75P6L ek, aur uske sath gree ga-350w1 air purifier",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Waseem Model Town",
+    "payment": null,
+    "items": [
+     {
+      "text": "tcl 75 inch led 75P6L ek",
+      "item": "led tv",
+      "brand": "TCL",
+      "model": "75P6L",
+      "details": [
+       "75 inch"
+      ],
+      "quantity": 1,
+      "unit": null
+     },
+     {
+      "text": "gree ga-350w1 air purifier",
+      "item": "air purifier",
+      "brand": "Gree",
+      "model": "GA-350W1",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H46",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "مجھے تین عدد ڈیڑھ ٹن انورٹر اے سی اور ایک ڈیپ فریزر چاہیے",
+   "expected": {
+    "intent": "order",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "تین عدد ڈیڑھ ٹن انورٹر اے سی",
+      "item": "ac",
+      "brand": null,
+      "model": null,
+      "details": [
+       "1.5 ton",
+       "inverter"
+      ],
+      "quantity": 3,
+      "unit": "piece"
+     },
+     {
+      "text": "ایک ڈیپ فریزر",
+      "item": "deep freezer",
+      "brand": null,
+      "model": null,
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H47",
+   "language": "english",
+   "in_catalogue": true,
+   "message": "Is the EcoStar WD-500BL water dispenser available?",
+   "expected": {
+    "intent": "stock_query",
+    "customer_name": null,
+    "payment": null,
+    "items": [
+     {
+      "text": "EcoStar WD-500BL water dispenser",
+      "item": "water dispenser",
+      "brand": "EcoStar",
+      "model": "WD-500BL",
+      "details": [],
+      "quantity": 1,
+      "unit": null
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H48",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Khalid Pervaiz ka hisab kitna banta hai",
+   "expected": {
+    "intent": "khata_query",
+    "customer_name": "Khalid Pervaiz",
+    "payment": null,
+    "items": [],
+    "note": null,
+    "accept": {
+     "customer_name": [
+      "Khalid Parvez",
+      "Khalid Pervez"
+     ]
+    }
+   }
+  },
+  {
+   "id": "H49",
+   "language": "roman_urdu",
+   "in_catalogue": true,
+   "message": "Adeel Traders 10 adad dawlance dry iron DWDI 1020 black, 5 super asia geyser EH-650 Plus 52 litre, udhaar likh lo",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Adeel Traders",
+    "payment": "credit",
+    "items": [
+     {
+      "text": "10 adad dawlance dry iron DWDI 1020 black",
+      "item": "iron",
+      "brand": "Dawlance",
+      "model": "DWDI 1020",
+      "details": [
+       "dry",
+       "black"
+      ],
+      "quantity": 10,
+      "unit": "piece",
+      "accept": {
+       "item": [
+        "dry iron"
+       ],
+       "details": [
+        [
+         "black"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "5 super asia geyser EH-650 Plus 52 litre",
+      "item": "geyser",
+      "brand": "Super Asia",
+      "model": "EH-650 Plus",
+      "details": [
+       "52 litre"
+      ],
+      "quantity": 5,
+      "unit": null,
+      "accept": {
+       "model": [
+        "EH-650"
+       ],
+       "details": [
+        [
+         "Plus",
+         "52 litre"
+        ],
+        [
+         "52 liter"
+        ],
+        [
+         "Plus",
+         "52 liter"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "id": "H50",
+   "language": "urdu",
+   "in_catalogue": true,
+   "message": "ٹی سی ایل کا ڈیڑھ ٹن اے سی 18T5-SMT-S دو عدد، حاجی اسلم کے لیے، رقم نقد",
+   "expected": {
+    "intent": "order",
+    "customer_name": "Haji Aslam",
+    "payment": "cash",
+    "items": [
+     {
+      "text": "ٹی سی ایل کا ڈیڑھ ٹن اے سی 18T5-SMT-S دو عدد",
+      "item": "ac",
+      "brand": "TCL",
+      "model": "18T5-SMT-S",
+      "details": [
+       "1.5 ton"
+      ],
+      "quantity": 2,
+      "unit": "piece"
+     }
+    ],
+    "note": null
+   }
+  }
+ ]
+}

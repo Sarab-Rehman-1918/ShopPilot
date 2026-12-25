@@ -40,8 +40,8 @@ It reads one message (text, or the transcript of a voice note) and writes down w
 | `items[].brand`    | In English letters, with obvious spelling mistakes fixed ("dawlence" and "ڈاؤلینس" become Dawlance). `null` if not said.                                                                                              |
 | `items[].model`    | The model code as written ("GS-18PITH11W", "55P7L", "9178"). `null` if not said.                                                                                                                                      |
 | `items[].details`  | Other words that pick out the exact product, in English letters and standard form: `1.5 ton` (dedh ton), `55 inch` (55", 55 انچ), `10 kg`, `inverter` (inv), series ("Chrome Pro"), colour, type ("cabinet").       |
-| `items[].quantity` | A whole number of 1 or more. "ek" becomes 1 and "teen" becomes 3. **1 if there is no number.**                                                                                                                        |
-| `items[].unit`     | Only if the message says it: set = set, adad = piece, darjan = dozen, dabba = box, jora = pair, meter = metre. `null` otherwise, so the product's own unit is used.                                                   |
+| `items[].quantity` | A whole number of 1 or more. "ek" becomes 1 and "teen" becomes 3. **1 if there is no number.** Part of a dozen is counted in pieces with no unit: aadha darjan = 6, dedh darjan = 18, dhai darjan = 30.                                                                                                                        |
+| `items[].unit`     | Only if the message says it: set = set, adad = piece, darjan = dozen, dabba or carton = box, jora = pair, meter = metre. `null` otherwise, so the product's own unit is used.                                                   |
 | `note`             | Anything useful left over, kept short ("kal subah bhej dena"). `null` if there is nothing.                                                                                                                            |
 
 Item lists by intent:

@@ -5,6 +5,7 @@ compares each answer with the expected one.
     py ai/eval_parser.py                      all 100 orders
     py ai/eval_parser.py --ids T001 T051      only these orders
     py ai/eval_parser.py --limit 10 --delay 4  first 10, waiting 4 seconds between calls
+    py ai/eval_parser.py --orders docs/test_data/held_out_orders.json    the orders kept aside
 
 Needs GEMINI_API_KEY (from the environment or the repo's .env file). Prints a score table and writes every wrong answer to ai/parser_eval.json
 (or the file given with --out) so it can be read and fixed. That file is not kept in git.
@@ -36,17 +37,23 @@ def _same(field, got, want):
     return got == want
 
 
+def _fits(field, got, expected):
+    """True for the expected value or for one of the other right answers listed under "accept"."""
+    wanted = [expected[field], *expected.get("accept", {}).get(field, [])]
+    return any(_same(field, got[field], w) for w in wanted)
+
+
 def compare(got: dict, want: dict) -> dict:
     """Field-by-field result for one message. Items are compared in the order the message gives them."""
     result = {
         "intent": got["intent"] == want["intent"],
-        "customer_name": _same("customer_name", got["customer_name"], want["customer_name"]),
+        "customer_name": _fits("customer_name", got, want),
         "payment": got["payment"] == want["payment"],
         "item_count": len(got["items"]) == len(want["items"]),
         "items": [],
     }
     for g, w in zip(got["items"], want["items"]):
-        result["items"].append({f: _same(f, g[f], w[f]) for f in ITEM_FIELDS})
+        result["items"].append({f: _fits(f, g, w) for f in ITEM_FIELDS})
     for _ in range(len(want["items"]) - len(got["items"])):
         result["items"].append({f: False for f in ITEM_FIELDS})
     result["all_right"] = (result["intent"] and result["customer_name"] and result["payment"]
@@ -89,9 +96,10 @@ def main():
     ap.add_argument("--limit", type=int, help="only the first N orders")
     ap.add_argument("--delay", type=float, default=0, help="seconds to wait between calls (rate limits)")
     ap.add_argument("--out", default=str(HERE / "parser_eval.json"), help="file for the wrong answers")
+    ap.add_argument("--orders", type=Path, default=ORDERS, help="file with the orders and right answers")
     args = ap.parse_args()
 
-    orders = json.loads(ORDERS.read_text(encoding="utf-8"))["orders"]
+    orders = json.loads(args.orders.read_text(encoding="utf-8"))["orders"]
     if args.ids:
         orders = [o for o in orders if o["id"] in set(args.ids)]
     if args.limit:
