@@ -13,6 +13,7 @@ forward to confirm, payment and delivery, with stock and khata checked by hand.
 | `make_set.py` | Makes the set from the demo catalogue and the 3 demo customers (always the same 50 orders) |
 | `run_full_test.py` | Runs every order through the backend and checks each step |
 | `tests/test_full_test.py` | Runs all 50 in the automatic tests too, on every push |
+| `whatsapp_check.py` | The WhatsApp part: the sheet of what to send from the phones, then checks the bills, stock and khata it made |
 | `ai_chain.py` | The AI part: Abbas's 100 test orders through Parser, Customer finder and Product matcher; fills Read / Customer / Items / Bill right in the test plan |
 | `bug_board.py`, `BUGS.md` | Week 5: the daily bug sort |
 | `demo_check.py`, `DEMO_DRY_RUN.md` | Week 6: is the demo server ready, and the dry run checklist |
@@ -63,10 +64,34 @@ into the Order checks tab. The 30 voice orders are the ones the members record (
 once Voice to text turns them into text, pass the transcripts and the voice orders are tested from the
 voice note on.
 
+## The WhatsApp part (whatsapp_check.py)
+
+The same orders, really sent from phones to the bot on the test server. Two people: the **tester** with
+phone A (linked to ABC Traders (DEMO) with the PIN) and **phone B**, the customer (a teammate whose contact
+card was shared with the bot, who sent the bot any message in the last 24 hours). Steps to link both phones:
+bot/README.md, "Test a real order". Tell the team first, and reset the demo data afterwards.
+
+    py fulltest/whatsapp_check.py sheet --name "<phone B's name>"
+    py fulltest/whatsapp_check.py start --base https://<test server>/api/v1 --customer "<phone B's name>"
+        ... send the orders on WhatsApp, one at a time, as the sheet says ...
+    py fulltest/whatsapp_check.py check --base https://<test server>/api/v1
+
+- **sheet** lists each order: what to forward, the name to type, which item to pick if the bot asks,
+  what phone B writes after tapping Change (`2 ki jagah 3 ...`), and the payment: a screenshot then Paid,
+  a screenshot then Not paid, or nothing (udhaar). Cash is written on the dashboard, not sent on WhatsApp, so
+  cash orders stay udhaar here (run_full_test.py checks cash).
+- **start** writes down the stock and phone B's khata just before the first order.
+- **check** finds every bill made since then and checks each order: the right items and quantities, the
+  prices and total, confirmed with a bill number, the change, the payment; then the stock of every product and
+  phone B's khata. Bills that are on no row of the sheet are listed too.
+- The default is the 30 text orders. `--voice` adds the 20 voice orders (read the order text aloud as a voice
+  note) once the bot takes voice notes. `--only F01,F02,...` for part of the set.
+- Copy the check CSV into the Order checks tab of the test plan. Any Fail is a bug on the bug board (BUGS.md).
+
 ## What this does not test yet
 
-Until the bot and the parser are on the test server, the script plays their part: it takes the
-right answer for each order from the test set. When they are ready, the same 50 orders are sent from
-the test phones (voice orders read aloud), and the parser's answers are compared with the set.
+run_full_test.py plays the bot and the parser: it takes the right answer for each order from the test set.
+The WhatsApp part above tests the real bot and parser. Voice orders wait until the bot takes voice notes
+(Abbas's ai/voice_orders.py is in main; the bot does not call it yet, bot/README.md "Not here yet").
 
 If the demo catalogue changes, run `py fulltest/make_set.py` again (a test fails until you do).
