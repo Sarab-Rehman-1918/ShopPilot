@@ -10,6 +10,7 @@ Run from the REPO ROOT:   py -m uvicorn server.main:app --port 8000      (addres
 Settings (.env on a laptop, App Settings on Azure, never on GitHub):
     WA_VERIFY_TOKEN, WA_APP_SECRET, WA_ACCESS_TOKEN, WA_PHONE_NUMBER_ID
     DATABASE_URL, JWT_SECRET (Ali's backend) and GEMINI_API_KEY (Abbas's parser): needed for real orders
+    GROQ_API_KEY: the backup for voice notes when Gemini does not answer
     BOT_TEST_MODE=1    only on the TEST server: "test bill" sends a sample PDF bill, and the bot says what it got
 """
 import asyncio
@@ -265,7 +266,7 @@ async def handle_test(m: Incoming) -> bool:
         await run_in_threadpool(save_sent, wamid, m.sender, "interactive")
     elif m.kind == "button" and (_engine() is None or m.button in (("CONFIRM", 0), ("CHANGE", 0))):
         await reply(m.sender, f"TEST: button mila: {m.button[0] if m.button else 'unknown'}")
-    elif m.kind == "audio" or (m.kind == "image" and _engine() is None):
+    elif m.kind in ("audio", "image") and _engine() is None:
         content, mime = await download_media(m.media_id)   # kept in memory only, never saved
         await reply(m.sender, f"TEST: file mil gayi: {mime}, {len(content) // 1024 + 1} KB")
     elif m.kind == "contacts" and _engine() is None:

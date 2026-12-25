@@ -24,7 +24,7 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
 |---|---|
 | `test bill` | A sample PDF bill with Confirm and Change |
 | Tap Confirm | `TEST: button mila: CONFIRM` |
-| A voice note or picture | `TEST: file mil gayi: ...` |
+| A voice note or picture | Without the database: `TEST: file mil gayi: ...`. With it, the real answer |
 | A contact card | From a shopkeeper: `1 contact mil gaye ...` with Haan and Nahi |
 
 ## Test a real order (demo shop)
@@ -39,6 +39,8 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
    Both phones get the bill number, and the dashboard shows less stock and the khata.
 6. From the teammate's phone, send any picture as the payment screenshot. Your phone gets it with **Paid** and
    **Not paid**. Tap **Paid**: the bill is paid, the khata goes down, and the teammate gets a receipt.
+7. Send the order as a **voice note**. It goes the same way. (Hearing it needs `GEMINI_API_KEY`; `GROQ_API_KEY` is the backup.)
+8. Write or say `<name> ka khata`, `Alpha FN-100 ka stock` and `<name> ka order deliver`.
 
 ## Rules it follows
 - A name inside a **forwarded** message is ignored (it may be the shopkeeper's own). Only a name he types counts.
@@ -51,9 +53,9 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
 - A change that is not fully clear (or asks for a discount) is never guessed: the shopkeeper gets it with a Change button.
 - Only the shopkeeper decides whether money came. A screenshot changes nothing in the khata until he taps Paid.
 - ANY picture from a customer counts as a payment screenshot, and for an invoice he has not confirmed it also confirms it.
+- Khata, stock and delivered work only for the shopkeeper, and never in a forwarded message. If an order is waiting for
+  its customer's name, the command is answered and the order keeps waiting.
 
 ## Not here yet
 - Other messages from customers (a question, for example) get no answer.
 - If less money came than the bill: tap Not paid, then write the real amount on the dashboard.
-- Voice orders: Abbas's "Voice to text", then call `new_order(its text, "whatsapp_voice")` in `order_flow.py`.
-- "Ali ka khata" and other chat commands: Abbas's "Chat commands".
