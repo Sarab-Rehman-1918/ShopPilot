@@ -5,7 +5,8 @@ ai/voice_to_text.py - turns a WhatsApp voice note into text for the parser.
     result = transcribe(audio_bytes, mime="audio/ogg")   # result.text, result.service
     result = transcribe_file("/tmp/note.ogg")             # same, then the file is deleted
 
-Gemini audio first. If it fails twice (network, rate limit, empty text), Groq Whisper is the backup.
+Gemini audio first. If it fails twice (network, empty text) or is over its limit,
+Groq Whisper is the backup.
 transcribe_file() always deletes the audio file afterwards, whether the text came back or not.
 
 Needs GEMINI_API_KEY and GROQ_API_KEY (backup). Model names can be changed with
@@ -27,14 +28,16 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 MAX_BYTES = 20 * 1024 * 1024   # the smaller of the two services' limits for one request
 TRIES = 2                      # tries per service before moving to the next one
 WAIT_SECONDS = 1.0             # wait after a failed try; doubles each time
-TIMEOUT = httpx.Timeout(60.0, connect=10.0)
+TIMEOUT_SECONDS = 20.0         # per try, so the shopkeeper is not left waiting
 
-# Helps Whisper spell shop words and model codes (Groq allows at most 224 tokens).
-WHISPER_PROMPT = ("Dukaan ka order, Urdu ya Roman Urdu mein: Kamran bhai ke liye 2 set Gree dedh ton AC, "
-                  "ek Dawlance fridge, TCL 55 inch LED, Super Asia washing machine, geyser, udhaar.")
+# No model codes, quantities or sample orders in these prompts: in a noisy note the service can write them
+# down as if they had been said, and they would end up on a bill.
+WHISPER_PROMPT = "Dukaan ka order, Urdu mein. Dawlance, Gree, TCL, EcoStar, Super Asia. AC, fridge, geyser, udhaar."
 GEMINI_PROMPT = ("Write down exactly what is said in this voice note, in the language and script it is "
-                 "spoken in. Keep brand names and model codes as they are said (Dawlance, Gree, TCL, "
-                 "GS-18PITH11W). Answer with the words only.")
+                 "spoken in. It is an order for a home appliance shop, often recorded in a noisy market: write "
+                 "only the words of the main speaker, who is closest and loudest, and leave out other voices. "
+                 "Common brands are Dawlance, Gree, TCL, EcoStar and Super Asia. Write model codes the way they "
+                 "are spelled out. Never add a word, name or code that is not said. Answer with the words only.")
 
 MIME_BY_SUFFIX = {".ogg": "audio/ogg", ".oga": "audio/ogg", ".opus": "audio/ogg", ".mp3": "audio/mpeg",
                   ".m4a": "audio/mp4", ".wav": "audio/wav", ".webm": "audio/webm", ".amr": "audio/amr"}
@@ -42,6 +45,8 @@ MIME_BY_SUFFIX = {".ogg": "audio/ogg", ".oga": "audio/ogg", ".opus": "audio/ogg"
 
 class VoiceError(RuntimeError):
     """No service could turn the voice note into text."""
+
+    status_code: int | None = None      # the service's HTTP error, if that was the reason
 
 
 @dataclass
@@ -61,10 +66,12 @@ def _groq(audio: bytes, mime: str) -> str:
         data={"model": os.environ.get("GROQ_WHISPER_MODEL", GROQ_MODEL), "response_format": "json",
               "language": LANGUAGE, "temperature": "0", "prompt": WHISPER_PROMPT},
         files={"file": (f"voice{ext}", audio, mime)},
-        timeout=TIMEOUT,
+        timeout=TIMEOUT_SECONDS,
     )
     if r.status_code != 200:
-        raise VoiceError(f"Groq error {r.status_code}: {r.text[:200]}")
+        error = VoiceError(f"Groq error {r.status_code}: {r.text[:200]}")
+        error.status_code = r.status_code
+        raise error
     return r.json().get("text") or ""
 
 
@@ -73,7 +80,9 @@ def _gemini(audio: bytes, mime: str) -> str:
         raise VoiceError("GEMINI_API_KEY is not set")
     from google import genai  # imported here so Groq works without the SDK
 
-    client = genai.Client()  # keep it in a variable: an unreferenced client closes before the call ends
+    # Keep the client in a variable: an unreferenced client closes before the call ends.
+    client = genai.Client(http_options={"timeout": int(TIMEOUT_SECONDS * 1000),
+                                        "retry_options": {"attempts": 1}})   # transcribe() does the retries
     interaction = client.interactions.create(
         model=os.environ.get("GEMINI_AUDIO_MODEL", GEMINI_MODEL),
         input=[{"type": "text", "text": GEMINI_PROMPT},
@@ -108,6 +117,8 @@ def transcribe(audio: bytes, mime: str = "audio/ogg") -> Transcript:
                 problems.append(f"{name}: {e}")
                 if isinstance(e, VoiceError) and "is not set" in str(e):
                     break           # no key: trying again will not help
+                if getattr(e, "status_code", None) == 429:
+                    break           # over the limit for this minute: the next service is faster than waiting
             if attempt < TRIES - 1:
                 time.sleep(wait)
                 wait *= 2

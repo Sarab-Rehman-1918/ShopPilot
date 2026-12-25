@@ -139,7 +139,9 @@ def test_gemini_client_stays_alive_during_the_call(monkeypatch):
     seen = {}
 
     class FakeGenai:
-        def __init__(self):
+        def __init__(self, http_options):
+            assert 0 < http_options["timeout"] <= 30_000     # milliseconds
+            assert http_options["retry_options"]["attempts"] == 1
             me = weakref.ref(self)
 
             def create(**kwargs):
@@ -154,3 +156,22 @@ def test_gemini_client_stays_alive_during_the_call(monkeypatch):
     monkeypatch.setattr(genai, "Client", FakeGenai)
     assert v._gemini(AUDIO, "audio/ogg") == "ek geyser"
     assert seen["store"] is False and seen["input"][1]["mime_type"] == "audio/ogg"
+
+
+def test_prompts_hold_nothing_that_could_become_a_bill_line():
+    """A service can repeat its prompt when the note is noisy, so no digits (codes, sizes, quantities)."""
+    assert not any(c.isdigit() for c in v.GEMINI_PROMPT + v.WHISPER_PROMPT)
+
+
+def test_over_the_limit_goes_straight_to_the_backup(monkeypatch):
+    tries = []
+
+    def busy(audio, mime):
+        tries.append("gemini")
+        error = RuntimeError("too many requests")
+        error.status_code = 429
+        raise error
+
+    monkeypatch.setattr(v, "SERVICES", [("gemini", busy), ("groq", lambda audio, mime: "ek geyser")])
+    monkeypatch.setattr(v.time, "sleep", lambda s: pytest.fail("must not wait"))
+    assert v.transcribe(AUDIO).service == "groq" and tries == ["gemini"]
