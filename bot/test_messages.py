@@ -30,6 +30,7 @@ for key, text in REPLIES.items():
     check("{" not in filled and "}" not in filled, f"reply {key} has a stray bracket")
     check(len(filled) <= LIMITS["text"], f"reply {key} is too long")
     check("{{" not in text, f"reply {key} uses {{n}}, which is only for templates")
+    check(all(line.count("*") % 2 == 0 for line in text.split("\n")), f"reply {key}: a *bold* part is not closed")
 print("OK  " if not problems else "FAIL", f"{len(REPLIES)} replies")
 
 # 2. Reminder link text.

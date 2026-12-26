@@ -42,7 +42,18 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
 7. Send the order as a **voice note**. It goes the same way. (Hearing it needs `GEMINI_API_KEY`; `GROQ_API_KEY` is the backup.)
 8. Write or say `<name> ka khata`, `Alpha FN-100 ka stock` and `<name> ka order deliver`.
 
+## Fewer messages (every message costs about Rs 4)
+Four messages to the shopkeeper are off: invoice sent, customer confirmed, payment recorded, delivered. The work is
+still done. Instead his own message gets **blue ticks** (free): **blue ticks and no answer = done**. The bot writes to
+him only when he must do something or something went wrong. To switch one on again: `SILENT` in `messages.py`.
+Write the order and the name together (`Bilal ke liye 2 Alpha FN-100 fan`): that saves the bot's question.
+
+## How the messages look
+A *bold* headline, then one fact per line (`REPLIES` in `messages.py`). The bill message also lists the items
+(`INVOICE_CARD`). Templates stay plain: Meta approves their exact text, so a change means submitting them again.
+
 ## Rules it follows
+- A new order sent while the last one still waits for its customer's name replaces the last one.
 - A name inside a **forwarded** message is ignored (it may be the shopkeeper's own). Only a name he types counts.
 - An unsure item or two fitting customers are always asked, never guessed.
 - The bill goes only to the phone saved for that customer. No number, no permission, STOP, budget used up or not

@@ -15,7 +15,7 @@ from pydantic import ValidationError
 from sqlalchemy import text
 
 from bot import change_reader, whatsapp
-from bot.messages import CANCEL_WORDS, SETTINGS, fit, is_word, msg, rs
+from bot.messages import CANCEL_WORDS, SETTINGS, SILENT, fit, is_word, msg, rs
 
 log = logging.getLogger("uvicorn.error")
 CHANGE, FIX = "waiting_change_text", "waiting_change_fix"
@@ -119,7 +119,9 @@ async def confirm(chat, bill: dict) -> None:
     if done["already_confirmed"]:
         return await chat.say("ALREADY_CONFIRMED")
     await chat.say("CONFIRMED_THANKS", shop=bill["shop"], bill_no=done["bill_no"])
-    if recent:
+    if "CUSTOMER_CONFIRMED" in SILENT:
+        pass                                                # no template either
+    elif recent:
         await shop.say("CUSTOMER_CONFIRMED", customer=bill["customer"], bill_no=done["bill_no"], total=rs(float(total)))
     else:                                                   # he last wrote over a day ago: only a template arrives
         name = "order_confirmed_shop"

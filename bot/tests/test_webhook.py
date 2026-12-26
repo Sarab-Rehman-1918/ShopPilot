@@ -22,6 +22,7 @@ class FakeMeta:
 
     def __init__(self):
         self.sent, self.ids, self.uploads, self.fail = [], [], [], False
+        self.read = []                                     # messages that got blue ticks
         self.fail_to = None                                # this phone cannot be reached
         self.media_url = "https://lookaside.fbsbx.com/file"
 
@@ -32,6 +33,9 @@ class FakeMeta:
         path = request.url.path
         if path.endswith("/messages"):
             body = json.loads(request.content)
+            if body.get("status") == "read":               # blue ticks: free, not a message
+                self.read.append(body["message_id"])
+                return httpx.Response(200, json={"success": True})
             if body["to"] == self.fail_to:
                 return httpx.Response(400, json={"error": {"code": 131026}})
             self.sent.append(body)

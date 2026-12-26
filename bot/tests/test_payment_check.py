@@ -53,7 +53,7 @@ def test_screenshot_then_paid(pay):
     assert "pehle hi" in texts(pay.meta)[0] and pay.to(OWNER) == []
     tap(pay, OWNER, "PAID", row.id)
     assert payment(pay, bill).status == "confirmed" and khata(pay, BILAL) == owed - total
-    assert "Payment mil gayi" in pay.to(BILAL)[0]["text"]["body"] and "deliver kar dein" in pay.to(OWNER)[0]["text"]["body"]
+    assert "Payment mil gayi" in pay.to(BILAL)[0]["text"]["body"] and pay.to(OWNER) == []
     for again in ("PAID", "NOT_PAID"):
         tap(pay, OWNER, again, row.id)
         assert len(pay.meta.sent) == 1 and "pehle hi check" in texts(pay.meta)[0]

@@ -99,7 +99,8 @@ def test_forward_then_name_sends_the_bill_to_the_customer(phone):
     phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
     assert phone.meta.sent == []                            # waits a little for the name
     phone.send(OWNER, "Bilal bhai")
-    (bill,), (told,) = phone.to(BILAL), phone.to(OWNER)
+    (bill,) = phone.to(BILAL)
+    assert phone.to(OWNER) == [] and len(phone.meta.read) == 2          # blue ticks instead of a message
     assert bill["type"] == "template" and bill["template"]["name"] == "invoice_pdf"
     header, body, confirm, _ = bill["template"]["components"]
     values = [p["text"] for p in body["parameters"]]
@@ -109,9 +110,8 @@ def test_forward_then_name_sends_the_bill_to_the_customer(phone):
                        "JOIN message_log l ON l.bill_id = b.id WHERE l.wa_message_id = :w", w=phone.meta.ids[0])
     assert row.status == "sent" and row.shop_id and row.template_name == "invoice_pdf"
     assert values[2] == f"{row.total:,.0f}" and confirm["parameters"][0]["payload"] == f"CONFIRM:{row.id}"
-    assert "bhej diya" in told["text"]["body"]
     time.sleep(0.5)                                         # the timer must not ask for the name now
-    assert len(phone.meta.sent) == 2
+    assert len(phone.meta.sent) == 1
 
 
 def test_order_and_name_in_one_delivery(phone):
@@ -119,13 +119,54 @@ def test_order_and_name_in_one_delivery(phone):
     post(phone.web, {"id": "wamid.TWO-A", "from": OWNER, "type": "text", "text": {"body": "2 Alpha FN-100"},
                      "context": {"forwarded": True}},
          {"id": "wamid.TWO-B", "from": OWNER, "type": "text", "text": {"body": "Sana"}})
-    assert len(phone.to(SANA)) == 1 and len(phone.to(OWNER)) == 1
+    assert len(phone.to(SANA)) == 1 and phone.to(OWNER) == []
 
 
 def test_asks_for_the_name_when_it_does_not_come(phone):
     phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
     time.sleep(0.8)
     assert "kis customer" in texts(phone.meta)[0] and len(phone.meta.sent) == 1
+
+
+def test_a_new_order_instead_of_the_name(phone):
+    """The old order is dropped, and the new one is not taken for a customer's name."""
+    phone.send(OWNER, "1 Beta 140A")
+    phone.send(OWNER, "2 Alpha FN-100")
+    assert len(phone.meta.sent) == 1 and "chhor diya" in texts(phone.meta)[0] and "1 Beta 140A" in texts(phone.meta)[0]
+    phone.send(OWNER, "Bilal")
+    assert len(phone.to(BILAL)) == 1
+    (line,) = phone.sql("SELECT i.description FROM bill_items i ORDER BY i.id DESC LIMIT 1")
+    assert "FN-100" in line.description
+    phone.send(OWNER, "1 Beta 140A")
+    phone.send(OWNER, "Bilal bhai 2 Alpha FN-100")          # has a name too: goes at once, and not the old order
+    assert len(phone.to(BILAL)) == 1
+    (line,) = phone.sql("SELECT i.description FROM bill_items i ORDER BY i.id DESC LIMIT 1")
+    assert "FN-100" in line.description
+
+
+def test_a_name_with_a_phone_number_is_not_an_order(phone):
+    phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
+    phone.send(OWNER, "Hamza 03009990077")
+    assert "save nahi" in texts(phone.meta)[0]
+    phone.send(OWNER, "Bilal")                              # the order was still waiting
+    assert len(phone.to(BILAL)) == 1
+
+
+def test_no_blue_ticks_when_something_broke(phone, monkeypatch):
+    from bot.order_flow import Chat
+
+    async def broken(self):
+        raise RuntimeError
+    monkeypatch.setattr(Chat, "shopkeeper", broken)
+    phone.send(OWNER, "2 Alpha FN-100")
+    assert phone.meta.read == [] and len(phone.to(OWNER)) == 1
+
+
+def test_a_silent_message_can_be_switched_on_again(phone, monkeypatch):
+    from bot import order_flow
+    monkeypatch.setattr(order_flow, "SILENT", set())
+    phone.send(OWNER, "Bilal bhai 2 Alpha FN-100")
+    assert "bhej diya" in phone.to(OWNER)[0]["text"]["body"]
 
 
 def test_a_name_inside_a_forwarded_order_is_never_used(phone):
@@ -142,6 +183,16 @@ def test_typed_order_with_name_goes_at_once_and_uses_buttons_if_customer_wrote_t
     (bill,) = phone.to(BILAL)
     assert bill["type"] == "interactive" and "{{" not in bill["interactive"]["body"]["text"]
     assert bill["interactive"]["header"]["document"]["filename"].endswith(".pdf")
+    body = bill["interactive"]["body"]["text"]
+    assert body.startswith("🧾 *ABC Traders (DEMO)*\n👤 Bilal Ahmed (DEMO)\n\n• 2 × Alpha FN-100") and "\n💰 *Total: Rs " in body
+
+
+def test_a_long_bill_is_cut_and_the_lines_stay():
+    from bot.messages import fit_lines, item_lines
+    lines = [{"quantity": 1, "description": f"Fan {i} " + "x" * 90, "line_total": 1000} for i in range(9)]
+    shown = item_lines(lines).split("\n")
+    assert len(shown) == 7 and shown[-1].startswith("• +3 aur") and all(len(x) < 90 for x in shown)
+    assert fit_lines("a\nb", 10) == "a\nb" and len(fit_lines("a\n" * 50, 10)) <= 10
 
 
 def test_name_in_urdu(phone):
@@ -169,9 +220,18 @@ def test_unknown_name_then_contact_card(phone):
     phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Zubair Hall Road"}, "phones": [{"wa_id": new}]}])
     assert "ijazat" in phone.meta.sent[0]["interactive"]["body"]["text"]
     phone.tap(OWNER, "YES:0")
-    assert "1 naye" in texts(phone.meta)[0]
-    phone.send(OWNER, "Zubair")                             # the order was still waiting
-    assert len(phone.to(new)) == 1
+    assert len(phone.to(new)) == 1 and phone.to(OWNER) == []           # the waiting order goes at once
+
+
+def test_another_persons_contact_does_not_get_the_waiting_bill(phone):
+    other = "923009990044"
+    phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
+    phone.send(OWNER, "Waqas")
+    phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Kashif Rana"}, "phones": [{"wa_id": other}]}])
+    phone.tap(OWNER, "YES:0")
+    assert phone.to(other) == [] and "1 naye" in texts(phone.meta)[0]
+    phone.send(OWNER, "Kashif")                             # the order was still waiting
+    assert len(phone.to(other)) == 1
 
 
 def test_contact_card_without_permission_is_not_saved(phone):
@@ -280,7 +340,7 @@ def test_pin_links_one_phone_and_locks_after_three_mistakes(phone):
     phone.send(MUNSHI, "4821")
     assert "ABC Traders" in texts(phone.meta)[0]
     phone.send(MUNSHI, "Bilal bhai 2 Alpha FN-100")
-    assert len(phone.to(BILAL)) == 1 and len(phone.to(MUNSHI)) == 1
+    assert len(phone.to(BILAL)) == 1 and phone.to(MUNSHI) == []
     for guess in ("1111", "2222"):
         phone.send(STRANGER, guess)
         assert "PIN ghalat" in texts(phone.meta)[0]

@@ -62,6 +62,19 @@ SETTINGS = {
 }
 
 # ---------------------------------------------------------------------------
+# Messages the bot does NOT send, because each one costs money (about Rs 4) and only repeats what the
+# shopkeeper already knows or can see on the dashboard. The work itself is still done. Instead his own
+# message gets blue ticks (free): blue ticks and no answer = done. A problem is always told.
+# To send one again, delete its line here.
+# ---------------------------------------------------------------------------
+SILENT = {
+    "INVOICE_SENT",             # if the invoice could NOT go to the customer, he gets the PDF
+    "CUSTOMER_CONFIRMED",       # the payment message and the dashboard show it
+    "PAYMENT_MARKED_PAID",      # he tapped Paid himself; the customer gets the receipt
+    "DELIVERED",                # he wrote it himself
+}
+
+# ---------------------------------------------------------------------------
 # Words people type (lower case, compared after cleaning; Urdu script included)
 # ---------------------------------------------------------------------------
 STOP_WORDS = {"stop", "band", "band karo", "band karein", "unsubscribe", "بند"}
@@ -94,303 +107,445 @@ LIST_BUTTONS = {
 
 # ---------------------------------------------------------------------------
 # REPLIES (normal text, inside the 24-hour window)
+# Easy to read at a glance: a *bold* headline first (WhatsApp makes *this* bold), then one fact per line.
 # ---------------------------------------------------------------------------
 REPLIES = {
     # =====================================================================
     # SHOPKEEPER - help and identity
     # =====================================================================
     # When: shopkeeper writes "help", "madad" or "menu".
-    "HELP_SHOPKEEPER": (
-        "ShopPilot ye kaam karta hai:\n"
-        "1. Order forward karein aur customer ka naam likhein. Bill ban kar customer ko chala jayega.\n"
-        "2. 'Ali ka khata' likhein: baqi raqam.\n"
-        "3. 'Type-C cable ka stock' likhein: stock.\n"
-        "4. 'Ali ka order deliver' likhein: delivered.\n"
-        "5. Customers ke contact card share karein: save ho jayenge."
-    ),
+    "HELP_SHOPKEEPER":
+        "📋 *ShopPilot madad*\n\n"
+        "🧾 *Bill:* Bilal ke liye 2 fan\n"
+        "📒 *Khata:* Bilal ka khata\n"
+        "📦 *Stock:* Alpha fan ka stock\n"
+        "🚚 *Deliver:* Bilal ka order deliver\n"
+        "👤 *Naya customer:* contact card share karein\n"
+        "❌ *Order chhorna:* cancel",
     # When: a number that is not a shopkeeper or a customer writes. Send at most once a day per number.
     "UNKNOWN_SENDER":
-        "Assalam o Alaikum! Ye ShopPilot ka number hai, jo dukaanon ke bill bhejta hai. Aap ka number "
-        "kisi dukaan ke saath save nahi. Agar aap dukaan wale hain to apni dukaan ka PIN likhein.",
+        "👋 *Assalam o Alaikum!*\n"
+        "Ye ShopPilot hai, jo dukaanon ke bill bhejta hai.\n\n"
+        "Aap dukaan wale hain? Apni dukaan ka *PIN likhein*.",
     # When: the PIN is right; this number is now linked to the shop.
     "PIN_OK":
-        "Shukriya, ye number {shop} ke saath jur gaya. Ab order forward kar sakte hain.",
+        "✅ *{shop}*\n"
+        "Aap ka number jur gaya.\n\n"
+        "Ab order bhejein, jaise:\n"
+        "_Bilal ke liye 2 fan_",
     # When: the PIN is wrong.
     "PIN_WRONG":
-        "PIN ghalat hai. {tries_left} koshish baqi hain.",
+        "❌ *PIN ghalat hai*\n"
+        "{tries_left} koshish baqi",
     # When: too many wrong PINs.
     "PIN_LOCKED":
-        "Bohat dafa ghalat PIN likha gaya. {minutes} minute baad dobara koshish karein.",
+        "🔒 *PIN band hai*\n"
+        "{minutes} minute baad dobara koshish karein.",
 
     # =====================================================================
     # SHOPKEEPER - taking an order
     # =====================================================================
     # When: an order arrived and no customer name came with it or within 15 seconds after it.
     "ORDER_RECEIVED_ASK_NAME":
-        "Order mil gaya. Ye kis customer ka hai? Naam likhein, jaise: Bilal Model Town",
+        "✅ *Order mil gaya*\n"
+        "Ye kis customer ka hai? *Naam likhein.*",
     # When: the message has no items the parser could find.
     "ORDER_NO_ITEMS":
-        "Is message mein koi item nahi mila. Order dobara bhejein, jaise: '2 Type-C cable, 1 Samsung 25W charger'.",
+        "⚠️ *Koi item nahi mila*\n"
+        "Aise likhein: _Bilal ke liye 2 fan_",
     # When: a new order arrives while the previous one still waits for a customer name.
     "ORDER_STILL_WAITING":
-        "Pichle order ka customer naam abhi baqi hai. Pehle us ka naam likhein, ya 'cancel' likh kar chhor dein.",
+        "⚠️ *Pichle order ka naam baqi hai*\n"
+        "Pehle us customer ka naam likhein, ya *cancel* likhein.\n"
+        "Phir ye order dobara bhejein.",
+    # When: he typed a new order while the last one had no customer name. The last one is dropped, and he is told.
+    "ORDER_REPLACED":
+        "⚠️ *Pichla order chhor diya*\n"
+        "Us mein customer ka naam nahi tha:\n"
+        "_{text}_\n\n"
+        "Zaroorat ho to naam ke saath dobara bhejein.",
     # When: the shopkeeper writes "cancel" while an order waits.
     "ORDER_CANCELLED":
+        "❌ *Order cancel*\n"
         "Theek hai, ye order chhor diya.",
     # When: an order waited too long for a customer name or an item, and was dropped.
     "ORDER_TIMED_OUT":
-        "Pichla order {minutes} minute tak mukammal nahi hua, is liye band kar diya. "
-        "Zaroorat ho to dobara forward karein.",
+        "⏰ *Pichla order band*\n"
+        "{minutes} minute tak mukammal nahi hua.\n"
+        "Zaroorat ho to dobara bhejein.",
     # When: two or more saved customers match the typed name (sent with a list menu).
     "CUSTOMER_PICK":
-        "'{name}' naam ke {count} customer hain. Sahi wala chunein:",
+        "👥 *'{name}' naam ke {count} customer hain*\n"
+        "Sahi wala chunein:",
     # When: no saved customer matches the typed name.
     "CUSTOMER_NOT_FOUND":
-        "'{name}' naam ka koi customer save nahi. Uska contact card yahan share karein ya dashboard pe add karein.",
+        "⚠️ *{name} save nahi hai*\n"
+        "Is ko save karne ke liye:\n\n"
+        "1️⃣ Neeche 📎 (ya +) dabayein\n"
+        "2️⃣ *Contact* chunein\n"
+        "3️⃣ *{name}* ko chun kar yahin bhej dein\n"
+        "4️⃣ Phir *Haan* dabayein\n\n"
+        "Order chhorna ho to *cancel* likhein.",
     # When: the customer has no WhatsApp number saved, or never agreed to get bills (PDF goes to shopkeeper).
     "NO_PHONE_OR_CONSENT":
-        "{customer} ka WhatsApp number ya ijazat save nahi, is liye invoice aap ko bhej raha hoon. "
-        "Aap khud forward kar dein.",
+        "⚠️ *{customer} ko bill nahi gaya*\n"
+        "Un ka number ya ijazat save nahi.\n"
+        "👉 Ye PDF khud forward kar dein.",
     # When: the customer replied STOP earlier (PDF goes to shopkeeper instead).
     "CUSTOMER_OPTED_OUT":
-        "{customer} ne ShopPilot ke messages band kiye hue hain, is liye invoice aap ko bhej raha hoon. "
-        "Aap khud forward kar dein.",
+        "⚠️ *{customer} ko bill nahi gaya*\n"
+        "Unhon ne messages band kiye hue hain.\n"
+        "👉 Ye PDF khud forward kar dein.",
     # When: an item could not be matched (sent with a list menu of likely products).
     "ITEM_NOT_UNDERSTOOD":
-        "Ye item samajh nahi aaya: '{text}'. Sahi item chunein ya naam dobara likhein.",
+        "❓ *Item samajh nahi aaya:* {text}\n"
+        "Sahi item chunein ya naam dobara likhein.",
     # When: a matched product has no price saved.
     "ITEM_NO_PRICE":
-        "'{item}' ki qeemat save nahi. Dashboard pe qeemat daal kar order dobara bhejein.",
+        "⚠️ *Qeemat save nahi:* {item}\n"
+        "Dashboard pe qeemat daal kar order dobara bhejein.",
     # When: the order asks for more than the counted stock. The bill is still made.
     "STOCK_SHORT_WARNING":
-        "Dhyan dein: {item} ka stock sirf {qty} hai aur order mein {ordered} hain. Bill phir bhi ban raha hai.",
+        "⚠️ *Stock kam hai:* {item}\n"
+        "Order {ordered}, stock sirf {qty}. Bill phir bhi ban raha hai.",
     # When: the voice note could not be turned into text.
     "VOICE_NOT_CLEAR":
-        "Voice note samajh nahi aaya. Dobara bolein ya likh kar bhej dein.",
+        "🎤 *Voice note samajh nahi aaya*\n"
+        "Dobara bolein ya likh dein.",
     # When: the voice note is longer than the allowed time.
     "VOICE_TOO_LONG":
-        "Voice note bohat lamba hai. {seconds} second se chhota bhejein ya likh kar bhej dein.",
+        "🎤 *Voice note lamba hai*\n"
+        "{seconds} second se chhota bhejein.",
     # When: the shopkeeper sends a photo that is not a payment screenshot (photo orders are Phase 2).
     "PHOTO_NOT_SUPPORTED":
-        "Abhi tasveer se order nahi parh sakta. Order likh kar ya voice note mein bhejein.",
+        "⚠️ *Abhi tasveer se order nahi hota*\n"
+        "Likh kar ya voice note mein bhejein.",
     # When: the shopkeeper sends a sticker, location, video or file the bot cannot use.
     "UNSUPPORTED_MESSAGE":
-        "Is qisam ka message abhi samajh nahi sakta. Order likh kar ya voice note mein bhejein.",
+        "⚠️ *Ye message nahi parh sakta*\n"
+        "Order likh kar ya voice note mein bhejein.",
     # When: the shopkeeper's text is not an order, a name, a command or a known word.
     "UNKNOWN_MESSAGE":
-        "Ye message samajh nahi aaya. Order forward karein aur customer ka naam likhein, ya madad ke liye 'help' likhein.",
+        "❓ *Samajh nahi aaya*\n"
+        "Aise likhein: _Bilal ke liye 2 fan_\n"
+        "Madad ke liye *help* likhein.",
     # When: the invoice went to the customer.
     "INVOICE_SENT":
-        "Invoice {customer} ko bhej diya. Total Rs {total}. Woh Confirm karein to aap ko bata dunga.",
+        "🧾 *Bill bhej diya*\n"
+        "👤 {customer}\n"
+        "💰 *Rs {total}*",
     # When: WhatsApp could not deliver the invoice (for example the number is not on WhatsApp).
     "INVOICE_NOT_DELIVERED":
-        "{customer} ko invoice nahi pohncha, shayad ye number WhatsApp pe nahi. PDF yahan bhej raha hoon, aap khud bhej dein.",
+        "⚠️ *{customer} ko bill nahi pohncha*\n"
+        "Shayad ye number WhatsApp pe nahi.\n"
+        "👉 Ye PDF khud bhej dein.",
     # When: the shop has used 90% of this month's bills on its plan.
     "PLAN_LIMIT_NEAR":
-        "Is mahine {limit} mein se {used} bill ban chuke hain.",
+        "⚠️ *Bill khatam hone wale hain*\n"
+        "Is mahine: *{used} / {limit}*",
     # When: the shop has used all of this month's bills on its plan.
     "PLAN_LIMIT_REACHED":
-        "Is mahine ke {limit} bill poore ho gaye. Mazeed bill ke liye plan upgrade karein.",
+        "⛔ *Is mahine ke {limit} bill poore*\n"
+        "Mazeed bill ke liye plan upgrade karein.",
     # When: the shop's WhatsApp spending reaches 80% of its monthly budget.
     "BUDGET_NEAR":
-        "Is mahine WhatsApp ka kharch Rs {spent} ho gaya hai. Aap ka budget Rs {budget} hai.",
+        "Is mahine WhatsApp ka kharch Rs {spent} ho gaya.\n"
+        "⚠️ *Aap ka budget Rs {budget} hai.*",
     # When: the budget is used up. New invoices come to the shopkeeper as PDF instead.
     "BUDGET_REACHED":
-        "Is mahine ka WhatsApp budget (Rs {budget}) poora ho gaya. Naye invoice ab aap ko aayenge, customer ko khud bhej dein.",
+        "⛔ *WhatsApp budget poora:* Rs {budget}\n"
+        "Naye bill ab aap ko aayenge.\n"
+        "👉 Customer ko khud bhej dein.",
 
     # =====================================================================
     # SHOPKEEPER - saving customers from shared contact cards
     # =====================================================================
     # When: contact cards arrive (sent with Haan / Nahi buttons).
     "CONTACTS_CONSENT_ASK":
-        "{count} contact mil gaye. Kya in customers ne WhatsApp pe bill lene ki ijazat di hai?",
+        "👤 *{count} contact mil gaye*\n"
+        "Kya in customers ne WhatsApp pe bill lene ki *ijazat* di hai?",
     # When: the shopkeeper taps Haan.
     "CONTACTS_SAVED":
-        "{saved} naye customer save ho gaye, {skipped} pehle se save the. Ab order forward kar ke sirf naam likhein.",
+        "✅ *{saved} naye customer save*\n"
+        "{skipped} pehle se the.\n"
+        "Ab customer ka naam ya order likhein.",
     # When: the shopkeeper taps Nahi.
     "CONTACTS_NOT_SAVED":
-        "Theek hai, ye contact save nahi kiye. Customer se ijazat le kar dobara share karein.",
+        "❌ *Contact save nahi kiye*\n"
+        "Customer se ijazat le kar dobara share karein.",
     # When: a contact card has no phone number.
     "CONTACT_NO_NUMBER":
-        "'{name}' ke contact card mein number nahi, is liye save nahi hua.",
+        "⚠️ *{name}* save nahi hua\n"
+        "Contact card mein number nahi.",
 
     # =====================================================================
     # SHOPKEEPER - after the customer acts
     # =====================================================================
     # When: the customer tapped Confirm.
     "CUSTOMER_CONFIRMED":
-        "{customer} ne bill #{bill_no} confirm kar diya. Total Rs {total}.",
+        "✅ *Bill #{bill_no} confirm*\n"
+        "👤 {customer}\n"
+        "💰 *Rs {total}*",
     # When: the customer wrote what to change.
     "CHANGE_FORWARD":
-        "{customer} ne invoice mein change maanga hai: '{text}'. Bill theek karne ke liye Change dabayein (change {n} of 2).",
+        "✏️ *Change maanga hai* ({n} of 2)\n"
+        "👤 {customer}\n"
+        "💬 {text}\n\n"
+        "Bill theek karne ke liye *Change* dabayein.",
     # When: the customer's change was clear, so the bot corrected the bill and sent the new invoice by itself.
     "CHANGE_DONE":
-        "{customer} ne invoice mein change kiya: '{text}'. Naya invoice bhej diya, total Rs {total} (change {n} of 2).",
+        "✏️ *Bill change ho gaya* (change {n} of 2)\n"
+        "👤 {customer}\n"
+        "💬 {text}\n"
+        "💰 Naya total: *Rs {total}*",
     # When: the shopkeeper wrote a change that the bot could not understand.
     "CHANGE_NOT_CLEAR":
-        "Ye change samajh nahi aaya. Aise likhein: 'fan hata dein', '2 ki jagah 1 AC' ya '1 Gree AC add karein'.",
+        "❓ *Change samajh nahi aaya*\n"
+        "Aise likhein:\n"
+        "• fan hata dein\n"
+        "• 2 ki jagah 1 AC\n"
+        "• 1 Gree AC add karein",
     # When: the shopkeeper wants to change a bill that is already confirmed or cancelled.
     "BILL_NOT_EDITABLE":
-        "Ye bill confirm ya cancel ho chuka hai, is liye ab change nahi ho sakta.",
+        "⚠️ *Ab change nahi ho sakta*\n"
+        "Ye bill confirm ya cancel ho chuka hai.",
     # When: somebody writes "cancel" after tapping Change (customer or shopkeeper).
     "CHANGE_CANCELLED":
-        "Theek hai, kuch change nahi kiya. Pehle wala invoice hi chalega.",
+        "👍 *Theek hai, kuch change nahi kiya*\n"
+        "Pehle wala bill hi chalega.",
     # When: the customer asked for a third change.
     "CHANGE_LIMIT_SHOPKEEPER":
-        "{customer} teesri dafa change chahte hain. Unse seedha baat kar lein.",
+        "⚠️ *{customer}* teesri dafa change chahte hain.\n"
+        "👉 Unse seedha baat kar lein.",
     # When: an invoice was not confirmed within 24 hours.
     "INVOICE_EXPIRED_SHOPKEEPER":
-        "{customer} ka invoice expire ho gaya. Naya bhejna ho to order dobara forward karein.",
+        "⏰ *Bill expire ho gaya*\n"
+        "👤 {customer}\n"
+        "Naya bhejna ho to order dobara bhejein.",
     # When: the shopkeeper tapped Paid.
     "PAYMENT_MARKED_PAID":
-        "Theek hai, {customer} ki Rs {amount} payment record ho gayi. Ab deliver kar dein.",
+        "✅ *Payment record*\n"
+        "👤 {customer}\n"
+        "💰 *Rs {amount}*\n"
+        "🚚 Ab deliver kar dein.",
     # When: the shopkeeper tapped Paid but less than the bill came; correct the amount on the dashboard.
     "PAYMENT_PARTIAL_HINT":
-        "Agar kam raqam aayi hai to dashboard pe sahi amount likh dein.",
+        "💡 Kam raqam aayi hai? Dashboard pe sahi amount likh dein.",
     # When: the shopkeeper tapped Not paid.
     "PAYMENT_MARKED_NOT_PAID":
-        "Theek hai, ye payment record nahi hui. {customer} ko bata diya hai.",
+        "❌ *Payment record nahi hui*\n"
+        "{customer} ko bata diya hai.",
     # When: the shopkeeper tapped Not paid, but WhatsApp does not let us write to the customer now.
     "PAYMENT_NOT_PAID_TELL_HIM":
-        "Theek hai, ye payment record nahi hui. {customer} ko message nahi ja saka, aap khud bata dein.",
+        "❌ *Payment record nahi hui*\n"
+        "{customer} ko message nahi ja saka.\n"
+        "👉 Aap khud bata dein.",
     # When: Paid was tapped, but cash was recorded for the same bill after the screenshot came.
     "PAYMENT_MORE_THAN_DUE":
-        "Bill #{bill_no} pe is screenshot ke baad aur paise likhe gaye hain, is liye Paid nahi hua. "
-        "Not paid dabayein aur sahi raqam dashboard pe likh dein.",
+        "⚠️ *Bill #{bill_no}: Paid nahi hua*\n"
+        "Screenshot ke baad aur paise likhe gaye hain.\n"
+        "👉 *Not paid* dabayein aur sahi raqam dashboard pe likhein.",
     # When: a customer sent a picture but has no unpaid bill (sent with the picture).
     "SCREENSHOT_NO_BILL":
-        "{customer} ne ye tasveer bheji hai, lekin un ka koi unpaid bill nahi mila. Paise aaye hain to dashboard pe likh dein.",
+        "⚠️ *Koi unpaid bill nahi mila*\n"
+        "👤 {customer} ne ye tasveer bheji hai.\n"
+        "👉 Paise aaye hain to dashboard pe likh dein.",
     # When: the shopkeeper taps Paid or Not paid again on the same screenshot.
     "PAYMENT_ALREADY_CHECKED":
-        "Ye payment pehle hi check ho chuki hai.",
+        "👍 Ye payment *pehle hi check* ho chuki hai.",
     # When: the shopkeeper marks an order delivered (dashboard or chat command).
     "DELIVERED":
-        "Bill #{bill_no} ({customer}) delivered mark ho gaya.",
+        "🚚 *Bill #{bill_no} delivered mark ho gaya*\n"
+        "👤 {customer}",
     # When: the bill is not confirmed yet, so it cannot be delivered.
     "DELIVER_NOT_CONFIRMED":
-        "Bill #{bill_no} abhi confirm nahi hua, is liye deliver mark nahi ho sakta.",
+        "⚠️ *Bill #{bill_no} abhi confirm nahi hua*\n"
+        "Is liye deliver mark nahi ho sakta.",
     # When: the bill was already marked delivered.
     "DELIVER_ALREADY":
-        "Bill #{bill_no} pehle hi delivered hai.",
+        "👍 Bill #{bill_no} *pehle hi delivered* hai.",
     # When: a chat command names a bill or customer that cannot be found.
     "BILL_NOT_FOUND":
-        "'{text}' se koi bill nahi mila. Customer ka naam ya bill number likhein.",
+        "⚠️ *{text}*: koi bill nahi mila\n"
+        "Customer ka naam ya bill number likhein.",
     # When: an action is tried on a cancelled bill.
     "BILL_ALREADY_CANCELLED":
-        "Bill #{bill_no} cancel ho chuka hai, is liye ye kaam nahi ho sakta.",
+        "⚠️ *Bill #{bill_no} cancel ho chuka hai*\n"
+        "Is liye ye kaam nahi ho sakta.",
     # When: the shopkeeper cancels a bill.
     "BILL_CANCELLED":
-        "Bill #{bill_no} cancel ho gaya. Stock aur khata pehle jaisa kar diya.",
+        "❌ *Bill #{bill_no} cancel ho gaya*\n"
+        "Stock aur khata pehle jaisa kar diya.",
 
     # =====================================================================
     # SHOPKEEPER - chat commands (Abbas's "Chat commands" task)
     # =====================================================================
     # When: "Ali ka khata" and the customer owes money.
     "KHATA_REPLY":
-        "{customer} ka baqi: Rs {balance}. Aakhri bill #{bill_no} ({date}).",
+        "📒 *{customer}*\n"
+        "💰 Baqi: *Rs {balance}*\n"
+        "🧾 Aakhri bill: #{bill_no} ({date})",
     # When: "Ali ka khata" and nothing is owed.
     "KHATA_CLEAR":
-        "{customer} ka koi baqi nahi.",
+        "📒 *{customer}*: koi baqi nahi ✅",
     # When: "Type-C cable ka stock" and the stock is counted.
     "STOCK_REPLY":
         "{item}: stock {qty} {unit}.",
     # When: the stock of that item was never counted.
     "STOCK_NOT_COUNTED":
-        "{item} ka stock abhi count nahi hua. Dashboard pe ginti daal dein.",
+        "{item}: stock abhi *count nahi hua*. Dashboard pe ginti daal dein.",
     # When: no product matches the name in the command.
     "ITEM_NOT_FOUND":
-        "'{text}' naam ka koi item nahi mila. Model ya naam dobara likhein.",
+        "⚠️ *{text}*: koi item nahi mila\n"
+        "Model ya naam dobara likhein.",
 
     # =====================================================================
     # CUSTOMER
     # =====================================================================
     # When: the customer tapped Confirm.
     "CONFIRMED_THANKS":
-        "Shukriya! {shop} ka bill #{bill_no} confirm ho gaya. Payment ke baad screenshot isi chat mein bhej dein.",
+        "✅ *Bill #{bill_no} confirm*\n"
+        "🏪 {shop}\n\n"
+        "📸 Payment ke baad *screenshot* yahan bhej dein. Shukriya!",
     # When: the customer sent a payment screenshot before tapping Confirm; the bill is confirmed for them.
     "CONFIRMED_BY_PAYMENT":
-        "Shukriya! Payment ke saath aap ka order bhi confirm ho gaya (bill #{bill_no}). {shop} payment check kar ke batayega.",
+        "✅ *Bill #{bill_no} confirm*\n"
+        "🏪 {shop} payment check kar ke batayega. Shukriya!",
     # When: the customer tapped Confirm but the shop's plan has no bills left this month.
     "CONFIRM_LATER":
-        "Aap ka confirm mil gaya, lekin bill abhi pakka nahi hua. {shop} aap se khud rabta karenge.",
+        "⏳ *Confirm mil gaya*, lekin bill abhi pakka nahi hua.\n"
+        "🏪 {shop} aap se khud rabta karenge.",
     # When: the customer taps Confirm again on a bill that is already confirmed.
     "ALREADY_CONFIRMED":
-        "Ye bill pehle hi confirm ho chuka hai. Payment ke baad screenshot isi chat mein bhej dein.",
+        "👍 Ye bill *pehle hi confirm* hai.\n"
+        "📸 Payment ke baad screenshot yahan bhej dein.",
     # When: the customer tapped Change.
     "CHANGE_ASK":
-        "Bataiye kya change karna hai? Jaise: 'fan hata dein' ya '2 ki jagah 1 AC'.",
+        "✏️ *Bataiye kya change karna hai?*\n"
+        "Jaise:\n"
+        "• fan hata dein\n"
+        "• 2 ki jagah 1 AC",
     # When: the customer wrote what to change.
     "CHANGE_RECEIVED":
-        "Theek hai, {shop} ko bata diya. Woh naya invoice bhejenge.",
+        "✅ *{shop} ko bata diya*\n"
+        "Woh naya bill bhejenge.",
     # When: the customer asked for a third change.
     "CHANGE_LIMIT_REACHED":
-        "Is invoice mein 2 dafa change ho chuka hai. Mazeed change ke liye seedha {shop} se baat karein.",
+        "⚠️ *2 dafa change ho chuka hai*\n"
+        "Mazeed change ke liye {shop} se baat karein.",
     # When: the customer tapped a button on an older invoice after a new one was sent.
     "OLD_INVOICE_TAPPED":
-        "{shop} ne naya invoice bheja hai. Baraye meherbani naye invoice pe Confirm dabayein.",
+        "⚠️ *Ye purana bill hai*\n"
+        "{shop} ne naya invoice bheja hai. Usi pe Confirm dabayein.",
     # When: the customer tapped Confirm after 24 hours.
     "INVOICE_EXPIRED_CUSTOMER":
-        "Ye invoice expire ho gaya hai. {shop} aap ko naya invoice bhej dega.",
+        "⏰ *Ye bill expire ho gaya*\n"
+        "{shop} aap ko naya bhej dega.",
     # When: the customer tapped a button on an invoice the shop cancelled.
     "INVOICE_CANCELLED_CUSTOMER":
-        "Ye invoice {shop} ne cancel kar diya hai. Sawal ho to dukaan se rabta karein.",
+        "❌ *Ye bill cancel hai*\n"
+        "{shop} ne cancel kar diya hai. Sawal ho to unse rabta karein.",
     # When: the shop cancelled a bill the customer had already confirmed.
     "BILL_CANCELLED_CUSTOMER":
-        "{shop} ne bill #{bill_no} cancel kar diya hai. Sawal ho to dukaan se rabta karein.",
+        "❌ *Bill #{bill_no} cancel*\n"
+        "{shop} ne cancel kar diya hai. Sawal ho to unse rabta karein.",
     # When: a screenshot arrived. OFF by default to save messages (team decision).
     "SCREENSHOT_RECEIVED":
-        "Screenshot mil gaya. {shop} check kar ke batayega.",
+        "📸 *Screenshot mil gaya*\n"
+        "{shop} check kar ke batayega.",
     # When: the customer sends another screenshot for a bill that is already being checked.
     "SCREENSHOT_ALREADY_SENT":
-        "Is bill ka screenshot pehle hi {shop} ko bhej diya hai. Woh check kar rahe hain.",
+        "👍 Screenshot *pehle hi* {shop} ko bhej diya hai.\n"
+        "Woh check kar rahe hain.",
     # When: the customer has two or more unpaid bills (sent with a list menu of the bills).
     "BILL_PICK":
-        "Ye payment kis bill ki hai? Chunein:",
+        "💰 *Ye payment kis bill ki hai?*\n"
+        "Chunein:",
     # When: the customer sent the receipt as a PDF or another file.
     "SCREENSHOT_AS_PHOTO":
-        "Ye file nahi khul saki. Payment ka screenshot photo ki tarah bhejein.",
+        "⚠️ *Ye file nahi khul saki*\n"
+        "Screenshot photo ki tarah bhejein.",
     # When: a picture arrived, there is no unpaid bill, and it cannot be passed on to one shop.
     "SCREENSHOT_NO_SHOP":
-        "Aap ka koi unpaid bill nahi mila. Baraye meherbani dukaan se seedha rabta karein.",
+        "⚠️ *Koi unpaid bill nahi mila*\n"
+        "Dukaan se seedha rabta karein.",
     # When: a screenshot arrived but the customer has no unpaid bill; it still goes to the shopkeeper.
     "NO_UNPAID_BILL":
-        "Shukriya! Screenshot {shop} ko bhej diya hai, woh check kar ke batayenge.",
+        "📸 *Screenshot {shop} ko bhej diya*\n"
+        "Woh check kar ke batayenge. Shukriya!",
     # When: the customer's number is saved by two or more shops and the bot cannot tell which one
     #       (sent with a list menu of shop names).
     "SHOP_PICK":
-        "Ye kis dukaan ke liye hai? Chunein:",
+        "🏪 *Ye kis dukaan ke liye hai?*\n"
+        "Chunein:",
     # When: the shopkeeper tapped Paid and the full bill is paid.
     "PAYMENT_CONFIRMED":
-        "Payment mil gayi: Rs {amount}, bill #{bill_no}. Shukriya! {shop} mein aap ka baqi: Rs {balance}.",
+        "✅ *Payment mil gayi*\n"
+        "🧾 Bill #{bill_no}\n"
+        "💰 *Rs {amount}*\n"
+        "📒 Aap ka baqi: Rs {balance}\n"
+        "🏪 {shop}",
     # When: less than the bill was paid.
     "PAYMENT_PARTIAL":
-        "Rs {amount} mil gaye, bill #{bill_no}. Is bill pe abhi Rs {due} baqi hain. Shukriya!",
+        "✅ *Rs {amount} mil gaye*\n"
+        "🧾 Bill #{bill_no}\n"
+        "📒 Is bill pe baqi: *Rs {due}*",
     # When: the shopkeeper tapped Not paid.
     "PAYMENT_NOT_RECEIVED":
-        "{shop} ko ye payment abhi nahi mili. Baraye meherbani dukaan se rabta karein.",
+        "❌ *Payment abhi nahi mili*\n"
+        "🏪 {shop} se rabta karein.",
     # When: the order is marked delivered. OFF by default to save messages.
     "DELIVERED_CUSTOMER":
-        "{shop}: aap ka order (bill #{bill_no}) deliver ho gaya. Shukriya!",
+        "🚚 *Order deliver ho gaya*\n"
+        "🧾 Bill #{bill_no}\n"
+        "🏪 {shop}",
     # When: the customer writes or sends a voice note the bot does not handle (for example a question).
     #       The text goes to the shopkeeper with CUSTOMER_MESSAGE_FORWARD.
     "CUSTOMER_MESSAGE_RECEIVED":
-        "Aap ka message {shop} ko bhej diya hai. Woh jald jawab denge.",
+        "✅ *Message {shop} ko bhej diya*\n"
+        "Woh jald jawab denge.",
     # When: (to the SHOPKEEPER) passing on the customer's message.
     "CUSTOMER_MESSAGE_FORWARD":
-        "{customer} ka message: '{text}'. Jawab apne number se de dein.",
+        "💬 *{customer}*\n"
+        "{text}\n\n"
+        "👉 Jawab apne number se dein.",
     # When: the customer writes STOP (stops messages from every shop on ShopPilot).
     "STOP_CONFIRMED":
-        "Theek hai, ab aap ko ShopPilot number se koi message nahi aayega. Dobara shuru karne ke liye START likhein.",
+        "🔕 *Messages band*\n"
+        "Ab koi message nahi aayega.\n"
+        "Dobara chalu karne ke liye *START* likhein.",
     # When: the customer writes START after STOP.
     "START_CONFIRMED":
-        "Khush aamdeed! Ab aap ko dukaan ke bills aur yaad dehani dobara milengi.",
+        "🔔 *Khush aamdeed!*\n"
+        "Ab bill dobara milenge.",
 
     # =====================================================================
     # ANYONE
     # =====================================================================
     # When: something broke on our side (server, database, WhatsApp error).
     "ERROR_GENERIC":
-        "Maaf kijiye, kuch masla ho gaya. Thori dair baad dobara koshish karein.",
+        "⚠️ *Kuch masla ho gaya*\n"
+        "Thori dair baad dobara koshish karein.",
+
+    # =====================================================================
+    # CARDS - the texts of the templates "invoice_pdf" and "payment_check", but easier to read. Used when the
+    # person wrote in the last 24 hours (then no template is needed, and Meta does not check the text).
+    # =====================================================================
+    # When: the invoice PDF goes to the customer (with Confirm / Change buttons).
+    "INVOICE_CARD":
+        "🧾 *{shop}*\n"
+        "👤 {customer}\n\n"
+        "{items}\n\n"
+        "💰 *Total: Rs {total}*\n"
+        "💳 {payment}\n"
+        "⏰ {until} tak\n\n"
+        "Theek hai to *Confirm* dabayein.",
+    # When: the customer's payment screenshot goes to the shopkeeper (with Paid / Not paid buttons).
+    "PAYMENT_CARD":
+        "💰 *Payment check: Rs {amount}*\n"
+        "👤 {customer}\n"
+        "🧾 {bill}\n\n"
+        "Apne bank ya JazzCash app mein dekh kar batayein.",
 }
 
 # Stickers, reactions, emoji-only texts and "ok / shukriya" from customers get NO reply (saves money).
@@ -548,6 +703,17 @@ def fit(text: str, limit: int) -> str:
     """Shorten text to fit a WhatsApp limit, e.g. a list row title (24): 'Beta WM-140A Automatic 14 kg' -> 'Beta WM-140A Automatic…'."""
     text = " ".join(str(text).split())
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def fit_lines(text: str, limit: int) -> str:
+    """Like fit(), but keeps the lines: a whole reply, not a title."""
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def item_lines(lines: list[dict], most: int = 6) -> str:
+    """The items of a bill, one per line: '• 2 × Alpha FN-100 Electric Fan: Rs 28,800'. A long bill ends in '+3 aur'."""
+    shown = [f"• {x['quantity']} × {fit(x['description'], 60)}: Rs {rs(float(x['line_total']))}" for x in lines[:most]]
+    return "\n".join(shown + ([f"• +{len(lines) - most} aur (PDF dekhein)"] if len(lines) > most else []))
 
 
 def clean(text: str) -> str:

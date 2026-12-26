@@ -66,7 +66,7 @@ def test_confirm_makes_one_bill_even_if_tapped_twice(shop):
     row = bill_row(shop, bill)
     assert row.status == "confirmed" and row.bill_no
     assert stock(shop) == fans - 2 and khata(shop, BILAL) == owed + float(row.total)
-    assert f"#{row.bill_no}" in shop.to(BILAL)[0]["text"]["body"] and f"#{row.bill_no}" in shop.to(OWNER)[0]["text"]["body"]
+    assert f"#{row.bill_no}" in shop.to(BILAL)[0]["text"]["body"] and shop.to(OWNER) == []
     tap(shop, BILAL, "CONFIRM", bill, wamid)
     assert "pehle hi confirm" in texts(shop.meta)[0] and len(shop.meta.sent) == 1
     assert stock(shop) == fans - 2 and khata(shop, BILAL) == owed + float(row.total)
@@ -115,11 +115,15 @@ def test_plan_limit_keeps_the_bill_unconfirmed(shop):
         shop.sql("UPDATE shops SET monthly_bill_limit = :n WHERE name LIKE 'ABC%'", n=old)
 
 
-def test_shopkeeper_silent_for_a_day_gets_a_template(shop):
+@pytest.mark.parametrize("silent", [True, False])
+def test_shopkeeper_silent_for_a_day_gets_a_template_only_if_switched_on(shop, monkeypatch, silent):
+    from bot import confirm_change
+    if not silent:
+        monkeypatch.setattr(confirm_change, "SILENT", set())
     bill, wamid = invoice(shop)
     shop.sql("UPDATE message_log SET created_at = now() - interval '2 days' WHERE counterpart_phone = :p", p="+" + OWNER)
     tap(shop, BILAL, "CONFIRM", bill, wamid)
-    assert shop.to(OWNER)[0]["template"]["name"] == "order_confirmed_shop"
+    assert [m["template"]["name"] for m in shop.to(OWNER)] == ([] if silent else ["order_confirmed_shop"])
 
 
 # ------------------------------------------------------------------------------- Change
@@ -174,7 +178,7 @@ def test_unclear_change_goes_to_the_shopkeeper_who_fixes_it(shop, words):
     shop.send(OWNER, "ek washing machine bhi")
     assert "Black" in texts(shop.meta)[0] and "White" in texts(shop.meta)[0]
     shop.send(OWNER, "2 ki jagah 1")
-    assert by_kind(shop, BILAL) == ["interactive"] and "bhej diya" in shop.to(OWNER)[0]["text"]["body"]
+    assert by_kind(shop, BILAL) == ["interactive"] and shop.to(OWNER) == []
     assert bill_row(shop, bill).change_count == 1           # the shopkeeper's own fix is not counted again
 
 
