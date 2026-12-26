@@ -61,7 +61,9 @@ A *bold* headline, then one fact per line (`REPLIES` in `messages.py`). The bill
 - The server must run as one process (as now), because messages from one phone are handled one by one.
 
 - A button works only for that bill's own customer, and only on the newest invoice.
-- A change that is not fully clear (or asks for a discount) is never guessed: the shopkeeper gets it with a Change button.
+- A change is settled with the customer: he picks from a list if several products fit, and is asked once more if it is not
+  clear. Only a discount or question, or a change still not clear, goes to the shopkeeper with a Change button.
+- The shopkeeper hears of a change once: when the customer confirms, with what changed and the new bill.
 - Only the shopkeeper decides whether money came. A screenshot changes nothing in the khata until he taps Paid.
 - ANY picture from a customer counts as a payment screenshot, and for an invoice he has not confirmed it also confirms it.
 - Khata, stock and delivered work only for the shopkeeper, and never in a forwarded message. If an order is waiting for

@@ -72,6 +72,7 @@ SILENT = {
     "CUSTOMER_CONFIRMED",       # the payment message and the dashboard show it
     "PAYMENT_MARKED_PAID",      # he tapped Paid himself; the customer gets the receipt
     "DELIVERED",                # he wrote it himself
+    "CHANGE_DONE",              # he is told once, when the customer confirms the new bill (CHANGED_BILL_CONFIRMED)
 }
 
 # ---------------------------------------------------------------------------
@@ -103,6 +104,7 @@ LIST_BUTTONS = {
     "ITEM": "Item chunein",
     "SHOP": "Dukaan chunein",
     "BILL": "Bill chunein",
+    "CHANGE": "List kholein",
 }
 
 # ---------------------------------------------------------------------------
@@ -286,11 +288,23 @@ REPLIES = {
         "✅ *Bill #{bill_no} confirm*\n"
         "👤 {customer}\n"
         "💰 *Rs {total}*",
+    # When: the customer confirmed a bill that he had changed. The ONLY message about his change: everything before
+    #       it is settled with the customer.
+    "CHANGED_BILL_CONFIRMED":
+        "✅ *Bill #{bill_no} confirm, order change hua hai*\n"
+        "👤 {customer}\n\n"
+        "✏️ *Kya badla:*\n"
+        "{changes}\n\n"
+        "🧾 *Naya bill:*\n"
+        "{items}\n"
+        "💰 *Total: Rs {total}*",
     # When: the customer wrote what to change.
     "CHANGE_FORWARD":
         "✏️ *Change maanga hai* ({n} of 2)\n"
         "👤 {customer}\n"
         "💬 {text}\n\n"
+        "🧾 *Abhi bill mein:*\n"
+        "{items}\n\n"
         "Bill theek karne ke liye *Change* dabayein.",
     # When: the customer's change was clear, so the bot corrected the bill and sent the new invoice by itself.
     "CHANGE_DONE":
@@ -421,10 +435,28 @@ REPLIES = {
         "📸 Payment ke baad screenshot yahan bhej dein.",
     # When: the customer tapped Change.
     "CHANGE_ASK":
-        "✏️ *Bataiye kya change karna hai?*\n"
-        "Jaise:\n"
-        "• fan hata dein\n"
-        "• 2 ki jagah 1 AC",
+        "✏️ *Kya change karna hai?*\n"
+        "{items}\n\n"
+        "*Aise likhein:*\n"
+        "• {name} hata dein\n"
+        "• {name} {n} kar dein\n"
+        "• 1 fridge add karein",
+    # When: the bot did not understand the change. The customer is asked once more before the shopkeeper is.
+    "CHANGE_ASK_AGAIN":
+        "❓ *Samajh nahi aaya, dobara likhein*\n"
+        "{items}\n\n"
+        "*Aise likhein:*\n"
+        "• {name} hata dein\n"
+        "• {name} {n} kar dein\n"
+        "• 1 fridge add karein",
+    # When: the item to add fits several products (sent with a list menu of them).
+    "CHANGE_WHICH_ITEM":
+        "❓ *Kaun sa add karna hai:* {text}\n"
+        "List mein se chunein. Us mein na ho to *brand ya model* likhein.",
+    # When: the shop has no product like the one to add.
+    "CHANGE_ITEM_NOT_FOUND":
+        "⚠️ *{text}*: ye item nahi mila\n"
+        "Brand ya model likhein, ya *cancel* likhein.",
     # When: the customer wrote what to change.
     "CHANGE_RECEIVED":
         "✅ *{shop} ko bata diya*\n"
@@ -714,6 +746,19 @@ def item_lines(lines: list[dict], most: int = 6) -> str:
     """The items of a bill, one per line: '• 2 × Alpha FN-100 Electric Fan: Rs 28,800'. A long bill ends in '+3 aur'."""
     shown = [f"• {x['quantity']} × {fit(x['description'], 60)}: Rs {rs(float(x['line_total']))}" for x in lines[:most]]
     return "\n".join(shown + ([f"• +{len(lines) - most} aur (PDF dekhein)"] if len(lines) > most else []))
+
+
+def change_lines(before: list, lines: list[dict]) -> str:
+    """What the customer changed. before: [[product id, quantity, description], ...] of the first bill."""
+    old, new = {}, {}
+    for product, quantity, name in before:
+        old[product] = (old.get(product, (0,))[0] + quantity, name)
+    for x in lines:
+        new[x["product_id"]] = (new.get(x["product_id"], (0,))[0] + x["quantity"], x["description"])
+    out = [f"➕ {q} × {fit(name, 60)}" for i, (q, name) in new.items() if i not in old]
+    out += [f"❌ {fit(name, 60)} (hata diya)" for i, (q, name) in old.items() if i not in new]
+    out += [f"🔄 {fit(name, 60)}: {old[i][0]} → {q}" for i, (q, name) in new.items() if i in old and old[i][0] != q]
+    return "\n".join(out)
 
 
 def clean(text: str) -> str:

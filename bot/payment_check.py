@@ -15,7 +15,7 @@ import logging
 from sqlalchemy import text
 
 from bot import whatsapp
-from bot.confirm_change import load_bill, shop_side
+from bot.confirm_change import load_bill, shop_side, tell_shop_of_change
 from bot.messages import LIST_BUTTONS, msg, rs
 
 log = logging.getLogger("uvicorn.error")
@@ -99,12 +99,14 @@ async def for_bill(chat, bill_id: int, proof: str, picture: str) -> None:
         from backend.app.routers.payments import BillPaymentIn, bill_payment
         ways = {d.get("method") for d in conn.execute(text("SELECT payment_details FROM shops WHERE id = :s"),
                                                       {"s": bill["shop_id"]}).scalar() or []}
+        from bot.order_flow import stock_warnings
+        warnings = stock_warnings(conn, bill_id) if bill["change_count"] and bill["status"] == "sent" else []
         method = ways.pop() if len(ways) == 1 else "other"  # the picture does not say how he paid
         done = bill_payment(bill_id, BillPaymentIn(method=method, proof_media_id=proof), user=shop.who.user, conn=conn)
-        return done, wrote_today(conn, shop.phone)
+        return done, wrote_today(conn, shop.phone), warnings
 
     try:
-        done, recent = await chat.db(record)
+        done, recent, warnings = await chat.db(record)
     except AppError as e:
         if e.code == "bill_limit_reached":
             await chat.say("CONFIRM_LATER", shop=bill["shop"])
@@ -133,6 +135,7 @@ async def for_bill(chat, bill_id: int, proof: str, picture: str) -> None:
     await shop.log_sent(wamid, shop.to, "interactive" if recent else "template",
                         bill_id if shop.phone != chat.phone else None, None if recent else name)
     if done["confirmed_by_screenshot"]:
+        await tell_shop_of_change(chat, shop, bill, done["bill"]["bill_no"], recent, warnings)
         await chat.say("CONFIRMED_BY_PAYMENT", bill_no=done["bill"]["bill_no"], shop=bill["shop"])
     # Otherwise no "got it" message: the team keeps SCREENSHOT_RECEIVED off to save money.
 

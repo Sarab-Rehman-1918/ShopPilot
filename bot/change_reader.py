@@ -24,10 +24,15 @@ changes, one entry for each change:
   action "remove": the whole line goes ("fan hata dein", "AC nahi chahiye"). line = its number.
   action "add": something that is not on the invoice. item = the item: text (the exact words), item (the kind in
     short lowercase English), brand, model, details, quantity, unit. Use null or [] for what is not said.
+  Words with no verb: "1 AC" or "AC bhi" when no AC is on the invoice is an "add". "3 fan" when the invoice has one
+    fan line is "set_quantity" 3.
   A swap ("white ki jagah black") is a remove and an add; the new item keeps the kind, brand, model and quantity of
   the old line unless the message says something else.
 clear: true only if you are sure which line every change is about and nothing else is asked. false if two lines fit,
   if it is a question, a price or discount request, a delivery or payment message, or if you have to guess.
+  A new item may be vague ("1 AC", "koi achha fridge"): that is still clear, the customer picks the product afterwards.
+for_shop: true only if just the shopkeeper can answer: a price or discount request, a question, a delivery or payment
+  message, a complaint. false if it is about items, even if it is not clear.
 """
 
 
@@ -42,11 +47,12 @@ class Change(BaseModel):
 class ChangeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     clear: bool
+    for_shop: bool = False
     changes: list[Change] = Field(default_factory=list)
 
 
 def read_change(message: str, lines: list[dict], client=None) -> ChangeRequest:
-    """Ask Gemini. Two tries; if it still fails the answer is "not clear", so the shopkeeper decides."""
+    """Ask Gemini. Two tries; if it still fails the answer is "not clear", so nothing is guessed."""
     client = client or parser._default_client()
     schema = ChangeRequest.model_json_schema()
     schema = parser._all_required(parser._inline_refs(schema, schema.get("$defs", {})))
@@ -68,28 +74,34 @@ def read_change(message: str, lines: list[dict], client=None) -> ChangeRequest:
 
 
 class Unclear(Exception):
-    """The change cannot be made without asking. words/choices: the new item that is not clear, if that is why."""
+    """The change cannot be made without asking. words/choices: the new item that is not clear, if that is why.
+    ids: the same products as choices. n: which change it is."""
 
-    def __init__(self, words: str | None = None, choices: list[str] | None = None):
-        self.words, self.choices = words, choices or []
+    def __init__(self, words: str | None = None, choices: list[str] | None = None, ids: list[int] | None = None,
+                 n: int | None = None):
+        self.words, self.choices, self.ids, self.n = words, choices or [], ids or [], n
         super().__init__("unclear")
 
 
-def new_lines(request: ChangeRequest, lines: list[dict], products: dict[int, dict], match, pieces) -> list[dict]:
+def new_lines(request: ChangeRequest, lines: list[dict], products: dict[int, dict], match, pieces,
+              picks: dict | None = None) -> list[dict]:
     """The bill's lines after the change, for Ali's PATCH /bills/{id}. Raises Unclear instead of guessing.
-    match and pieces are the order flow's own, so a new item is found exactly as in a new order."""
+    match and pieces are the order flow's own, so a new item is found exactly as in a new order.
+    picks: {"0": product id}: new items the customer chose from a list."""
     if not request.clear or not request.changes:
         raise Unclear()
     result = {n: {"product_id": x["product_id"], "quantity": x["quantity"], "discount_pct": x["discount_pct"]}
               for n, x in enumerate(lines, 1)}
     touched, added = set(), []
-    for c in request.changes:
+    for n, c in enumerate(request.changes):
         if c.action == "add":
             if c.item is None:
                 raise Unclear()
-            product_id, choices = match(c.item, products)
+            product_id, choices = (picks or {}).get(str(n)), []
+            if product_id not in products:
+                product_id, choices = match(c.item, products)
             if product_id is None:
-                raise Unclear(c.item.text, [products[i]["display_name"] for i in choices])
+                raise Unclear(c.item.text, [products[i]["display_name"] for i in choices], choices, n)
             added.append((product_id, pieces(c.item, products[product_id])))
             continue
         if c.line not in result or c.line in touched or (c.action == "set_quantity" and c.quantity is None):
