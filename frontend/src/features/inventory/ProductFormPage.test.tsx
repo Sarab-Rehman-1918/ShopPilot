@@ -83,6 +83,7 @@ describe('ProductFormPage', () => {
     expect(screen.getByText('Stock cannot be edited here.')).toBeInTheDocument();
 
     const priceInput = screen.getByLabelText(/Retail price/);
+    await waitFor(() => expect(priceInput).toHaveValue(150000));
     expect(priceInput).toHaveAttribute('min', '0.01');
     expect(priceInput).toHaveAttribute('step', '0.01');
     await userEvent.clear(priceInput);
