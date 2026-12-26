@@ -73,7 +73,7 @@ def read_message(m: dict) -> Incoming:
         out.mime = str(part.get("mime_type") or ("image/jpeg" if kind == "image" else "")).split(";")[0].strip()
     elif kind == "interactive":                            # tap on a button of a normal message
         if part.get("list_reply"):
-            picked = re.fullmatch(r"(CUSTOMER|ITEM|BILL)((?::[0-9]{1,18}){2,3})", str(part["list_reply"].get("id")))
+            picked = re.fullmatch(r"(CUSTOMER|ITEM|BILL|ADD)((?::[0-9]{1,18}){2,3})", str(part["list_reply"].get("id")))
             out.kind = "choice"
             out.choice = (picked[1], *map(int, picked[2][1:].split(":"))) if picked else None
         else:
