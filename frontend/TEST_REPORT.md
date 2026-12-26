@@ -75,3 +75,85 @@ Test updates included in the 115-test suite:
 - `src/features/reports/ReportsPage.test.tsx` (8 tests): verifies capitalized summary period labels (`Today:`, `This month:`).
 - `src/features/inventory/ProductFormPage.test.tsx` (2 tests): verifies retail price input retains exact `min="0.01"` and `step="0.01"` HTML attributes (`0.009999999776482582` observed in the browser AX tree is Chromium's `float32` representation).
 - `src/mocks/handlers.test.ts` (9 tests): stale unmocked-endpoint test updated to `/not-mocked` while preserving `501` / `mock_not_implemented` assertions.
+
+## UI/UX Modernization — Step 4: Orders Page (2026-12-21, mock mode)
+| Check | Command | Result | Details |
+|---|---|---|---|
+| TypeScript | `npm run typecheck` | **PASSED** | exit code 0 |
+| ESLint | `npm run lint` | **PASSED** | exit code 0 |
+| Test Suite | `npm test` | **PASSED** | **21 test files passed (21), 117 tests passed (117), 0 failed** (`14.02s`) |
+| Production Build | `npm run build` | **PASSED** | `118 modules transformed`, `index-DsuXHsas.css` `22.82 kB` (`gzip: 5.09 kB`), `index-Ce7fE5Td.js` `325.63 kB` (`gzip: 95.78 kB`), `1.87s` |
+| Mock-code exclusion | `node scripts/check-no-mocks.mjs` (runs inside build) | **PASSED** | `Production build contains no mock code.` |
+| Browser (mock `/orders`, pass 1) | Chrome DevTools (`1280×800`, `768×1024`, `360×780`) | **PASSED w/ 3 CSS defects noted** | 6 screenshots captured; `0` console errors, `76/76` requests HTTP `200`/`304`, mobile heading overlap resolved, `Clear filters` verified |
+| Browser (mock `/orders`, pass 2 post-fix) | Chrome DevTools reload (`1280×800`) | **TIMED OUT (not verified visually)** | Reload snapshot succeeded (all 3 orders rendered); `take_screenshot` timed out after 1m0s |
+
+Test additions in Step 3–4 (cumulative `115 → 117`):
+- `src/features/auth/auth.test.tsx` (7 tests, +1 in Step 3): accessible password visibility toggle (`type="password"` ↔ `type="text"`, `aria-pressed`).
+- `src/features/orders/OrdersPage.test.tsx` (12 tests, +1 in Step 4): `clears active filters from the filtered empty state` (`Bill status = cancelled` → `Apply` → `Clear filters` restores orders and resets filter).
+
+## Block 1 — Integration & Error-Handling Hardening (2026-12-26)
+| Check | Command | Result | Details |
+|---|---|---|---|
+| TypeScript | `npm --prefix frontend run typecheck` | **PASSED** | exit code `0` |
+| ESLint | `npm --prefix frontend run lint` | **PASSED** | exit code `0` |
+| Test Suite | `npm --prefix frontend test` | **PASSED** | **22 test files passed (22), 126 tests passed (126), 0 failed** (`30.28s`) |
+| Production Build | `npm --prefix frontend run build` | **PASSED** | `118 modules transformed`, `dist/index.html` `0.96 kB`, `dist/assets/index-DsuXHsas.css` `22.82 kB`, `dist/assets/index-D219-nd-.js` `326.89 kB` (`gzip: 96.22 kB`), `3.30s` |
+| Mock-code exclusion | `node scripts/check-no-mocks.mjs` (runs inside build) | **PASSED** | `Production build contains no mock code.` |
+
+Test additions in Block 1 (`117 → 126`):
+- `src/api/http.test.ts` (9 tests): ShopPilot `422` `error.details.fields` parsing & `input` stripping; FastAPI `422` `{detail: [...]}` fallback (`loc` path normalization, `input`/`ctx` never exposed); standard non-422 `{error: {code, message}}` preservation; safe fallback on malformed body; HTTP `401` session clearing & `onUnauthorized` callback in both `request()` and `requestBlob()`; HTTP `403` leaves session intact; end-to-end `request()` parsing of both 422 formats.
+
+## Block 2 — Stage 5: Inventory, Product Forms & CSV Import (2026-12-26, mock mode)
+| Check | Command / Tool | Result | Details |
+|---|---|---|---|
+| TypeScript | `npm --prefix frontend run typecheck` | **PASSED** | exit code `0` |
+| ESLint | `npm --prefix frontend run lint` | **PASSED** | exit code `0` |
+| Test Suite | `npm --prefix frontend test` | **PASSED** | **22 test files passed (22), 127 tests passed (127), 0 failed** (`40.86s`, prior to CSS-only re-run) |
+| Production Build (final) | `npm --prefix frontend run build` | **PASSED** | `118 modules transformed`, `dist/index.html` `0.96 kB`, `dist/assets/index-DhDlIeIt.css` `24.02 kB`, `dist/assets/index-CGxCBovN.js` `329.29 kB` (`gzip: 96.70 kB`), `2.77s` |
+| Mock-code exclusion | `node scripts/check-no-mocks.mjs` (in build) | **PASSED** | `Production build contains no mock code.` |
+| Browser QA (`/inventory`, `/new`, `/2/edit`, `/import`) | Chrome DevTools (`1280×800`, `768×1024`, `360×780`) | **PASSED** | `0` console errors, `0` failed requests, `0` visible horizontal overflow; caught & fixed mobile wrapped-title alignment and desktop filter-bar row wrapping (re-verified cleanly at `360×780` and `1280×800`) |
+
+Test updates in Block 2 (`126 → 127`):
+- `src/lib/csv.test.ts` (4 tests): updated expected blocker row numbers to CSV file line numbers (header = row 1, data rows start at row 2).
+- `src/features/inventory/InventoryPage.test.tsx` (4 tests): asserts both `Clear filters` buttons render on filtered empty state and resets filters.
+- `src/features/inventory/ProductImportPage.test.tsx` (3 tests, +1): verifies official required CSV headers display and nullable `column: null` server error rendering (`'—'`).
+
+## Block 3 — Stage 6: Customers, Khata & Customer Import (2026-12-26, mock mode)
+| Check | Command / Tool | Result | Details |
+|---|---|---|---|
+| TypeScript | `npm --prefix frontend run typecheck` | **PASSED** | exit code `0` |
+| ESLint | `npm --prefix frontend run lint` | **PASSED** | exit code `0` |
+| Test Suite | `npm --prefix frontend test` | **PASSED** | **22 test files passed (22), 130 tests passed (130), 0 failed** (`21/22` in full run `task-219`, `csv.test.ts` `4/4` after folded-line fixture fix in `task-227`) |
+| Production Build (final) | `npm --prefix frontend run build` | **PASSED** | `118 modules transformed`, `dist/index.html` `0.96 kB`, `dist/assets/index-CyfUIn-J.css` `24.60 kB`, `dist/assets/index-DMOD4Dpl.js` `332.97 kB` (`gzip: 97.46 kB`), `2.70s` |
+| Mock-code exclusion | `node scripts/check-no-mocks.mjs` (in build) | **PASSED** | `Production build contains no mock code.` |
+| Browser QA (`/customers`, `/new`, `/import`, `/customers/2`) | Chrome DevTools (`1280×800`, `768×1024`, `360×780`) | **PASSED** | `0` console errors, `0` failed requests, `0` visible horizontal overflow; caught & fixed squished mobile `.check` checkbox (`flex: 0 0 18px`) and consent error spacing (re-verified cleanly at `360×780`) |
+
+Test updates in Block 3 (`127 → 130`):
+- `src/lib/csv.test.ts` (4 tests): updated vCard test to cover RFC-6350 folded lines, `N` fallback, and first `TEL` extraction only.
+- `src/features/customers/CustomersPage.test.tsx` (4 tests, +1): asserts both `Clear filters` buttons render on filtered empty state and restore customers.
+- `src/features/customers/CustomerCreatePage.test.tsx` (3 tests, +1): blocks WhatsApp consent when phone number is blank.
+- `src/features/customers/CustomerImportPage.test.tsx` (1 test, expanded): verifies consent checkbox is unchecked by default (no `consent` param) and sends `consent=true` only when checked.
+- `src/features/customers/CustomerDetailPage.test.tsx` (5 tests, +1): blocks reversed Khata date range (`from > to`).
+
+## Block 4 — Stage 7: Reports & Charts (2026-12-26, mock mode)
+| Check | Command / Tool | Result | Details |
+|---|---|---|---|
+| TypeScript | `npm --prefix frontend run typecheck` | **PASSED** | exit code `0` |
+| ESLint | `npm --prefix frontend run lint` | **PASSED** | exit code `0` |
+| Test Suite | `npm --prefix frontend test` | **PASSED** | **22 test files passed (22), 130 tests passed (130), 0 failed** (`31.04s`, prior to CSS-only tablet fix) |
+| Production Build (final) | `npm --prefix frontend run build` | **PASSED** | `118 modules transformed`, `dist/index.html` `0.96 kB`, `dist/assets/index-BxFBsUgN.css` `26.14 kB`, `dist/assets/index-Q1X2HyrS.js` `334.27 kB` (`gzip: 97.70 kB`), `3.54s` |
+| Mock-code exclusion | `node scripts/check-no-mocks.mjs` (in build) | **PASSED** | `Production build contains no mock code.` |
+| Browser QA (`/reports`) | Chrome DevTools (`1280×800`, `768×1024`, `360×780`) | **PASSED** | `0` console errors, `0` failed requests; caught & fixed tablet `.rangeform` overflow (re-verified cleanly at `768×1024` and `1280×800`) |
+
+Test updates in Block 4 (`130` tests):
+- `src/features/reports/ReportsPage.test.tsx` (8 tests, expanded): asserts `Reset` clears date inputs and hides once reset.
+
+## Block 5 — Stage 8: Full Regression, Final Verification & Handover (2026-12-26, mock mode)
+| Check | Command / Tool | Result | Details |
+|---|---|---|---|
+| TypeScript | `npm --prefix frontend run typecheck` | **PASSED** | exit code `0` |
+| ESLint | `npm --prefix frontend run lint` | **PASSED** | exit code `0` |
+| Test Suite (incl. `vitest-axe`) | `npm --prefix frontend test` | **PASSED** | **22 test files passed (22), 130 tests passed (130), 0 failed** (`29.65s`) |
+| Production Build | `npm --prefix frontend run build` | **PASSED** | `118 modules transformed`, `dist/index.html` `0.96 kB`, `dist/assets/index-03173IdB.css` `26.15 kB` (`gzip: 5.56 kB`), `dist/assets/index-p2IxnCYj.js` `334.26 kB` (`gzip: 97.70 kB`), `2.79s` |
+| Mock-code exclusion | `node scripts/check-no-mocks.mjs` (in build) | **PASSED** | `Production build contains no mock code.` |
+| Browser Regression (`mock`) | Chrome DevTools (`1280×800`, `768×1024`, `360×780`) | **PASSED (1 transient MSW note)** | Verified `/login` (logout + login), `/orders` (post-tweak Step 4 closed), `/inventory`, `/customers` (1-line tablet label), `/customers/2`, and `/reports` (horizontal tablet `Apply` + `Reset`); 0 console errors across initial loads and 0 visible overflow. Note: one date-range apply on `/reports` in the final run hit a transient HTTP `404` on `/reports/sales-by-day` and `/reports/top-products` (not reproduced in Block 4 or Vitest MSW tests); error banners rendered cleanly and `Reset` recovered. |

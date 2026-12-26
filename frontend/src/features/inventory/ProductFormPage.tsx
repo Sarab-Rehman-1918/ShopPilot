@@ -183,9 +183,18 @@ export function ProductFormPage() {
   const stockInfo = p ? stockLabel(p) : null;
 
   return (
-    <section>
+    <section className="inventory-page">
       <Link className="link back" to="/inventory">← Inventory</Link>
-      <h1>{isEdit ? 'Edit product' : 'Add product'}</h1>
+      <div className="pagehead">
+        <div>
+          <h1>{isEdit ? 'Edit product' : 'Add product'}</h1>
+          <p className="page-subtitle">
+            {isEdit
+              ? 'Update retail price, price list date, low-stock level, or aliases.'
+              : 'Create a new product. Stock remains uncounted until recorded by stock movement.'}
+          </p>
+        </div>
+      </div>
 
       {isEdit && p && (
         <div className="card">

@@ -91,10 +91,17 @@ export type CreateCustomerInput = {
 export const createCustomer = async (body: CreateCustomerInput) =>
   parse(customerDetail, await request('/customers', { method: 'POST', body }));
 
-export const importCustomers = async (file: File, dryRun: boolean) => {
+export const importCustomers = async (file: File, dryRun: boolean, consent = false) => {
   const form = new FormData();
   form.append('file', file);
-  return parse(importResult, await request('/customers/import', { method: 'POST', query: { dry_run: dryRun }, body: form }));
+  return parse(
+    importResult,
+    await request('/customers/import', {
+      method: 'POST',
+      query: { dry_run: dryRun, consent: consent ? true : undefined },
+      body: form,
+    }),
+  );
 };
 
 export const getCustomerKhata = async (id: number, q: { from?: string; to?: string } = {}) =>

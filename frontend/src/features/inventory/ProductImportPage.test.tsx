@@ -52,5 +52,29 @@ describe('ProductImportPage', () => {
     await user.upload(screen.getByLabelText(/Choose a \.csv file/), txt);
     expect(await screen.findByRole('alert')).toHaveTextContent('Choose a .csv file.');
   });
+
+  it('shows official CSV column headers and handles nullable server error columns', async () => {
+    stubFetch(() => json({
+      dry_run: true,
+      rows_total: 1,
+      rows_ok: 0,
+      rows_with_errors: 1,
+      errors: [{ row: 2, column: null, message: 'Database refused this row' }],
+    }));
+
+    renderApp(<ProductImportPage />);
+    expect(screen.getByText('category, model, display_name, retail_price')).toBeInTheDocument();
+
+    const csvFile = new File(
+      ['category,model,display_name,retail_price\nFan,FN-1,Test Fan,5000\n'],
+      'products.csv',
+      { type: 'text/csv' },
+    );
+    await userEvent.upload(screen.getByLabelText(/Choose a \.csv file/), csvFile);
+    await userEvent.click(screen.getByRole('button', { name: 'Check file' }));
+
+    expect(await screen.findByText('Database refused this row')).toBeInTheDocument();
+    expect(screen.getByText('—')).toBeInTheDocument();
+  });
 });
 

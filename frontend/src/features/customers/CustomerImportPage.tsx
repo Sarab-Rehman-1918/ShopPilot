@@ -4,6 +4,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { ImportResult } from '../../api/schemas';
 import { importCustomers } from '../../api/services';
 import {
+  CUSTOMER_CSV_OPTIONAL,
+  CUSTOMER_CSV_REQUIRED,
   MAX_IMPORT_BYTES,
   parseCsvPreview,
   parseVcfPreview,
@@ -18,6 +20,8 @@ export function CustomerImportPage() {
   const [file, setFile] = useState<File | null>(null);
   const [csvPreview, setCsvPreview] = useState<CsvPreview | null>(null);
   const [vcfPreview, setVcfPreview] = useState<{ contacts: VcfContactPreview[]; total: number } | null>(null);
+  // DEC-034: never default consent to opted_in; send consent=true only when explicitly checked.
+  const [consented, setConsented] = useState(false);
   const [fileErr, setFileErr] = useState('');
   const [serverErr, setServerErr] = useState('');
   const [result, setResult] = useState<ImportResult | null>(null);
@@ -70,7 +74,7 @@ export function CustomerImportPage() {
     setBusy(dryRun ? 'check' : 'import');
     setServerErr('');
     try {
-      const res = await importCustomers(file, dryRun);
+      const res = await importCustomers(file, dryRun, consented);
       setResult(res);
       if (!dryRun) await qc.invalidateQueries({ queryKey: ['customers'] });
     } catch (err) {
@@ -81,9 +85,27 @@ export function CustomerImportPage() {
   }
 
   return (
-    <section>
+    <section className="customers-page">
       <Link className="link back" to="/customers">← Customers</Link>
-      <h1>Import customers from CSV or vCard</h1>
+      <div className="pagehead">
+        <div>
+          <h1>Import customers from CSV or vCard</h1>
+          <p className="page-subtitle">Preview and validate contacts before adding them to your customer list.</p>
+        </div>
+      </div>
+
+      <div className="card">
+        <h2>Expected formats</h2>
+        <p className="muted csv-hint">
+          <strong>CSV required:</strong> <code>{CUSTOMER_CSV_REQUIRED.join(', ')}</code>
+        </p>
+        <p className="muted csv-hint">
+          <strong>CSV optional:</strong> <code>{CUSTOMER_CSV_OPTIONAL.join(', ')}</code>
+        </p>
+        <p className="muted csv-hint">
+          <strong>vCard (.vcf):</strong> reads the contact name and first phone number from each card. Importing a phone number never implies WhatsApp consent.
+        </p>
+      </div>
 
       <div className="card">
         <div className="field">
@@ -134,6 +156,16 @@ export function CustomerImportPage() {
           </>
         )}
 
+        <label className="check" htmlFor="cust-import-consent">
+          <input
+            id="cust-import-consent"
+            type="checkbox"
+            checked={consented}
+            onChange={(e) => setConsented(e.target.checked)}
+          />
+          <span>I confirm these imported contacts (.vcf) explicitly agreed to receive WhatsApp bills and reminders (for CSV, use the <code>whatsapp_consent</code> column)</span>
+        </label>
+
         <div className="actions">
           <button type="button" className="btn sec" disabled={!file || busy !== null} onClick={() => void runImport(true)}>
             {busy === 'check' ? 'Checking…' : 'Check file'}
@@ -161,7 +193,7 @@ export function CustomerImportPage() {
                 </thead>
                 <tbody>
                   {result.errors.map((err, i) => (
-                    <tr key={i}><td>{err.row}</td><td>{err.column}</td><td>{err.message}</td></tr>
+                    <tr key={i}><td className="tabular">{err.row}</td><td>{err.column ?? '—'}</td><td>{err.message}</td></tr>
                   ))}
                 </tbody>
               </table>

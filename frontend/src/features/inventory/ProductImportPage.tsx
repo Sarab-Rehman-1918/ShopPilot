@@ -3,7 +3,16 @@ import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ImportResult } from '../../api/schemas';
 import { importProducts } from '../../api/services';
-import { findProductCsvBlockers, MAX_IMPORT_BYTES, parseCsvPreview, readFileText, type CsvPreview, type CsvRowIssue } from '../../lib/csv';
+import {
+  findProductCsvBlockers,
+  MAX_IMPORT_BYTES,
+  parseCsvPreview,
+  PRODUCT_CSV_OPTIONAL,
+  PRODUCT_CSV_REQUIRED,
+  readFileText,
+  type CsvPreview,
+  type CsvRowIssue,
+} from '../../lib/csv';
 import { describeError } from '../../lib/errors';
 
 export function ProductImportPage() {
@@ -63,9 +72,27 @@ export function ProductImportPage() {
   }
 
   return (
-    <section>
+    <section className="inventory-page">
       <Link className="link back" to="/inventory">← Inventory</Link>
-      <h1>Import products from CSV</h1>
+      <div className="pagehead">
+        <div>
+          <h1>Import products from CSV</h1>
+          <p className="page-subtitle">Upload a UTF-8 CSV file to validate rows before importing.</p>
+        </div>
+      </div>
+
+      <div className="card">
+        <h2>Expected CSV columns</h2>
+        <p className="muted csv-hint">
+          <strong>Required:</strong> <code>{PRODUCT_CSV_REQUIRED.join(', ')}</code>
+        </p>
+        <p className="muted csv-hint">
+          <strong>Optional:</strong> <code>{PRODUCT_CSV_OPTIONAL.join(', ')}</code>
+        </p>
+        <p className="muted csv-hint">
+          Row 1 is the header row; data rows start at row 2. Existing products update price/details without overwriting counted stock.
+        </p>
+      </div>
 
       <div className="card">
         <div className="field">
@@ -143,7 +170,7 @@ export function ProductImportPage() {
                 </thead>
                 <tbody>
                   {result.errors.map((err, i) => (
-                    <tr key={i}><td>{err.row}</td><td>{err.column}</td><td>{err.message}</td></tr>
+                    <tr key={i}><td className="tabular">{err.row}</td><td>{err.column ?? '—'}</td><td>{err.message}</td></tr>
                   ))}
                 </tbody>
               </table>

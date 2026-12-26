@@ -37,18 +37,37 @@ export function ReportsPage() {
     setApplied(draft);
   }
 
+  function clearRange() {
+    const empty = { from: '', to: '' };
+    setDraft(empty);
+    setApplied(empty);
+    setRangeError('');
+  }
+
+  const rangeApplied = Boolean(applied.from || applied.to);
+
   return (
     <div className="reports">
-      <h1>Reports</h1>
+      <div className="pagehead">
+        <div>
+          <h1>Reports</h1>
+          <p className="page-subtitle">Track sales totals, daily trends, top products, and unpaid customer balances.</p>
+        </div>
+      </div>
+
       <section aria-labelledby="r-sum">
-        <h2 id="r-sum">Summary</h2>
-        <label htmlFor="r-period">Period </label>
-        <select id="r-period" value={period} onChange={(e) => setPeriod(e.target.value as ReportPeriod)}>
-          {PERIODS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
+        <div className="reports-section-head">
+          <h2 id="r-sum">Summary</h2>
+          <div className="period-control">
+            <label htmlFor="r-period">Period</label>
+            <select id="r-period" value={period} onChange={(e) => setPeriod(e.target.value as ReportPeriod)}>
+              {PERIODS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+          </div>
+        </div>
         <QueryView q={summary} label="summary" render={(d) => (
           <>
-            <p className="muted">{PERIOD_LABEL[d.period] ?? d.period}: {range(d.from, d.to)}</p>
+            <p className="muted reports-range-note">{PERIOD_LABEL[d.period] ?? d.period}: {range(d.from, d.to)}</p>
             <dl className="cards">
               {([
                 ['Bills confirmed', String(d.bills_confirmed)], ['Sales total', formatRs(d.sales_total)], ['Discounts given', formatRs(d.discount_total)],
@@ -64,15 +83,18 @@ export function ReportsPage() {
       <form className="rangeform" onSubmit={apply} role="search" aria-label="Date range for daily sales and top products">
         <div><label htmlFor="r-from">From date</label><input id="r-from" type="date" value={draft.from} onChange={(e) => setDraft({ ...draft, from: e.target.value })} /></div>
         <div><label htmlFor="r-to">To date</label><input id="r-to" type="date" value={draft.to} onChange={(e) => setDraft({ ...draft, to: e.target.value })} /></div>
-        <button className="btn" type="submit">Apply</button>
-        {rangeError && <p role="alert" className="err">{rangeError}</p>}
+        <div className="rangeform-actions">
+          <button className="btn" type="submit">Apply</button>
+          {rangeApplied && <button className="btn sec" type="button" onClick={clearRange}>Reset</button>}
+        </div>
+        {rangeError && <p role="alert" className="err rangeform-err">{rangeError}</p>}
       </form>
 
       <section aria-labelledby="r-days">
         <h2 id="r-days">Daily sales</h2>
         <QueryView q={days} label="daily sales" render={(d) => d.days.length === 0
           ? <EmptyState title="No daily sales to show." hint="Try a different date range." />
-          : <><p className="muted">{range(d.from, d.to)}</p><SalesChart data={d} /></>} />
+          : <><p className="muted reports-range-note">{range(d.from, d.to)}</p><SalesChart data={d} /></>} />
       </section>
 
       <section aria-labelledby="r-top">
@@ -81,8 +103,8 @@ export function ReportsPage() {
           ? <EmptyState title="No products sold in this range." />
           : <DataTable<TopProducts['items'][number]> caption="Top products" rowKey={(r) => r.product_id} rows={d.items} columns={[
               { key: 'p', header: 'Product', cell: (r) => <span dir="auto">{r.display_name}</span> },
-              { key: 'q', header: 'Quantity sold', cell: (r) => <span>{r.quantity}</span> },
-              { key: 's', header: 'Sales total', cell: (r) => <span>{formatRs(r.sales_total)}</span> },
+              { key: 'q', header: 'Quantity sold', cell: (r) => <span className="tabular">{r.quantity}</span> },
+              { key: 's', header: 'Sales total', cell: (r) => <span className="tabular orders-total-amount">{formatRs(r.sales_total)}</span> },
             ]} />} />
       </section>
 
@@ -91,12 +113,12 @@ export function ReportsPage() {
         <QueryView q={unpaid} label="unpaid balances" render={(d: UnpaidReport) => d.items.length === 0
           ? <EmptyState title="No customers owe money." />
           : <>
-              <p>Total unpaid: <strong>{formatRs(d.total)}</strong></p>
+              <p className="reports-total-line">Total unpaid: <strong className="tabular">{formatRs(d.total)}</strong></p>
               <DataTable<UnpaidReport['items'][number]> caption="Unpaid by customer" rowKey={(r) => r.customer.id} rows={d.items} columns={[
-                { key: 'c', header: 'Customer', cell: (r) => <Link to={`/customers/${r.customer.id}`} dir="auto">{r.customer.name}</Link> },
-                { key: 't', header: 'Type', cell: (r) => <span>{r.customer_type === 'shop' ? 'Shop' : r.customer_type === 'regular' ? 'Regular' : r.customer_type}</span> },
-                { key: 'b', header: 'Balance', cell: (r) => <span>{formatRs(r.balance)}</span> },
-                { key: 'o', header: 'Oldest unpaid bill', cell: (r) => <span>{r.oldest_unpaid_bill_no ? `Bill #${r.oldest_unpaid_bill_no}` : '—'}{r.oldest_unpaid_since ? `, since ${formatDay(r.oldest_unpaid_since)}` : ''}</span> },
+                { key: 'c', header: 'Customer', cell: (r) => <Link className="link" to={`/customers/${r.customer.id}`} dir="auto">{r.customer.name}</Link> },
+                { key: 't', header: 'Type', cell: (r) => <span className="badge plain">{r.customer_type === 'shop' ? 'Shop' : r.customer_type === 'regular' ? 'Regular' : r.customer_type}</span> },
+                { key: 'b', header: 'Balance', cell: (r) => <span className="badge warn tabular">{formatRs(r.balance)}</span> },
+                { key: 'o', header: 'Oldest unpaid bill', cell: (r) => <span className="tabular">{r.oldest_unpaid_bill_no ? `Bill #${r.oldest_unpaid_bill_no}` : '—'}{r.oldest_unpaid_since ? `, since ${formatDay(r.oldest_unpaid_since)}` : ''}</span> },
               ]} />
             </>} />
       </section>

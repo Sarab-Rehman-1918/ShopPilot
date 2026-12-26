@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { listCategories, listProducts } from '../../api/services';
 import type { Product } from '../../api/schemas';
 import { DataTable } from '../../components/DataTable';
+import { CheckIcon, SearchIcon } from '../../components/Icons';
 import { Pager } from '../../components/Pager';
 import { EmptyState, ErrorState, LoadingState } from '../../components/States';
 import { formatRs, stockLabel } from '../../lib/format';
@@ -38,29 +39,61 @@ export function InventoryPage() {
   };
 
   return (
-    <section>
+    <section className="inventory-page">
       <div className="pagehead">
-        <h1>Inventory</h1>
+        <div>
+          <h1>Inventory</h1>
+          <p className="page-subtitle">Manage products, prices, and stock status.</p>
+        </div>
         <div className="actions">
           <Link className="btn" to="/inventory/new">Add product</Link>
           <Link className="btn sec" to="/inventory/import">Import CSV</Link>
         </div>
       </div>
-      <div role="status">{flashNote && <p className="okmsg">{flashNote}</p>}</div>
-      <form className="filters" onSubmit={apply} role="search">
-        <label htmlFor="inv-search">Search brand, model or name</label>
-        <input id="inv-search" value={draft.search} onChange={(e) => setDraft({ ...draft, search: e.target.value })} />
-        <label htmlFor="inv-cat">Category</label>
-        <select id="inv-cat" value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })}>
-          <option value="">All categories</option>
-          {cats.data?.items.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select>
-        <label htmlFor="inv-stock">Stock</label>
-        <select id="inv-stock" value={draft.stock} onChange={(e) => setDraft({ ...draft, stock: e.target.value })}>
-          {STOCK.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-        <button className="btn" type="submit">Apply</button>
+
+      <div role="status">
+        {flashNote && (
+          <p className="okmsg orders-note">
+            <CheckIcon size={16} className="orders-note-icon" />
+            <span>{flashNote}</span>
+          </p>
+        )}
+      </div>
+
+      <form className="filters orders-filters inventory-filters" onSubmit={apply} role="search">
+        <div className="filter-field filter-field-search">
+          <label htmlFor="inv-search">Search brand, model or name</label>
+          <div className="input-icon-wrap">
+            <SearchIcon size={16} className="input-icon" />
+            <input
+              id="inv-search"
+              placeholder="e.g. Haier, AC-18, or Fan"
+              value={draft.search}
+              onChange={(e) => setDraft({ ...draft, search: e.target.value })}
+            />
+          </div>
+        </div>
+        <div className="filter-field">
+          <label htmlFor="inv-cat">Category</label>
+          <select id="inv-cat" value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })}>
+            <option value="">All categories</option>
+            {cats.data?.items.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </div>
+        <div className="filter-field">
+          <label htmlFor="inv-stock">Stock</label>
+          <select id="inv-stock" value={draft.stock} onChange={(e) => setDraft({ ...draft, stock: e.target.value })}>
+            {STOCK.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+        <div className="filter-actions">
+          <button className="btn" type="submit">Apply</button>
+          {filtered && (
+            <button className="btn sec" type="button" onClick={clearFilters}>Clear filters</button>
+          )}
+        </div>
       </form>
+
       <h2 ref={results} tabIndex={-1} className="sr-only">Results</h2>
       {q.isPending && <LoadingState label="Loading products" />}
       {q.isError && <ErrorState message={describeError(q.error)} onRetry={() => void q.refetch()} />}
@@ -73,11 +106,24 @@ export function InventoryPage() {
       )}
       {q.data && q.data.items.length > 0 && (
         <>
+          <p className="orders-meta muted">
+            Showing <span className="tabular">{q.data.items.length}</span> of <span className="tabular">{q.data.total}</span> {q.data.total === 1 ? 'product' : 'products'}
+            {filtered ? ' (filtered)' : ''}
+          </p>
           <DataTable<Product> caption="Products" rowKey={(p) => p.id} rows={q.data.items} columns={[
-            { key: 'name', header: 'Product', cell: (p) => <span><strong dir="auto">{p.display_name}</strong><span className="muted" dir="auto"> {[p.brand, p.model, p.variant].filter(Boolean).join(', ')}</span></span> },
-            { key: 'price', header: 'Price', cell: (p) => <span>{formatRs(p.retail_price)}</span> },
+            {
+              key: 'name',
+              header: 'Product',
+              cell: (p) => (
+                <span className="inv-product-cell">
+                  <strong dir="auto">{p.display_name}</strong>
+                  <span className="muted inv-product-meta" dir="auto">{[p.brand, p.model, p.variant].filter(Boolean).join(', ')}</span>
+                </span>
+              ),
+            },
+            { key: 'price', header: 'Price', cell: (p) => <span className="tabular orders-total-amount">{formatRs(p.retail_price)}</span> },
             { key: 'stock', header: 'Stock', cell: (p) => { const s = stockLabel(p); return <span className={`badge ${s.tone}`}>{s.text}</span>; } },
-            { key: 'act', header: 'Actions', cell: (p) => <Link className="link" to={`/inventory/${p.id}/edit`} aria-label={`Edit ${p.display_name}`}>Edit</Link> },
+            { key: 'act', header: 'Actions', cell: (p) => <Link className="btn sec inv-action-btn" to={`/inventory/${p.id}/edit`} aria-label={`Edit ${p.display_name}`}>Edit</Link> },
           ]} />
           <Pager page={page} total={q.data.total} pageSize={q.data.page_size} onChange={(p) => { setPage(p); results.current?.focus(); }} />
         </>

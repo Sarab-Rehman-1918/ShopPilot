@@ -38,6 +38,7 @@ export function CustomerDetailPage() {
 
   const [draftDates, setDraftDates] = useState({ from: '', to: '' });
   const [appliedDates, setAppliedDates] = useState({ from: '', to: '' });
+  const [dateErr, setDateErr] = useState('');
   const [reminderBusy, setReminderBusy] = useState(false);
   const [reminderErr, setReminderErr] = useState('');
   const [reminder, setReminder] = useState<ReminderLinkResponse | null>(null);
@@ -60,6 +61,11 @@ export function CustomerDetailPage() {
 
   function applyDates(e: FormEvent) {
     e.preventDefault();
+    if (draftDates.from && draftDates.to && draftDates.from > draftDates.to) {
+      setDateErr('The From date must be on or before the To date.');
+      return;
+    }
+    setDateErr('');
     setAppliedDates(draftDates);
     ledgerHeading.current?.focus();
   }
@@ -68,6 +74,7 @@ export function CustomerDetailPage() {
     const empty = { from: '', to: '' };
     setDraftDates(empty);
     setAppliedDates(empty);
+    setDateErr('');
     ledgerHeading.current?.focus();
   }
 
@@ -129,7 +136,7 @@ export function CustomerDetailPage() {
   const dateFiltered = Boolean(appliedDates.from || appliedDates.to);
 
   return (
-    <section>
+    <section className="customers-page">
       <Link className="link back" to="/customers">← Customers</Link>
       <div role="status">{flashNote && <p className="okmsg">{flashNote}</p>}</div>
 
@@ -188,14 +195,21 @@ export function CustomerDetailPage() {
       </div>
 
       <h2 ref={ledgerHeading} tabIndex={-1}>Khata ledger</h2>
-      <form className="filters" onSubmit={applyDates} role="search">
-        <label htmlFor="k-from">From date</label>
-        <input id="k-from" type="date" value={draftDates.from} onChange={(e) => setDraftDates({ ...draftDates, from: e.target.value })} />
-        <label htmlFor="k-to">To date</label>
-        <input id="k-to" type="date" value={draftDates.to} onChange={(e) => setDraftDates({ ...draftDates, to: e.target.value })} />
-        <button className="btn" type="submit">Apply</button>
-        {dateFiltered && <button className="btn sec" type="button" onClick={clearDates}>Clear</button>}
+      <form className="filters orders-filters khata-filters" onSubmit={applyDates} role="search">
+        <div className="filter-field">
+          <label htmlFor="k-from">From date</label>
+          <input id="k-from" type="date" value={draftDates.from} onChange={(e) => setDraftDates({ ...draftDates, from: e.target.value })} />
+        </div>
+        <div className="filter-field">
+          <label htmlFor="k-to">To date</label>
+          <input id="k-to" type="date" value={draftDates.to} onChange={(e) => setDraftDates({ ...draftDates, to: e.target.value })} />
+        </div>
+        <div className="filter-actions">
+          <button className="btn" type="submit">Apply</button>
+          {dateFiltered && <button className="btn sec" type="button" onClick={clearDates}>Clear</button>}
+        </div>
       </form>
+      {dateErr && <p role="alert" className="err">{dateErr}</p>}
 
       {khata.isPending && <LoadingState label="Loading khata ledger" />}
       {khata.isError && <ErrorState message={describeError(khata.error)} onRetry={() => void khata.refetch()} />}

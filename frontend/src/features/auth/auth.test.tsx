@@ -58,4 +58,14 @@ describe('auth', () => {
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     await waitFor(() => expect(loadSession()).toBeNull());
   });
+  it('toggles password visibility accessibly', async () => {
+    renderApp(tree, '/login');
+    const pw = screen.getByLabelText('Password');
+    expect(pw).toHaveAttribute('type', 'password');
+    const toggle = screen.getByRole('button', { name: 'Show password' });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(toggle);
+    expect(pw).toHaveAttribute('type', 'text');
+    expect(screen.getByRole('button', { name: 'Hide password' })).toHaveAttribute('aria-pressed', 'true');
+  });
 });

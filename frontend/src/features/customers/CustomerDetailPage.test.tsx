@@ -64,5 +64,24 @@ describe('CustomerDetailPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Reminder blocked.');
     expect(win.close).toHaveBeenCalled();
   });
+
+  it('blocks a reversed khata date range before querying', async () => {
+    const khataCalls: string[] = [];
+    stubFetch((u) => {
+      if (u.pathname.endsWith('/khata')) {
+        khataCalls.push(u.search);
+        return json(khataFixture);
+      }
+      return json(customerGet);
+    });
+    renderApp(routes, '/customers/2');
+    await screen.findByText('Bill 1');
+    const before = khataCalls.length;
+    await userEvent.type(screen.getByLabelText('From date'), '2026-12-20');
+    await userEvent.type(screen.getByLabelText('To date'), '2026-12-10');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('The From date must be on or before the To date.');
+    expect(khataCalls.length).toBe(before);
+  });
 });
 

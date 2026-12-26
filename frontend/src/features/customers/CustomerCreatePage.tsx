@@ -28,6 +28,9 @@ export function CustomerCreatePage() {
     if (phone.trim() && !/^\+?\d{7,15}$/.test(phone.trim().replace(/[\s-]/g, ''))) {
       errs.phone = 'Enter a valid phone number (for example +923000000104).';
     }
+    if (consented && !phone.trim()) {
+      errs.consent = 'A customer needs a phone number before WhatsApp consent.';
+    }
     return errs;
   }
 
@@ -58,9 +61,14 @@ export function CustomerCreatePage() {
   }
 
   return (
-    <section>
+    <section className="customers-page">
       <Link className="link back" to="/customers">← Customers</Link>
-      <h1>Add customer</h1>
+      <div className="pagehead">
+        <div>
+          <h1>Add customer</h1>
+          <p className="page-subtitle">Add a customer and optionally record explicit WhatsApp billing consent.</p>
+        </div>
+      </div>
       <form className="form" onSubmit={(e) => void onSubmit(e)} noValidate>
         <Field id="cust-name" label="Name *" value={name} error={fieldErrors.name} onChange={(e) => setName(e.target.value)} />
 
@@ -92,10 +100,13 @@ export function CustomerCreatePage() {
             id="cust-consent"
             type="checkbox"
             checked={consented}
+            aria-invalid={fieldErrors.consent ? true : undefined}
+            aria-describedby={fieldErrors.consent ? 'cust-consent-err' : undefined}
             onChange={(e) => setConsented(e.target.checked)}
           />
           <span>WhatsApp bills: customer explicitly agreed to receive bills and reminders</span>
         </label>
+        {fieldErrors.consent && <p id="cust-consent-err" className="err">{fieldErrors.consent}</p>}
 
         {serverError && <p role="alert" className="err">{serverError}</p>}
 

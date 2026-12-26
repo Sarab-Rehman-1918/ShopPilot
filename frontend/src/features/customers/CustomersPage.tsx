@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { Customer } from '../../api/schemas';
 import { listCustomers } from '../../api/services';
 import { DataTable } from '../../components/DataTable';
+import { CheckIcon, SearchIcon } from '../../components/Icons';
 import { Pager } from '../../components/Pager';
 import { EmptyState, ErrorState, LoadingState } from '../../components/States';
 import { describeError } from '../../lib/errors';
@@ -32,30 +33,67 @@ export function CustomersPage() {
 
   const filtered = Boolean(applied.search || applied.type || applied.hasBalance);
   const apply = (e: FormEvent) => { e.preventDefault(); setApplied(draft); setPage(1); results.current?.focus(); };
+  const clearFilters = () => {
+    const empty = { search: '', type: '', hasBalance: '' };
+    setDraft(empty);
+    setApplied(empty);
+    setPage(1);
+    results.current?.focus();
+  };
 
   return (
-    <section>
+    <section className="customers-page">
       <div className="pagehead">
-        <h1>Customers</h1>
+        <div>
+          <h1>Customers</h1>
+          <p className="page-subtitle">Manage customers, balances, Khata ledgers, and WhatsApp reminders.</p>
+        </div>
         <div className="actions">
           <Link className="btn" to="/customers/new">Add customer</Link>
           <Link className="btn sec" to="/customers/import">Import CSV / vCard</Link>
         </div>
       </div>
-      <div role="status">{flashNote && <p className="okmsg">{flashNote}</p>}</div>
 
-      <form className="filters" onSubmit={apply} role="search">
-        <label htmlFor="c-search">Search name, business, area or phone</label>
-        <input id="c-search" value={draft.search} onChange={(e) => setDraft({ ...draft, search: e.target.value })} />
-        <label htmlFor="c-type-filter">Type</label>
-        <select id="c-type-filter" value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value })}>
-          {TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-        <label htmlFor="c-bal-filter">Balance</label>
-        <select id="c-bal-filter" value={draft.hasBalance} onChange={(e) => setDraft({ ...draft, hasBalance: e.target.value })}>
-          {BALANCES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-        <button className="btn" type="submit">Apply</button>
+      <div role="status">
+        {flashNote && (
+          <p className="okmsg orders-note">
+            <CheckIcon size={16} className="orders-note-icon" />
+            <span>{flashNote}</span>
+          </p>
+        )}
+      </div>
+
+      <form className="filters orders-filters inventory-filters" onSubmit={apply} role="search">
+        <div className="filter-field filter-field-search">
+          <label htmlFor="c-search">Search name, business or phone</label>
+          <div className="input-icon-wrap">
+            <SearchIcon size={16} className="input-icon" />
+            <input
+              id="c-search"
+              placeholder="e.g. Usman, Gulberg, or +92..."
+              value={draft.search}
+              onChange={(e) => setDraft({ ...draft, search: e.target.value })}
+            />
+          </div>
+        </div>
+        <div className="filter-field">
+          <label htmlFor="c-type-filter">Type</label>
+          <select id="c-type-filter" value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value })}>
+            {TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+        <div className="filter-field">
+          <label htmlFor="c-bal-filter">Balance</label>
+          <select id="c-bal-filter" value={draft.hasBalance} onChange={(e) => setDraft({ ...draft, hasBalance: e.target.value })}>
+            {BALANCES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+        <div className="filter-actions">
+          <button className="btn" type="submit">Apply</button>
+          {filtered && (
+            <button className="btn sec" type="button" onClick={clearFilters}>Clear filters</button>
+          )}
+        </div>
       </form>
 
       <h2 ref={results} tabIndex={-1} className="sr-only">Results</h2>
@@ -65,10 +103,15 @@ export function CustomersPage() {
         <EmptyState
           title={filtered ? 'No customers match these filters.' : 'No customers yet.'}
           hint={filtered ? 'Change or clear the filters.' : 'Add a customer or import a CSV / vCard.'}
+          action={filtered ? <button type="button" className="btn sec" onClick={clearFilters}>Clear filters</button> : undefined}
         />
       )}
       {q.data && q.data.items.length > 0 && (
         <>
+          <p className="orders-meta muted">
+            Showing <span className="tabular">{q.data.items.length}</span> of <span className="tabular">{q.data.total}</span> {q.data.total === 1 ? 'customer' : 'customers'}
+            {filtered ? ' (filtered)' : ''}
+          </p>
           <DataTable<Customer>
             caption="Customers"
             rowKey={(c) => c.id}
@@ -78,10 +121,13 @@ export function CustomersPage() {
                 key: 'name',
                 header: 'Customer',
                 cell: (c) => (
-                  <span>
+                  <span className="inv-product-cell">
                     <strong dir="auto">{c.name}</strong>
-                    {c.business_name && <span className="muted" dir="auto"> · {c.business_name}</span>}
-                    {c.area && <span className="muted" dir="auto"> ({c.area})</span>}
+                    {(c.business_name || c.area) && (
+                      <span className="muted inv-product-meta" dir="auto">
+                        {[c.business_name, c.area].filter(Boolean).join(' · ')}
+                      </span>
+                    )}
                   </span>
                 ),
               },
@@ -93,13 +139,13 @@ export function CustomersPage() {
               {
                 key: 'phone',
                 header: 'Phone',
-                cell: (c) => (c.phone ? <span dir="ltr">{c.phone}</span> : <span className="muted">Not provided</span>),
+                cell: (c) => (c.phone ? <span className="tabular" dir="ltr">{c.phone}</span> : <span className="muted">Not provided</span>),
               },
               {
                 key: 'balance',
                 header: 'Balance',
                 cell: (c) => (
-                  <span className={`badge ${c.balance > 0 ? 'warn' : 'ok'}`}>
+                  <span className={`badge tabular ${c.balance > 0 ? 'warn' : 'ok'}`}>
                     {c.balance > 0 ? `Owes ${formatRs(c.balance)}` : formatRs(0)}
                   </span>
                 ),
@@ -107,7 +153,7 @@ export function CustomersPage() {
               {
                 key: 'act',
                 header: 'Actions',
-                cell: (c) => <Link className="link" to={`/customers/${c.id}`} aria-label={`View khata for ${c.name}`}>View khata</Link>,
+                cell: (c) => <Link className="btn sec inv-action-btn" to={`/customers/${c.id}`} aria-label={`View khata for ${c.name}`}>View khata</Link>,
               },
             ]}
           />

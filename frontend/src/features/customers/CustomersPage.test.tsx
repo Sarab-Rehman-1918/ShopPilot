@@ -42,5 +42,19 @@ describe('CustomersPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText('No customers yet.')).toBeInTheDocument();
   });
+
+  it('clears active filters from the filtered empty state', async () => {
+    stubFetch((u) => (u.searchParams.get('search') ? json({ ...customersFixture, items: [], total: 0 }) : json(customersFixture)));
+    renderApp(<CustomersPage />);
+    expect(await screen.findByText('Usman Raza (DEMO)')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText(/Search name/), 'NoSuchCustomer');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(await screen.findByText('No customers match these filters.')).toBeInTheDocument();
+    const clearBtns = screen.getAllByRole('button', { name: 'Clear filters' });
+    expect(clearBtns.length).toBe(2);
+    await userEvent.click(clearBtns[1]);
+    expect(await screen.findByText('Usman Raza (DEMO)')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Search name/)).toHaveValue('');
+  });
 });
 

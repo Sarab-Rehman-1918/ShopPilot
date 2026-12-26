@@ -66,6 +66,10 @@ describe('ReportsPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('From date must be on or before');
     expect(calls()).toHaveLength(before);
+    await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByLabelText('From date')).toHaveValue('');
+    expect(screen.getByLabelText('To date')).toHaveValue('');
+    expect(screen.queryByRole('button', { name: 'Reset' })).toBeNull();
   });
   it('lists top products and links unpaid customers to their khata', async () => {
     serve();

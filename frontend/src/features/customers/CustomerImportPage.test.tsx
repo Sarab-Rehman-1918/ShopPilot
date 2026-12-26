@@ -25,6 +25,9 @@ describe('CustomerImportPage', () => {
     expect(await screen.findByText('Usman Raza')).toBeInTheDocument();
     expect(screen.getByText('Raza Electronics')).toBeInTheDocument();
 
+    const consentBox = screen.getByLabelText(/I confirm these imported contacts/);
+    expect(consentBox).not.toBeChecked();
+
     await userEvent.click(screen.getByRole('button', { name: 'Check file' }));
     expect(await screen.findByText('This phone number is already a customer')).toBeInTheDocument();
     expect(lastQuery).toBe('?dry_run=true');
@@ -32,6 +35,11 @@ describe('CustomerImportPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Import valid rows' }));
     expect(await screen.findByText('Import result')).toBeInTheDocument();
     expect(lastQuery).toBe('?dry_run=false');
+
+    await userEvent.click(consentBox);
+    await userEvent.click(screen.getByRole('button', { name: 'Import valid rows' }));
+    expect(await screen.findByText('Import result')).toBeInTheDocument();
+    expect(lastQuery).toBe('?dry_run=false&consent=true');
   });
 });
 

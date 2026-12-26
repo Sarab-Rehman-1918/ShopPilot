@@ -31,6 +31,15 @@ Contract source: `docs/contract/shoppilot_api.yaml` v0.1.0 and 60 sample JSON fi
 - `Live data switch`: configured via `.env.live` / `npm run dev:live` (`VITE_API_BASE_URL`, `VITE_ENABLE_MOCKS=false`, `VITE_API_ENVIRONMENT=test`). Read-only GET flows verified live; write flows remain mock-tested only.
 
 ### Weeks 5-6 — Clean finish & Demo view
+- **UI/UX Modernization (`shahwaiz/frontend-v0.5.1`, in progress):**
+  - Step 1 (Design tokens, `global.css`, favicon): **DONE & APPROVED.**
+  - Step 2 (Shared UI primitives, inline SVG icons, App Shell, responsive fixes): **DONE & APPROVED.**
+  - Step 3 (`LoginPage` redesign + accessible password toggle): **DONE & VERIFIED (116/116 tests; desktop/tablet/mobile verified).**
+  - Step 4 (`OrdersPage` redesign — header & mobile sticky-topbar clearance, scoped responsive filter grid preserving native `<select>`, `Clear filters`, `badge-group` alignment, `Open PDF` secondary vs `Mark delivered` primary hierarchy): **IMPLEMENTED (117/117 tests, typecheck, lint, build & mock exclusion passed; pass-1 browser screenshots captured; post-tweak re-screenshot timed out).**
+  - Step 5 (Block 2 — Inventory, Product Forms & CSV Import): **DONE & VERIFIED (127/127 tests, build, mock exclusion, browser-verified at `1280×800`, `768×1024`, `360×780`).**
+  - Step 6 (Block 3 — Customers, Khata & Customer Import): **DONE & VERIFIED (130/130 tests, build, mock exclusion, browser-verified at `1280×800`, `768×1024`, `360×780`).**
+  - Step 7 (Block 4 — Reports & Charts): **DONE & VERIFIED (130/130 tests, build, mock exclusion, browser-verified at `1280×800`, `768×1024`, `360×780`).**
+  - Step 8 (Block 5 — Full Regression, Final Verification & Handover): **DONE & VERIFIED (22/22 files, 130/130 tests, typecheck, lint, build, mock exclusion, and full browser regression across `/login`, `/orders`, `/inventory`, `/customers`, `/customers/2`, and `/reports` at `1280×800`, `768×1024`, `360×780`).**
 - Week 5 (`Clean finish`): resolve trial bugs from bug board, harden loading/error states across every screen, verify mobile/tablet/desktop browser rendering and screen-reader behavior.
 - Week 6 (`Demo view`): verify fixed click-path through demo shop, finalize `README.md` runbook, perform demo dry runs with Hannan.
 

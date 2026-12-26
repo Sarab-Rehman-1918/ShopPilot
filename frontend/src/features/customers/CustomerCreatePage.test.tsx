@@ -61,5 +61,16 @@ describe('CustomerCreatePage', () => {
     await waitFor(() => expect(screen.getByText('Customer detail')).toBeInTheDocument());
     expect(sentBody).not.toHaveProperty('consent');
   });
+
+  it('blocks WhatsApp consent when phone number is blank', async () => {
+    let called = false;
+    stubFetch(() => { called = true; return json(customerCreate, 201); });
+    renderApp(routes, '/customers/new');
+    await userEvent.type(screen.getByLabelText(/Name/), 'No Phone Customer');
+    await userEvent.click(screen.getByLabelText(/WhatsApp bills/));
+    await userEvent.click(screen.getByRole('button', { name: 'Save customer' }));
+    expect(await screen.findByText('A customer needs a phone number before WhatsApp consent.')).toBeInTheDocument();
+    expect(called).toBe(false);
+  });
 });
 

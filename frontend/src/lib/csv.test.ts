@@ -10,7 +10,7 @@ describe('csv and vcf helpers', () => {
     expect(preview.rows[0]).toEqual(['AC "Split" 1.5T', 'set', '150000']);
   });
 
-  it('flags bad prices and missing or invalid units in product CSVs', () => {
+  it('flags bad prices and missing or invalid units in product CSVs using file line numbers', () => {
     const csv = [
       'Model,Unit,Retail price incl. tax (Rs)',
       'AC-12,set,120000',
@@ -19,18 +19,33 @@ describe('csv and vcf helpers', () => {
     ].join('\n');
     const issues = findProductCsvBlockers(csv);
     expect(issues).toEqual([
-      { row: 2, column: 'Retail price incl. tax (Rs)', message: 'Price must be more than 0' },
-      { row: 2, column: 'Unit', message: 'Unit must be one of: piece, set, pair, box, dozen, metre, job' },
       { row: 3, column: 'Retail price incl. tax (Rs)', message: 'Price must be more than 0' },
       { row: 3, column: 'Unit', message: 'Unit must be one of: piece, set, pair, box, dozen, metre, job' },
+      { row: 4, column: 'Retail price incl. tax (Rs)', message: 'Price must be more than 0' },
+      { row: 4, column: 'Unit', message: 'Unit must be one of: piece, set, pair, box, dozen, metre, job' },
     ]);
   });
 
-  it('parses vCard contacts for preview', () => {
-    const vcf = 'BEGIN:VCARD\nVERSION:3.0\nFN:Usman Raza\nORG:Raza Electronics\nTEL;TYPE=CELL:+923000000102\nEND:VCARD\n';
+  it('parses vCard contacts for preview including folded lines, N fallback, and first TEL only', () => {
+    const vcf = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:Usman',
+      '  Raza',
+      'ORG:Raza Electronics',
+      'TEL;TYPE=CELL:+923000000102',
+      'TEL;TYPE=HOME:+923009999999',
+      'END:VCARD',
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Khan;Ali;;;',
+      'TEL:+923001112233',
+      'END:VCARD',
+    ].join('\n');
     const res = parseVcfPreview(vcf);
-    expect(res.total).toBe(1);
+    expect(res.total).toBe(2);
     expect(res.contacts[0]).toEqual({ name: 'Usman Raza', phone: '+923000000102', org: 'Raza Electronics' });
+    expect(res.contacts[1]).toEqual({ name: 'Ali Khan', phone: '+923001112233', org: '' });
   });
 
   it('accepts only https://wa.me URLs for reminder links', () => {

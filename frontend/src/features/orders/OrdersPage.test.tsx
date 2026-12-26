@@ -155,4 +155,19 @@ describe('OrdersPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText('Usman Raza (DEMO)')).toBeInTheDocument();
   });
+  it('clears active filters from the filtered empty state', async () => {
+    stubFetch((u) => {
+      const status = new URL(u.toString(), 'http://t').searchParams.get('status');
+      return status === 'cancelled' ? json({ ...billsFixture, items: [], total: 0 }) : json(make(false));
+    });
+    renderApp(<OrdersPage />);
+    await screen.findByText('Usman Raza (DEMO)');
+    await userEvent.selectOptions(screen.getByLabelText('Bill status'), 'cancelled');
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(await screen.findByText('No orders match these filters.')).toBeInTheDocument();
+    const clearButtons = screen.getAllByRole('button', { name: 'Clear filters' });
+    await userEvent.click(clearButtons[clearButtons.length - 1]);
+    expect(await screen.findByText('Usman Raza (DEMO)')).toBeInTheDocument();
+    expect(screen.getByLabelText('Bill status')).toHaveValue('');
+  });
 });

@@ -2,6 +2,18 @@ import { PRODUCT_UNITS } from '../api/schemas';
 
 export const MAX_IMPORT_BYTES = 5 * 1024 * 1024; // 5 MB
 
+// Official lowercase CSV headers from backend/app/services/csv_import.py.
+export const PRODUCT_CSV_REQUIRED = ['category', 'model', 'display_name', 'retail_price'] as const;
+export const PRODUCT_CSV_OPTIONAL = [
+  'brand', 'variant', 'unit', 'colour', 'tax_rate_pct', 'tax_on_retail_price',
+  'wholesale_price', 'stock_qty', 'low_stock_threshold', 'track_serial',
+  'price_list_date', 'price_source', 'aliases',
+] as const;
+export const CUSTOMER_CSV_REQUIRED = ['name'] as const;
+export const CUSTOMER_CSV_OPTIONAL = [
+  'customer_type', 'business_name', 'phone', 'area', 'discount_pct', 'notes', 'whatsapp_consent',
+] as const;
+
 export function readFileText(file: File): Promise<string> {
   if (typeof file.text === 'function') return file.text();
   return new Promise((resolve, reject) => {
@@ -20,7 +32,7 @@ export type CsvPreview = {
 };
 
 export type CsvRowIssue = {
-  row: number; // 1-based data row (matching sample import error rows)
+  row: number; // 1-based CSV file line number (header = row 1, first data row = row 2), matching backend csv_import.py
   column: string;
   message: string;
 };
@@ -88,7 +100,7 @@ export function findProductCsvBlockers(text: string): CsvRowIssue[] {
   const issues: CsvRowIssue[] = [];
 
   full.rows.forEach((r, idx) => {
-    const rowNum = idx + 1;
+    const rowNum = idx + 2; // Row 1 is the header; data rows start at row 2 (matches backend csv_import.py).
     if (priceIdx !== -1) {
       const rawPrice = (r[priceIdx] ?? '').trim();
       const num = Number(rawPrice.replace(/,/g, ''));
@@ -107,11 +119,13 @@ export function findProductCsvBlockers(text: string): CsvRowIssue[] {
 }
 
 export function parseVcfPreview(text: string, maxCards = 20): { contacts: VcfContactPreview[]; total: number } {
-  const blocks = text.split(/BEGIN:VCARD/i).slice(1);
+  const unfolded = text.replace(/\r?\n[ \t]/g, ''); // unfold long vCard lines, matching backend read_vcards()
+  const blocks = unfolded.split(/BEGIN:VCARD/i).slice(1);
   const parsed: VcfContactPreview[] = [];
   for (const block of blocks) {
     const lines = block.split(/\r?\n/);
     let name = '';
+    let nameFromN = '';
     let phone = '';
     let org = '';
     for (const line of lines) {
@@ -119,11 +133,15 @@ export function parseVcfPreview(text: string, maxCards = 20): { contacts: VcfCon
       if (colon === -1) continue;
       const key = line.slice(0, colon).toUpperCase().split(';')[0];
       const val = line.slice(colon + 1).trim();
-      if (key === 'FN' && !name) name = val;
-      else if (key === 'TEL' && !phone) phone = val;
+      if (key === 'FN' && val && !name) name = val;
+      else if (key === 'N' && !name && !nameFromN) {
+        const parts = val.split(';').map((p) => p.trim());
+        nameFromN = [parts[1], parts[0]].filter(Boolean).join(' ');
+      } else if (key === 'TEL' && !phone) phone = val;
       else if (key === 'ORG' && !org) org = val;
     }
-    if (name || phone) parsed.push({ name: name || 'Unnamed contact', phone, org });
+    const displayName = name || nameFromN;
+    if (displayName || phone) parsed.push({ name: displayName || 'Unnamed contact', phone, org });
   }
   return { contacts: parsed.slice(0, maxCards), total: parsed.length };
 }

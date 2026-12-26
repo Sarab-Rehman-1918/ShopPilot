@@ -41,7 +41,7 @@ export const productDetail = z.object({
   low_stock_threshold: z.number().nullable(), track_serial: z.boolean(),
   warranty_text: z.string().nullable(), aliases: z.array(z.string()), is_active: z.boolean(),
 });
-export const importErrorItem = z.object({ row: z.number(), column: z.string(), message: z.string() });
+export const importErrorItem = z.object({ row: z.number(), column: z.string().nullable(), message: z.string() });
 export const importResult = z.object({
   dry_run: z.boolean(), rows_total: z.number(), rows_ok: z.number(), rows_with_errors: z.number(),
   errors: z.array(importErrorItem),

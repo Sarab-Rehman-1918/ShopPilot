@@ -37,7 +37,9 @@ describe('InventoryPage', () => {
     await userEvent.selectOptions(screen.getByLabelText('Stock'), 'low');
     await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
     expect(await screen.findByText('No products match these filters.')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    const clearButtons = screen.getAllByRole('button', { name: 'Clear filters' });
+    expect(clearButtons.length).toBe(2);
+    await userEvent.click(clearButtons[1]);
     expect(await screen.findByText('Alpha FN-100 Electric Fan')).toBeInTheDocument();
     expect(screen.getByLabelText(/Search brand, model or name/)).toHaveValue('');
     expect(screen.getByLabelText('Category')).toHaveValue('');
