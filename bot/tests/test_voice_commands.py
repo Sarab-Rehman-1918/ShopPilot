@@ -62,6 +62,19 @@ def test_name_can_be_spoken_and_own_voice_order_with_name_goes_at_once(bot):
     assert len(bot.to(BILAL)) == 1
 
 
+def test_a_second_voice_order_in_urdu_script_is_not_taken_for_a_name(bot, monkeypatch):
+    """Seen on a real phone: "do Alpha FN hundred fan" came as Urdu words without digits."""
+    urdu = "دو الفا ایف این ہنڈرڈ فین"
+    monkeypatch.setitem(test_order_flow.PARSER, urdu, test_order_flow.PARSER["2 Alpha FN-100"])
+    bot.send(OWNER, "1 Beta 140A")
+    bot.say_voice(OWNER, urdu)
+    assert len(bot.meta.sent) == 1 and "chhor diya" in texts(bot.meta)[0]
+    bot.send(OWNER, "Bilal")
+    assert len(bot.to(BILAL)) == 1
+    (line,) = bot.sql("SELECT description, quantity FROM bill_items WHERE bill_id = (SELECT max(id) FROM bills)")
+    assert "FN-100" in line.description and line.quantity == 2
+
+
 def test_unclear_and_too_long_voice_notes(bot):
     bot.say_voice(OWNER, "")
     assert "samajh nahi aaya" in texts(bot.meta)[0]

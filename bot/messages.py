@@ -179,6 +179,16 @@ REPLIES = {
     "CUSTOMER_PICK":
         "👥 *'{name}' naam ke {count} customer hain*\n"
         "Sahi wala chunein:",
+    # When: no saved customer matches, but some names are close: a voice note heard "Saurabh" for "Sarab"
+    #       (sent with a list menu).
+    "CUSTOMER_CLOSE":
+        "❓ *'{name}' save nahi*\n"
+        "Kya in mein se koi hai? List se chunein.\n"
+        "Warna us ka *contact* bhejein, ya *cancel* likhein.",
+    # When: he sent one contact card while an order waits for its customer (sent with a list menu of that one).
+    "CONTACT_FOR_ORDER":
+        "✅ *{name} save hai*\n"
+        "Kya ruka hua order in ka hai? List se chunein, ya sahi naam likhein.",
     # When: no saved customer matches the typed name.
     "CUSTOMER_NOT_FOUND":
         "⚠️ *{name} save nahi hai*\n"
