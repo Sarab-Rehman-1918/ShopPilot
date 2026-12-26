@@ -91,8 +91,10 @@ def test_khata_stock_and_delivered(bot):
     bot.say_voice(OWNER, "Alpha FN-100 ka stock")
     assert "FN-100" in texts(bot.meta)[0] and "4" in texts(bot.meta)[0]
     bot.send(OWNER, f"bill {no} deliver")
-    assert f"#{no}" in texts(bot.meta)[0]
+    assert bot.meta.sent == []                              # done: only blue ticks
     assert bot.sql("SELECT delivered_at FROM bills WHERE id = :b", b=bill)[0].delivered_at is not None
+    bot.send(OWNER, f"bill {no} deliver")                   # a second time: he is told
+    assert len(texts(bot.meta)) == 1
 
 
 def test_a_command_while_an_order_waits_for_its_name(bot):

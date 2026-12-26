@@ -86,6 +86,12 @@ def read_button_id(value: str) -> tuple[str, int] | None:
 
 
 # ------------------------------------------------------------------------------- sending
+async def mark_read(wamid: str) -> None:
+    """Blue ticks on a message we received. Free: this is not a message."""
+    await _request("POST", f"{os.environ['WA_PHONE_NUMBER_ID']}/messages", json={
+        "messaging_product": "whatsapp", "status": "read", "message_id": wamid})
+
+
 async def send_text(to: str, text: str) -> str:
     return await _send(to, "text", {"body": text})
 

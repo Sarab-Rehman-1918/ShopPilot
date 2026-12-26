@@ -16,7 +16,7 @@ from sqlalchemy import text
 
 from bot import whatsapp
 from bot.confirm_change import load_bill, shop_side
-from bot.messages import LIST_BUTTONS, TEMPLATES, msg, rs
+from bot.messages import LIST_BUTTONS, msg, rs
 
 log = logging.getLogger("uvicorn.error")
 PICK = "waiting_pay_bill"
@@ -119,9 +119,7 @@ async def for_bill(chat, bill_id: int, proof: str, picture: str) -> None:
     values = [bill["customer"], f"bill #{done['bill']['bill_no']}", rs(pay["amount"])]
     try:
         if recent:
-            words = TEMPLATES[name]["body"]
-            for i, value in enumerate(values, 1):
-                words = words.replace("{{%d}}" % i, value)
+            words = msg("PAYMENT_CARD", customer=values[0], bill=values[1].capitalize(), amount=values[2])
             wamid = await whatsapp.send_image_buttons(shop.to, picture, words, ["PAID", "NOT_PAID"], pay["id"])
         else:
             wamid = await whatsapp.send_template(shop.to, name, values, ref_id=pay["id"], media_id=picture)
