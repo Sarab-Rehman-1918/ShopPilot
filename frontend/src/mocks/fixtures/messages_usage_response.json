@@ -1,0 +1,10 @@
+{
+  "month": "2026-12",
+  "messages_in": 14,
+  "messages_out": 9,
+  "billable_messages": 4,
+  "cost_pkr": 14.0,
+  "budget_pkr": null,
+  "cost_per_confirmed_bill_pkr": 7.0,
+  "note": "DEMO numbers"
+}

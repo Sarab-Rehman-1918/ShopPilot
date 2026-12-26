@@ -1,0 +1,6 @@
+{
+  "amount": 22560,
+  "method": "bank_transfer",
+  "proof_media_id": "DEMO-MEDIA-1",
+  "status": "pending_check"
+}

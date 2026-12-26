@@ -1,0 +1,180 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Air Conditioner",
+      "default_unit": "set",
+      "track_serial_default": true,
+      "spec_keys": [
+        "capacity_ton",
+        "type",
+        "inverter",
+        "t3",
+        "heat_and_cool"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Refrigerator",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "capacity_litres",
+        "doors",
+        "inverter"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Deep Freezer",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "capacity_litres",
+        "inverter"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Washing Machine",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "capacity_kg",
+        "type",
+        "inverter"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "LED TV",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "screen_inch",
+        "resolution",
+        "smart"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Microwave Oven",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "capacity_litres",
+        "type"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Water Dispenser",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "type"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Water Heater",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "capacity_litres",
+        "capacity_gallons",
+        "fuel"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Room Heater",
+      "default_unit": "piece",
+      "track_serial_default": false,
+      "spec_keys": [
+        "type",
+        "power_watts"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Air Cooler",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "capacity_litres"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Electric Fan",
+      "default_unit": "piece",
+      "track_serial_default": false,
+      "spec_keys": [
+        "type",
+        "size_inch"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Air Purifier",
+      "default_unit": "piece",
+      "track_serial_default": false,
+      "spec_keys": []
+    },
+    {
+      "id": 13,
+      "name": "Hood",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": []
+    },
+    {
+      "id": 14,
+      "name": "Hob",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": [
+        "burners"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Built-in Oven",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": []
+    },
+    {
+      "id": 16,
+      "name": "Dishwasher",
+      "default_unit": "piece",
+      "track_serial_default": true,
+      "spec_keys": []
+    },
+    {
+      "id": 17,
+      "name": "Small Appliance",
+      "default_unit": "piece",
+      "track_serial_default": false,
+      "spec_keys": [
+        "type",
+        "power_watts"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Accessory",
+      "default_unit": "piece",
+      "track_serial_default": false,
+      "spec_keys": []
+    },
+    {
+      "id": 19,
+      "name": "Service",
+      "default_unit": "job",
+      "track_serial_default": false,
+      "spec_keys": []
+    }
+  ]
+}

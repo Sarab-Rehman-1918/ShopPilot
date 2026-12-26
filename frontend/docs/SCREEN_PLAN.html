@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopPilot dashboard: screen plan (360 px wireframes)</title>
+<style>
+:root{--ink:#1b2733;--mut:#5b6875;--line:#c9d1d9;--bg:#f3f5f7;--pri:#0e5a6b}
+@media(prefers-color-scheme:dark){:root{--ink:#e8edf2;--mut:#9aa7b4;--line:#3a4652;--bg:#161d24}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+h1{font-size:20px}h2{font-size:15px;margin:0 0 6px}
+.grid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.p{width:360px;border:1px solid var(--line);border-radius:6px;padding:10px;background:Canvas;min-height:200px}
+.p small,.note{color:var(--mut)}.note{max-width:760px}
+.bar{border-bottom:1px solid var(--line);padding:2px 0 6px;font-weight:600}
+.in,.btn,.row,.chip{border:1px solid var(--line);border-radius:4px;padding:8px;margin:5px 0;min-height:36px}
+.btn{background:var(--pri);color:#fff;text-align:center;border-color:var(--pri)}.btn.o{background:none;color:var(--pri)}
+.chip{display:inline-block;margin:2px;padding:2px 8px;min-height:0;border-radius:12px;font-size:12px}
+.tabs{display:flex;border-top:1px solid var(--line);margin-top:10px;font-size:12px}.tabs span{flex:1;text-align:center;padding:8px 0}.tabs .on{font-weight:700;box-shadow:inset 0 -3px var(--pri)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px;text-align:left}
+.wide{width:760px}
+</style></head><body>
+<h1>ShopPilot dashboard: screen plan</h1>
+<p class="note">Layout wireframes at 360 px (phone first). Text is for layout only and is not real data. Fields and filters come from API_INTEGRATION.md. Every screen also needs loading, empty, error (with Retry) and session-expired states (see the last panel). Touch targets 44 px or more; real labels above every field; status shown as text, never colour alone.</p>
+<div class="grid">
+
+<div class="p"><div class="bar">Sign in &middot; Login page (W2)</div>
+<div class="in">Phone (+92...)</div><div class="in">Password</div><div class="btn">Sign in</div>
+<small>Error line: &ldquo;Wrong phone or password.&rdquo; Session survives refresh; sign-out clears everything.</small></div>
+
+<div class="p" data-tab="0"><div class="bar">Orders &middot; Orders board (W2)</div>
+<div class="in">Search bill number or customer</div>
+<span class="chip">Status</span><span class="chip">Payment</span><span class="chip">Delivered</span><span class="chip">From&ndash;To dates</span>
+<div class="row"><b>#1 Customer A</b> &nbsp; Rs 288,000<br><span class="chip">Confirmed</span><span class="chip">Paid</span><span class="chip">Delivered</span><br><span class="btn o" style="display:inline-block">Open PDF</span></div>
+<div class="row"><b>#2 Customer B</b> &nbsp; Rs 22,560<br><span class="chip">Confirmed</span><span class="chip">Unpaid</span><span class="chip">Not delivered</span><br><span class="btn o" style="display:inline-block">Open PDF</span> <span class="btn o" style="display:inline-block">Mark delivered</span></div>
+<div class="row"><b>Draft</b> Customer C &middot; needs review &middot; no PDF yet</div>
+<small>Pagination at the bottom (page, 20 per page).</small></div>
+
+<div class="p" data-tab="1"><div class="bar">Inventory &middot; Inventory list (W2)</div>
+<div class="in">Search brand, model or name</div>
+<span class="chip">Category &#9662;</span><span class="chip">Stock &#9662;</span>
+<div class="row"><b>Brand Model</b> &nbsp; Rs 150,000<br><span class="chip">Low: 2 left</span></div>
+<div class="row"><b>Brand Model</b><br><span class="chip">Out of stock</span></div>
+<div class="row"><b>Brand Model</b><br><span class="chip">Not counted yet</span> <small>(different from 0)</small></div>
+<div class="row"><b>Service item</b><br><small>No stock tracking</small></div>
+<div class="btn">Add product</div><div class="btn o">Import CSV</div></div>
+
+<div class="p" data-tab="1"><div class="bar">Add / edit product &middot; Product forms (W3)</div>
+<div class="in">Category *</div><div class="in">Brand</div><div class="in">Model *</div><div class="in">Variant</div>
+<div class="in">Display name *</div><div class="in">Unit * (piece, set, pair, box, dozen, metre, job)</div>
+<div class="in">Retail price, Rs incl. tax *</div><div class="in">Tax % *</div><div class="in">Low-stock level</div><div class="in">Other names (aliases)</div>
+<div class="row"><small>Stock: <b>Not counted yet</b>. Stock is not edited here.</small></div>
+<div class="btn">Save product</div><div class="btn o">Cancel</div><small>Errors under each field; server message shown if the save is refused.</small></div>
+
+<div class="p" data-tab="1"><div class="bar">Import products from CSV (W3)</div>
+<div class="row">1. Choose a .csv file</div><div class="btn o">Check file</div>
+<div class="row">2. Result: <b>117 rows OK, 3 with errors</b></div>
+<div class="row"><small>Row 14 &middot; Price must be more than 0<br>Row 87 &middot; Model has a space at the end</small></div>
+<div class="btn">Import valid rows</div><small>Checking uses the server&rsquo;s check-only mode. Row errors come from the server.</small></div>
+
+<div class="p" data-tab="2"><div class="bar">Customers &middot; Customers list (W3)</div>
+<div class="in">Search name, area or phone</div><span class="chip">Type &#9662;</span><span class="chip">Owes money</span>
+<div class="row"><b>Customer A</b> &middot; Area<br>Balance Rs 0</div><div class="row"><b>Customer B</b> &middot; Area<br>Balance Rs 22,560</div>
+<div class="btn">Add customer</div><div class="btn o">Import CSV</div></div>
+
+<div class="p" data-tab="2"><div class="bar">Add customer (W3)</div>
+<div class="in">Name *</div><div class="in">Type: Regular / Shop</div><div class="in">Business name (shop)</div><div class="in">Phone (+92...)</div><div class="in">Area</div>
+<div class="row">WhatsApp bills: customer agreed? (consent) </div><div class="btn">Save customer</div></div>
+
+<div class="p" data-tab="2"><div class="bar">&larr; Customer A &middot; Khata (W3)</div>
+<div class="row"><small>Balance</small><br><b style="font-size:20px">Rs 22,560</b></div>
+<div class="btn">Send reminder on WhatsApp</div><small>Disabled with a reason if there is no phone. Opens the link the server gives.</small>
+<div class="row">7 Dec &middot; Bill 2 &middot; Dr 22,560 &middot; Balance 22,560</div><div class="row">7 Dec &middot; Payment &middot; Cr 250,000 &middot; Balance 38,000</div></div>
+
+<div class="p" data-tab="3"><div class="bar">Reports &middot; Sales reports (W4)</div>
+<span class="chip">Today</span><span class="chip">This week</span><span class="chip">This month</span>
+<div class="row">Bills <b>2</b> &middot; Sales Rs 310,560 &middot; Received Rs 288,000</div>
+<div class="row">Daily sales (bar chart, last 7 days)<br><small>Chart has a &ldquo;Show as table&rdquo; switch.</small></div>
+<div class="row">Top products<br><small>Name &middot; qty &middot; sales</small></div><div class="row">Unpaid by customer<br><small>Name &middot; balance &middot; oldest bill</small></div></div>
+
+<div class="p"><div class="bar">States on every screen</div>
+<div class="row">Loading: skeleton rows, not a blank page</div><div class="row">Empty: what is missing and the next action (&ldquo;No products yet. Add a product.&rdquo;)</div>
+<div class="row">Error: what failed + Retry. Network down is worded differently from a server refusal.</div>
+<div class="row">Session expired: back to Sign in, no stale data kept</div><div class="row">Page not found: link back to Orders</div></div>
+
+<div class="p wide"><div class="bar">Responsive behaviour</div>
+<table><tr><th>Width</th><th>Navigation</th><th>Lists</th></tr>
+<tr><td>360&ndash;767</td><td>Bottom tabs: Orders, Inventory, Customers, Reports; sign-out in the top bar</td><td>One card per row; filters in a sheet</td></tr>
+<tr><td>768&ndash;1023</td><td>Left sidebar</td><td>Real tables, filters inline</td></tr>
+<tr><td>1024+</td><td>Sidebar, content max 1200 px</td><td>Tables with all columns (bill no., customer, total, status, payment, delivered, actions)</td></tr></table></div>
+</div>
+<script>document.querySelectorAll('.p[data-tab]').forEach(function(p){var n=['Orders','Inventory','Customers','Reports'],i=+p.dataset.tab,d=document.createElement('div');d.className='tabs';d.innerHTML=n.map(function(x,k){return '<span'+(k===i?' class="on"':'')+'>'+x+'</span>'}).join('');p.appendChild(d)})</script>
+</body></html>

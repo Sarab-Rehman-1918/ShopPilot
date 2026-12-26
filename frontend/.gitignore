@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+mock-public/mockServiceWorker.js
+.env.live
+.env.*.local

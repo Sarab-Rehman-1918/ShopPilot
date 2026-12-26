@@ -1,0 +1,15 @@
+{
+  "id": 1,
+  "name": "ABC Traders (DEMO)",
+  "city": "Lahore",
+  "address": null,
+  "plan": "retail",
+  "monthly_bill_limit": null,
+  "default_discount_regular_pct": 4.0,
+  "default_discount_shop_pct": 6.0,
+  "invoice_expiry_hours": 24,
+  "next_bill_no": 3,
+  "monthly_message_budget_pkr": null,
+  "weekly_summary_enabled": true,
+  "is_demo": true
+}
