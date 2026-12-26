@@ -1,0 +1,109 @@
+# Validate and deploy the ShopPilot React dashboard to Azure Static Web Apps (TEST environment).
+#
+# Pull requests to main: run typecheck, lint, tests, production build, and mock-exclusion check (NO deploy).
+# Pushes to main:        run all checks above, then deploy the verified frontend/dist bundle to:
+#                        https://yellow-moss-0ac6d3500.4.azurestaticapps.net
+#
+# Required repository secret: AZURE_STATIC_WEB_APPS_API_TOKEN
+# Backend target (TEST ONLY): https://shoppilot-bdh2dxd8d0h6enft.uaenorth-01.azurewebsites.net/api/v1
+name: Frontend (Azure Static Web Apps)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-swa.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-swa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-swa-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Build-time configuration baked into the Vite bundle (TEST backend only, mocks strictly off).
+  VITE_API_BASE_URL: https://shoppilot-bdh2dxd8d0h6enft.uaenorth-01.azurewebsites.net/api/v1
+  VITE_ENABLE_MOCKS: "false"
+  VITE_API_ENVIRONMENT: test
+
+jobs:
+  validate:
+    name: Validate & build frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit & accessibility tests
+        run: npm test
+
+      - name: Production build & mock-exclusion check
+        run: npm run build
+
+      - name: Include staticwebapp.config.json in dist artifact
+        run: cp staticwebapp.config.json dist/staticwebapp.config.json
+
+      - name: Upload verified dist artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Deploy to Azure Static Web Apps (test)
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: frontend-test
+      url: https://yellow-moss-0ac6d3500.4.azurestaticapps.net
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download verified dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: frontend
+          api_location: ""
+          output_location: dist
+          skip_app_build: true
+
