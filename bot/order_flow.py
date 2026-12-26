@@ -49,6 +49,22 @@ class Sender:
 
 
 # ------------------------------------------------------------------------------- database helpers
+def close_names(typed: str, customers: list[dict], most: int = 3) -> list[dict]:
+    """Customers whose name only looks like the typed or spoken one. The shopkeeper chooses; the bot never does."""
+    from rapidfuzz import fuzz
+    plain = lambda s: re.sub(r"\(.*?\)|[^a-z ]", " ", s.lower()).split()              # noqa: E731
+    said = plain(typed)
+    if not said:
+        return []
+    scored = []
+    for c in customers:
+        have = plain(c["name"])
+        score = max(fuzz.ratio(" ".join(said), " ".join(have)), fuzz.ratio(said[0], have[0]) if have else 0)
+        if score >= 72:
+            scored.append((-score, c["id"], c))
+    return [c for *_, c in sorted(scored, key=lambda x: x[:2])[:most]]
+
+
 def find_sender(conn, phone: str) -> Sender:
     """An owner's own number is known from his login. Another phone of the shop is linked once with the PIN."""
     from backend.app.deps import CurrentUser
@@ -382,16 +398,22 @@ class Chat:
     # --------------------------------------------------------------------------- customer
     async def name_typed(self) -> None:
         name = self.m.text
-        if not re.search(r"[a-zA-Z]", name):                # Urdu script: the Parser writes it in English letters
-            name = (await self.read(name)).customer_name or ""
-        # "Bilal bhai 2 Alpha fan" is a new order, not the name of the last one.
-        if re.match(r"\s*\d|(\S+\s+){1,5}\d+\s+\S", self.m.text) and await self.another_order():
-            return
+        latin = re.search(r"[a-zA-Z]", name)
+        # "Bilal bhai 2 Alpha fan" is a new order, not the name of the last one. A voice note may be in Urdu script
+        # with the numbers as words ("do Alpha fan"), so it is always read by the Parser, which also writes names in
+        # English letters.
+        if self.voice or not latin or re.match(r"\s*\d|(\S+\s+){1,5}\d+\s+\S", name):
+            parsed = await self.read(name)
+            if await self.another_order(parsed):
+                return
+            if not latin or (self.voice and parsed.customer_name):
+                name = parsed.customer_name or ""
+            if not name:
+                return await self.say("ORDER_RECEIVED_ASK_NAME")
         await self.find_customer(name)
 
-    async def another_order(self) -> bool:
+    async def another_order(self, parsed) -> bool:
         """He sent a new order while the last one still waited for its name: drop the old one and take the new one."""
-        parsed = await self.read(self.m.text)
         if getattr(parsed.intent, "value", parsed.intent) != "order" or not parsed.items:
             return False
         old = await self.db(lambda c: c.execute(text("SELECT order_text FROM orders WHERE id = :o AND shop_id = :s"),
@@ -413,7 +435,12 @@ class Chat:
         shown = context["typed"] = fit(typed or self.m.text, 60)
         await self.wait_for(NAME, context)
         if result.status != "ask":
-            return await self.say("CUSTOMER_NOT_FOUND", name=shown)
+            close = close_names(shown, rows)
+            if not close:
+                return await self.say("CUSTOMER_NOT_FOUND", name=shown)
+            return await self.send_list(msg("CUSTOMER_CLOSE", name=shown), "CUSTOMER", [
+                (f"CUSTOMER:{context['order_id']}:{r['id']}", r["name"],
+                 ", ".join(x for x in (r["business_name"], r["area"]) if x)) for r in close])
         await self.send_list(msg("CUSTOMER_PICK", name=shown, count=len(result.choices)), "CUSTOMER", [
             (f"CUSTOMER:{context['order_id']}:{c.id}", c.name,
              ", ".join(x for x in (c.business_name, c.area) if x)) for c in result.choices])
@@ -637,14 +664,17 @@ class Chat:
         new = await self.db(save) if agreed else 0
         state = self.session["state"]
         await self.wait_for(state if state in (NAME, ITEM) else "idle", context)
-        if agreed and state == NAME and len(contacts) == 1 and context.get("typed"):
+        if agreed and state == NAME and len(contacts) == 1:
             # He wrote "Hamza", was told Hamza is not saved, and sent Hamza's contact: the bill can go now.
             from ai.customer_finder import find_customer
             row = await self.db(lambda c: c.execute(text("SELECT id, name, business_name, area FROM customers "
                 "WHERE shop_id = :s AND phone = :p AND is_active"),
                 {"s": self.who.shop_id, "p": contacts[0]["phone"]}).mappings().first())
-            if row and find_customer(context["typed"], [dict(row)]).status == "found":
+            if row and context.get("typed") and find_customer(context["typed"], [dict(row)]).status == "found":
                 return await self.customer_known(row["id"])
+            if row:                                         # another name: his order? Ask, a bill must not go wrong
+                return await self.send_list(msg("CONTACT_FOR_ORDER", name=fit(row["name"], 60)), "CUSTOMER", [
+                    (f"CUSTOMER:{context['order_id']}:{row['id']}", row["name"], "")])
         await (self.say("CONTACTS_SAVED", saved=new, skipped=len(contacts) - new) if agreed
                else self.say("CONTACTS_NOT_SAVED"))
 

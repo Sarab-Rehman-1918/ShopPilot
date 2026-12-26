@@ -144,6 +144,31 @@ def test_a_new_order_instead_of_the_name(phone):
     assert "FN-100" in line.description
 
 
+def test_a_contact_already_saved_can_be_picked_for_the_waiting_order(phone):
+    phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
+    phone.send(OWNER, "Waqas")
+    phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Bilal"}, "phones": [{"wa_id": BILAL}]}])
+    phone.tap(OWNER, "YES:0")
+    phone.pick(OWNER, phone.rows()[0]["id"])
+    assert len(phone.to(BILAL)) == 1
+
+
+def test_a_name_heard_a_little_wrong_is_offered(phone):
+    phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
+    phone.send(OWNER, "Oosmaan Raza")
+    assert phone.to(USMAN) == [] and "Usman" in phone.rows()[0]["title"]
+    phone.pick(OWNER, phone.rows()[0]["id"])
+    assert len(phone.to(USMAN)) == 1
+
+
+def test_close_names():
+    from bot.order_flow import close_names
+    people = [{"id": i, "name": n} for i, n in enumerate(["Bilal Ahmed (DEMO)", "Sarab Jazz", "Hamza"])]
+    assert [c["name"] for c in close_names("Saurabh Jazz", people)] == ["Sarab Jazz"]
+    assert [c["name"] for c in close_names("Humza", people)] == ["Hamza"]
+    assert close_names("Zubair", people) == close_names("بلال", people) == []
+
+
 def test_a_name_with_a_phone_number_is_not_an_order(phone):
     phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
     phone.send(OWNER, "Hamza 03009990077")
@@ -229,7 +254,7 @@ def test_another_persons_contact_does_not_get_the_waiting_bill(phone):
     phone.send(OWNER, "Waqas")
     phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Kashif Rana"}, "phones": [{"wa_id": other}]}])
     phone.tap(OWNER, "YES:0")
-    assert phone.to(other) == [] and "1 naye" in texts(phone.meta)[0]
+    assert phone.to(other) == [] and phone.rows()[0]["title"] == "Kashif Rana"      # he is asked, not guessed
     phone.send(OWNER, "Kashif")                             # the order was still waiting
     assert len(phone.to(other)) == 1
 
