@@ -57,8 +57,8 @@ anything changed.
 | 4 | Customer | Opens the invoice PDF on phone B, taps **Confirm** | Phone B: thanks; phone A: confirmed; dashboard: the bill gets the next number | Backup video |
 | 5 | Dashboard | Refreshes: stock of the item down by 1, khata of the customer up by the total | Numbers change on the projector | Open the product and the khata by hand |
 | 6 | Customer | Sends a payment screenshot | Phone A: Paid / Not paid buttons | Record the payment as cash on the dashboard |
-| 7 | Shopkeeper | Taps **Paid**, then marks it delivered | Khata back to 0, bill paid and delivered | Do it on the dashboard. ("Delivered" from chat needs Abbas's chat commands in the bot; until then use the dashboard) |
-| 8 | Shopkeeper | Sends a **voice note** order | The same flow from a voice note | Skip; say it is in the video. (Until Sarab connects Abbas's voice_orders.py to the bot, the bot does not take voice orders: show the video) |
+| 7 | Shopkeeper | Taps **Paid**, then marks it delivered | Khata back to 0, bill paid and delivered | Phone A writes `<customer's name> ka order deliver` (or `bill <number> deliver`); or do it on the dashboard |
+| 8 | Shopkeeper | Sends a **voice note** order | The same flow from a voice note | Skip; say it is in the video. Say phone B's customer name in the voice note: in the shopkeeper's own voice note the name counts |
 | 9 | Presenter | Cost per bill and plans (finance plan), the trial numbers | | |
 
 A run passes when steps 2-7 work without the backup video, in under 8 minutes.

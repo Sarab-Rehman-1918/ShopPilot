@@ -76,7 +76,12 @@ def test_sheet_has_every_order_and_what_to_do():
     changed = [r for r in rows if r["change_text"]]
     assert changed and all("ki jagah" in r["change_text"] for r in changed)
     assert {r["payment"] for r in rows} == set(wa.PAY_TEXT.values())
-    assert len(wa.sheet_rows(wa.pick_orders(TEST_SET, voice=True), "x")) == 50
+    both = wa.sheet_rows(wa.pick_orders(TEST_SET, voice=True), "Ayesha Test")
+    assert len(both) == 50
+    voice = [r for r in both if r["how"].startswith("record")]
+    assert len(voice) == 20 and all(r["order_text"].startswith("Ayesha Test ke liye ") for r in voice), \
+        "a voice note is the shopkeeper's own words: it must name phone B, not a demo customer"
+    assert not any(r["order_text"].startswith("Ayesha Test") for r in both if r not in voice)
     assert [r["id"] for r in wa.sheet_rows(wa.pick_orders(TEST_SET, only="F02,F01"), "x")] == ["F01", "F02"]
 
 

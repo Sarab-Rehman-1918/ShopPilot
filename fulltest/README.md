@@ -84,14 +84,15 @@ bot/README.md, "Test a real order". Tell the team first, and reset the demo data
 - **check** finds every bill made since then and checks each order: the right items and quantities, the
   prices and total, confirmed with a bill number, the change, the payment; then the stock of every product and
   phone B's khata. Bills that are on no row of the sheet are listed too.
-- The default is the 30 text orders. `--voice` adds the 20 voice orders (read the order text aloud as a voice
-  note) once the bot takes voice notes. `--only F01,F02,...` for part of the set.
+- The default is the 30 text orders. `--voice` adds the 20 voice orders: phone A records a voice note to the
+  bot saying the sheet's words. They name phone B, because in the shopkeeper's own voice note the name counts
+  (only a forwarded message's name is ignored). `--only F01,F02,...` for part of the set.
 - Copy the check CSV into the Order checks tab of the test plan. Any Fail is a bug on the bug board (BUGS.md).
 
 ## What this does not test yet
 
 run_full_test.py plays the bot and the parser: it takes the right answer for each order from the test set.
-The WhatsApp part above tests the real bot and parser. Voice orders wait until the bot takes voice notes
-(Abbas's ai/voice_orders.py is in main; the bot does not call it yet, bot/README.md "Not here yet").
+The WhatsApp part above tests the real bot, parser and voice to text (the bot takes voice notes and chat
+commands since 25 Dec).
 
 If the demo catalogue changes, run `py fulltest/make_set.py` again (a test fails until you do).

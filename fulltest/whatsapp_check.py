@@ -20,9 +20,10 @@ Three steps, from the repo root (needs only Python):
          of every product and the customer's khata.
 
 Use --only F01,F02,... to send part of the set (the default is the 30 text orders; --voice adds the 20 voice
-orders once the bot takes voice notes). The customer is phone B: a teammate's contact card, shared with the
-bot (bot/README.md), so the bill really reaches a phone. A name inside a forwarded order is ignored by the
-bot, so every order goes to that one customer, whatever name the order text says.
+orders). The customer is phone B: a teammate's contact card, shared with the bot (bot/README.md), so the bill
+really reaches a phone. A name inside a FORWARDED order is ignored by the bot, so every text order goes to
+phone B, whatever name the order text says. A voice note recorded by the shopkeeper is his own words, so the
+name in it counts: the sheet says phone B's name in the voice note instead of the demo customer's.
 
 Cash is not paid over WhatsApp (the shopkeeper writes it on the dashboard), so on this sheet cash and part-cash
 orders are left unpaid (udhaar); run_full_test.py checks cash payments. It only reads, and refuses a shop that is
@@ -84,11 +85,14 @@ def sheet_rows(orders, name):
     rows = []
     for n, o in enumerate(orders, 1):
         first = o["items"][0]
+        voice = o["source"] == "whatsapp_voice"
+        said = (f"{name} ke liye " + o["order_text"].split(" ke liye ", 1)[1]
+                if voice and " ke liye " in o["order_text"] else o["order_text"])
         change = (f"{first['quantity']} ki jagah {first['quantity'] + 1} {first['model']}" if o["change"] else "")
         rows.append({
             "no": n, "id": o["id"],
-            "how": "record a voice note saying" if o["source"] == "whatsapp_voice" else "forward",
-            "order_text": o["order_text"], "type_name": name,
+            "how": "record a voice note to the bot saying" if voice else "forward",
+            "order_text": said, "type_name": "only if the bot asks: " + name if voice else name,
             "if_asked_pick": "; ".join(f"{label(i)} x {i['quantity']}" for i in o["items"]),
             "confirm": "Confirm twice" if o["confirm_twice"] else "Confirm",
             "change_text": change, "payment": PAY_TEXT[pay_of(o)],
