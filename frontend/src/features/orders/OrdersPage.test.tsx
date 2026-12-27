@@ -40,6 +40,26 @@ describe('OrdersPage', () => {
     expect(expired.getByText('Not applicable')).toBeInTheDocument();
     expect(expired.queryByText(/\(due /)).toBeNull();
   });
+  it('shows Customer and Customer Contact as separate columns with fallback when missing', async () => {
+    const noCustomerBill = { ...billsFixture.items[0], id: 100, bill_no: 100, customer: null };
+    stubFetch(() => json({ ...billsFixture, items: [...make(false).items, noCustomerBill], total: 4 }));
+    renderApp(<OrdersPage />);
+    const table = await screen.findByRole('table', { name: 'Bills' });
+    expect(within(table).getByRole('columnheader', { name: 'Customer' })).toBeInTheDocument();
+    expect(within(table).getByRole('columnheader', { name: 'Customer Contact' })).toBeInTheDocument();
+
+    const usman = await rowOf('Usman Raza (DEMO)');
+    expect(usman.getByText('+923000000102')).toBeInTheDocument();
+
+    const bilal = await rowOf('Bilal Ahmed (DEMO)');
+    expect(bilal.getByText('+923000000101')).toBeInTheDocument();
+
+    const sana = await rowOf('Sana Iqbal (DEMO)');
+    expect(sana.getByText('Not provided')).toBeInTheDocument();
+
+    const noCust = await rowOf('No customer');
+    expect(noCust.getByText('Not provided')).toBeInTheDocument();
+  });
   it('sends only documented filter parameters', async () => {
     stubFetch(() => json(make(false)));
     renderApp(<OrdersPage />);

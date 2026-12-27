@@ -115,6 +115,8 @@ export function AppShell() {
           </button>
         </div>
 
+        <p className="nav-section-label" aria-hidden="true">Workspace</p>
+
         <div className="nav-items">
           {items.map(({ to, label, Icon }) => (
             <NavLink
@@ -130,7 +132,10 @@ export function AppShell() {
         </div>
 
         <div className="nav-footer">
-          <p className="nav-footer-shop" dir="auto">{shopName}</p>
+          <div className="nav-shop-card">
+            <span className="nav-footer-label">Active shop</span>
+            <p className="nav-footer-shop" dir="auto">{shopName}</p>
+          </div>
         </div>
       </nav>
 

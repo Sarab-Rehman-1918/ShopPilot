@@ -158,6 +158,13 @@ export function OrdersPage() {
               cell: (b) => <span className="orders-customer" dir="auto">{b.customer?.name ?? 'No customer'}</span>,
             },
             {
+              key: 'contact',
+              header: 'Customer Contact',
+              cell: (b) => (b.customer?.phone
+                ? <span className="orders-contact tabular nowrap" dir="ltr">{b.customer.phone}</span>
+                : <span className="muted orders-na">Not provided</span>),
+            },
+            {
               key: 'total',
               header: 'Total',
               cell: (b) => (
