@@ -81,7 +81,7 @@ class BillPaymentIn(BaseModel):
 SCREENSHOT_ERRORS = [
     ("expired at", 409, "bill_expired", "This invoice has expired; send a new one"),
     ("must check first", 409, "lines_need_review", "Some lines must be checked by the shopkeeper first"),
-    ("monthly bill limit", 409, "bill_limit_reached", "The Free plan's monthly bill limit is reached"),
+    ("bill limit reached", 409, "bill_limit_reached", "The bill limit is reached (free trial: 20 bills, one time)"),
     ("already paid", 409, "already_paid", "This bill is already fully paid"),
     ("cannot be recorded", 409, "bill_not_confirmed", "A payment needs a confirmed bill"),
     ("cannot be confirmed", 409, "bill_not_confirmed", "A payment needs a confirmed bill"),

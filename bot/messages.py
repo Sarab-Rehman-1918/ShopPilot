@@ -251,13 +251,13 @@ REPLIES = {
         "⚠️ *{customer} ko bill nahi pohncha*\n"
         "Shayad ye number WhatsApp pe nahi.\n"
         "👉 Ye PDF khud bhej dein.",
-    # When: the shop has used 90% of this month's bills on its plan.
+    # When: the shop has used 90% of its free trial bills (20, one time).
     "PLAN_LIMIT_NEAR":
         "⚠️ *Bill khatam hone wale hain*\n"
-        "Is mahine: *{used} / {limit}*",
-    # When: the shop has used all of this month's bills on its plan.
+        "Ab tak: *{used} / {limit}*",
+    # When: the shop has used all of its free trial bills.
     "PLAN_LIMIT_REACHED":
-        "⛔ *Is mahine ke {limit} bill poore*\n"
+        "⛔ *Aap ke {limit} bill poore*\n"
         "Mazeed bill ke liye plan upgrade karein.",
     # When: the shop's WhatsApp spending reaches 80% of its monthly budget.
     "BUDGET_NEAR":

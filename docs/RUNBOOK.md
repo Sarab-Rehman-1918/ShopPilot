@@ -191,7 +191,7 @@ ShopPilot v1.0.0 - WhatsApp billing, stock and khata assistant for electronics s
 - Dashboard (Shahwaiz): ...
 - Backend and database (Ali): login, products and stock, customers and WhatsApp consent, draft bills,
   send and confirm (exactly one bill number), khata, payments (cash and screenshots), delivery, reminder links,
-  reports, weekly summary, bill cancel, stress test, delete-shop and reset-demo scripts. Migrations 0001-0004.
+  reports, weekly summary, bill cancel, stress test, delete-shop and reset-demo scripts. Migrations 0001-0005.
 
 How to restart everything: docs/RUNBOOK.md. All demo data is invented.
 ```
