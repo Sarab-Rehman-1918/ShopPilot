@@ -141,7 +141,7 @@ export function CustomersPage() {
               {
                 key: 'phone',
                 header: 'Phone',
-                cell: (c) => (c.phone ? <span className="tabular" dir="ltr">{c.phone}</span> : <span className="muted">Not provided</span>),
+                cell: (c) => (c.phone ? <span className="tabular nowrap" dir="ltr">{c.phone}</span> : <span className="muted">Not provided</span>),
               },
               {
                 key: 'balance',

@@ -14,7 +14,7 @@ describe('API mode', () => {
     expect(m.kind).toBe('live');
     expect(m.warning).toMatch(/production/);
   });
-  it('shows the live host', () => expect(resolveMode({ DEV: true, VITE_API_BASE_URL: 'https://api.example.test/api/v1' }).label).toBe('Live API: api.example.test'));
+  it('hides the technical live hostname', () => expect(resolveMode({ DEV: true, VITE_API_BASE_URL: 'https://api.example.test/api/v1' }).label).toBe('Live API'));
   it('renders a visible text label for each mode', () => {
     render(<ModeBadge mode={resolveMode({ DEV: true, VITE_ENABLE_MOCKS: 'true' })} />);
     expect(screen.getByText(/Mock data/)).toBeInTheDocument();
