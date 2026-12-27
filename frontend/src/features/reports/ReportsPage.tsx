@@ -83,12 +83,52 @@ export function ReportsPage() {
           <>
             <p className="muted reports-range-note">{PERIOD_LABEL[d.period] ?? d.period}: {range(d.from, d.to)}</p>
             <dl className="cards">
-              {([
-                ['Bills confirmed', String(d.bills_confirmed)], ['Sales total', formatRs(d.sales_total)], ['Discounts given', formatRs(d.discount_total)],
-                ['Money received', formatRs(d.money_received)], ['Unpaid (all customers)', formatRs(d.unpaid_total_all_customers)],
-                ['Payments waiting to be checked', String(d.pending_payment_checks)],
-                ['Stock alerts', `Low ${d.stock_alerts.low}, out ${d.stock_alerts.out}, not counted yet ${d.stock_alerts.unknown}`],
-              ] as const).map(([k, v]) => <div className="card" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              <div className="card card-featured">
+                <dt>Sales total</dt>
+                <dd>{formatRs(d.sales_total)}</dd>
+              </div>
+              <div className="card">
+                <dt>Bills confirmed</dt>
+                <dd>{String(d.bills_confirmed)}</dd>
+              </div>
+              <div className="card">
+                <dt>Money received</dt>
+                <dd>{formatRs(d.money_received)}</dd>
+              </div>
+              <div className="card">
+                <dt>Discounts given</dt>
+                <dd>{formatRs(d.discount_total)}</dd>
+              </div>
+              <div className={`card${d.unpaid_total_all_customers > 0 ? ' card-attention' : ''}`}>
+                <dt>Unpaid (all customers)</dt>
+                <dd>{formatRs(d.unpaid_total_all_customers)}</dd>
+              </div>
+              <div className={`card${d.pending_payment_checks > 0 ? ' card-attention' : ''}`}>
+                <dt>Payments waiting to be checked</dt>
+                <dd>{String(d.pending_payment_checks)}</dd>
+              </div>
+              <div className="card card-stock-alerts">
+                <dt>Stock alerts</dt>
+                <dd>
+                  <div className="stock-alerts-list">
+                    <span className={`stock-indicator low${d.stock_alerts.low === 0 ? ' is-zero' : ''}`}>
+                      <span className="stock-indicator-dot" aria-hidden="true" />
+                      <span className="stock-indicator-label">Low stock</span>
+                      <strong className="stock-indicator-count tabular">{d.stock_alerts.low}</strong>
+                    </span>
+                    <span className={`stock-indicator out${d.stock_alerts.out === 0 ? ' is-zero' : ''}`}>
+                      <span className="stock-indicator-dot" aria-hidden="true" />
+                      <span className="stock-indicator-label">Out of stock</span>
+                      <strong className="stock-indicator-count tabular">{d.stock_alerts.out}</strong>
+                    </span>
+                    <span className={`stock-indicator unknown${d.stock_alerts.unknown === 0 ? ' is-zero' : ''}`}>
+                      <span className="stock-indicator-dot" aria-hidden="true" />
+                      <span className="stock-indicator-label">Not counted</span>
+                      <strong className="stock-indicator-count tabular">{d.stock_alerts.unknown}</strong>
+                    </span>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </>
         )} />

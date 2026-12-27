@@ -31,7 +31,13 @@ describe('ReportsPage', () => {
     expect(screen.getByText(/^Today:/)).toBeInTheDocument();
     expect(card('Money received').getByText(formatRs(summary.money_received))).toBeInTheDocument();
     expect(card('Bills confirmed').getByText(String(summary.bills_confirmed))).toBeInTheDocument();
-    expect(card('Stock alerts').getByText('Low 2, out 2, not counted yet 1')).toBeInTheDocument();
+    const stockAlerts = card('Stock alerts');
+    const lowStock = stockAlerts.getByText('Low stock').closest('.stock-indicator') as HTMLElement;
+    const outStock = stockAlerts.getByText('Out of stock').closest('.stock-indicator') as HTMLElement;
+    const notCounted = stockAlerts.getByText('Not counted').closest('.stock-indicator') as HTMLElement;
+    expect(within(lowStock).getByText(String(summary.stock_alerts.low))).toBeInTheDocument();
+    expect(within(outStock).getByText(String(summary.stock_alerts.out))).toBeInTheDocument();
+    expect(within(notCounted).getByText(String(summary.stock_alerts.unknown))).toBeInTheDocument();
     expect(calls().find((u) => u.pathname.endsWith('/summary'))!.searchParams.get('period')).toBe('today');
   });
   it('requests the chosen period from the summary endpoint', async () => {
