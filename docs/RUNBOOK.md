@@ -25,7 +25,7 @@ The newest commit on `main` is shown on the GitHub repo page, next to the latest
 |---|---|---|---|
 | Code | GitHub, branch `main` | Sarab (repo owner) | Pull requests, merged by Sarab |
 | Server (bot + backend + PDF in one app) | Azure Web App (Linux container) | Hannan | `.github/workflows/test-and-deploy.yml`: on every push to `main`: tests, Docker image `ghcr.io/sarab-rehman-1918/shoppilot:<commit>`, deploy, then waits until `/health` shows that commit |
-| Database | Azure PostgreSQL 16 (with `PG_TRGM` allowed) | Hannan (server), Ali (tables) | Tables come from **migrations**, run by hand (case E). A deploy does **not** change the database |
+| Database | Azure PostgreSQL 16 (with `PG_TRGM` allowed) | Hannan (server), Ali (tables) | Tables come from **migrations**. Both servers run them by themselves when a new version starts (`MIGRATE_ON_START=1`, case E). Going back to an older version does **not** undo them |
 | WhatsApp | Meta app, webhook `<server>/bot/webhook` | Sarab | Settings in Meta + App Settings |
 | Timers | `.github/workflows/backend-jobs.yml` | Ali | Every 15 min `expire-bills`, Sunday 8 pm `weekly-summary`, by hand `reset-demo` |
 | Tests | `test-and-deploy.yml` (Tests) and `backend-tests.yml` (backend with PostgreSQL) | Hannan, Ali | Every push and pull request |
@@ -65,13 +65,14 @@ Make a long random text with: `python -c "import secrets; print(secrets.token_ur
 2. Still nothing: web app → **Log stream**. The last lines say why the container stops (often a missing App Setting or a library).
 3. It broke after the last push: GitHub → **Actions** → **Test and deploy** → open the **last green run before it** → **Re-run all jobs**.
    That puts that older, working version back. Then fix the bug in a new pull request.
+   This puts back only the **code**: a database update from the newer version stays (case E).
 
 ### B. `/health` says a part is `off, missing ...`
 Add the named App Setting (section 2), click **Apply**, wait 1–2 minutes. `/health` names exactly what is missing.
 
 ### C. `/api/v1/health` says `"database": "unreachable"`
 1. Azure portal → the PostgreSQL server → **Overview**. If it says **Stopped**, click **Start** and wait.
-2. **Networking**: the web app must be allowed (*Allow public access from any Azure service*). Your laptop needs **its own IP** added only when you run commands from it (case E).
+2. **Networking**: the web app must be allowed (*Allow public access from any Azure service*). Your laptop needs **its own IP** added only when you run commands from it (case D).
 3. Password changed? Update `DATABASE_URL` (App Setting) to match.
 
 ### D. A new, empty database (or the test database must start again)
@@ -88,15 +89,23 @@ On your laptop, in the repo:
    ```
 4. Put `DATABASE_URL` back to your local database afterwards, so you never test on the online one by mistake.
 
-### E. A merged pull request has a new migration (e.g. `0004_...`)
-A deploy does **not** run migrations. After it is merged and deployed (Ali):
-```
-cd backend
-python -m alembic current          (shows where the online database is, e.g. 0003)
-python -m alembic upgrade head     (brings it to the newest, e.g. 0004 (head))
-python -m alembic current          (must now say "(head)")
-```
-Do this with `DATABASE_URL` pointing to the online database (case D, steps 1–2).
+### E. A merged pull request has a new migration (e.g. `0005_...`)
+Nothing to do by hand. Both web apps have the App Setting `MIGRATE_ON_START=1`, so when a new version starts,
+`server/start.sh` first runs `alembic upgrade head`:
+- **Test server:** as soon as the pull request is merged and deployed.
+- **Production server:** at the next release tag (`server/PRODUCTION.md`).
+
+To check that it ran: web app → **Log stream** (or download the logs) shows
+`MIGRATE_ON_START=1: updating the database tables` and then `Running upgrade 0004 -> 0005`.
+If the migration fails, the server does not start, the deploy run turns red, and the Log stream says why.
+Fix it in a new pull request.
+
+**Going back to an older version does not undo a database update.** Re-running an older deploy (case A step 3)
+or an older release tag changes only the code; the tables stay as the newest migration left them. So migrations
+must only **add** things, so that older code still works with them. To really undo one, write a new migration.
+
+A web app without `MIGRATE_ON_START=1` (for example a new one): set it, or run `python -m alembic upgrade head`
+in `backend` by hand with `DATABASE_URL` pointing to the online database (case D, steps 1–2).
 
 ### F. The bot does not answer on WhatsApp
 1. `/health`: is `"bot"` on? If not: case B.
@@ -164,7 +173,7 @@ A **tag** is a fixed name for one exact commit, so everyone can always find "the
 - every pull request for the demo is merged into `main`;
 - on `main`, **Tests** and **Backend tests with PostgreSQL 16** are green, and the deploy is green;
 - `/health` shows the newest commit of `main`;
-- the online database is at the newest migration (case E: `alembic current` says `(head)`);
+- the online database is at the newest migration (case E: with `MIGRATE_ON_START=1`, a green deploy means it is);
 - the demo was reset and checked (section 4).
 
 **Then:**
