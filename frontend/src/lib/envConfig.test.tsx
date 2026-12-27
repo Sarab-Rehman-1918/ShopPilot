@@ -8,7 +8,6 @@ import pkg from '../../package.json';
 import { resolveApiBase, resolveMode } from './mode';
 
 const CONFIRMED = 'https://shoppilot-bdh2dxd8d0h6enft.uaenorth-01.azurewebsites.net/api/v1';
-const HOST = 'shoppilot-bdh2dxd8d0h6enft.uaenorth-01.azurewebsites.net';
 const parseEnv = (t: string): Record<string, string> =>
   Object.fromEntries(t.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith('#')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
 const modeFor = (text: string, DEV = true) => resolveMode({ DEV, ...parseEnv(text) } as Parameters<typeof resolveMode>[0]);
@@ -50,11 +49,11 @@ describe('scripts and Git rules', () => {
 });
 
 describe('mode selection from the env files', () => {
-  it('.env.live gives live mode against the test server with a warning notice', () => {
+  it('.env.live gives live mode against the test server with a demo environment indicator', () => {
     const m = modeFor(liveExample);
     expect(m.kind).toBe('live');
-    expect(m.label).toBe(`Live API: ${HOST}`);
-    expect(m.notice).toBe('Shared test server with demo data, not production.');
+    expect(m.label).toBe('Live API');
+    expect(m.notice).toBe('ShopPilot Demo Environment');
   });
   it('.env.mock gives mock mode with no test-server notice', () => {
     const m = modeFor(mockEnv);
@@ -83,14 +82,16 @@ describe('API base rule', () => {
 });
 
 describe('ModeBadge warning', () => {
-  it('shows the shared-test-server warning as visible text in live test mode', () => {
+  it('shows the demo environment indicator without exposing the technical hostname', () => {
     render(<ModeBadge mode={modeFor(liveExample)} />);
-    expect(screen.getByText(`Live API: ${HOST}`)).toBeInTheDocument();
-    expect(screen.getByText('Shared test server with demo data, not production.')).toBeVisible();
+    const badge = screen.getByText('ShopPilot Demo Environment');
+    expect(badge).toBeVisible();
+    expect(badge).toHaveAttribute('title', 'Connected to the shared test server with demo data, not production.');
+    expect(screen.queryByText(/azurewebsites\.net/)).toBeNull();
   });
   it('does not show it in mock mode', () => {
     render(<ModeBadge mode={modeFor(mockEnv)} />);
     expect(screen.getByText(/Mock data/)).toBeInTheDocument();
-    expect(screen.queryByText(/not production/)).toBeNull();
+    expect(screen.queryByText(/Demo Environment/)).toBeNull();
   });
 });

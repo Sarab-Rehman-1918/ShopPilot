@@ -121,6 +121,7 @@ a:hover { color: var(--primary-hover); }
 
 .muted { color: var(--muted); }
 .num, .tabular { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
 
 /* Keyboard focus ring */
 :focus-visible {
@@ -644,9 +645,9 @@ a:hover { color: var(--primary-hover); }
   border-color: var(--ok-border);
 }
 .mode.test {
-  color: var(--bad);
-  background: var(--bad-bg);
-  border-color: var(--bad-border);
+  color: var(--info);
+  background: var(--info-bg);
+  border-color: var(--info-border);
 }
 
 /* Buttons & Links */

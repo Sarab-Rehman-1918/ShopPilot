@@ -13,11 +13,14 @@ export function resolveMode(env: Env): ApiMode {
   const wanted = env.VITE_ENABLE_MOCKS === 'true';
   if (wanted && env.DEV) return { kind: 'mock', label: 'Mock data (sample files, no server)' };
   const base = resolveApiBase(env.VITE_API_BASE_URL);
-  let where = base;
-  try { where = base.startsWith('http') ? new URL(base).host : `this site (${base})`; } catch { /* keep raw value */ }
-  return { kind: 'live', label: `Live API: ${where}`, warning: wanted ? 'Mock mode was requested but mocks are disabled in production builds.' : undefined,
-    // Set only by .env.live: tells the user this is the shared test server, never production.
-    notice: env.VITE_API_ENVIRONMENT === 'test' ? 'Shared test server with demo data, not production.' : undefined };
+  const label = base.startsWith('http') ? 'Live API' : `Live API: this site (${base})`;
+  return {
+    kind: 'live',
+    label,
+    warning: wanted ? 'Mock mode was requested but mocks are disabled in production builds.' : undefined,
+    // Set only by .env.live / TEST build: transparent, exhibition-friendly demo indicator.
+    notice: env.VITE_API_ENVIRONMENT === 'test' ? 'ShopPilot Demo Environment' : undefined,
+  };
 }
 
 export const apiMode = (): ApiMode => resolveMode(import.meta.env);
