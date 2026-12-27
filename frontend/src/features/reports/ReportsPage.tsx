@@ -4,6 +4,7 @@ import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import type { TopProducts, UnpaidReport } from '../../api/schemas';
 import { getReportSummary, getSalesByDay, getTopProducts, getUnpaidReport, type ReportPeriod } from '../../api/services';
 import { DataTable } from '../../components/DataTable';
+import { RefreshButton } from '../../components/RefreshButton';
 import { EmptyState, ErrorState, LoadingState } from '../../components/States';
 import { describeError } from '../../lib/errors';
 import { formatDay, formatRs } from '../../lib/format';
@@ -52,6 +53,19 @@ export function ReportsPage() {
         <div>
           <h1>Reports</h1>
           <p className="page-subtitle">Track sales totals, daily trends, top products, and unpaid customer balances.</p>
+        </div>
+        <div className="actions">
+          <RefreshButton
+            isFetching={summary.isFetching || days.isFetching || top.isFetching || unpaid.isFetching}
+            isPending={summary.isPending && days.isPending && top.isPending && unpaid.isPending}
+            onClick={() => {
+              void summary.refetch();
+              void days.refetch();
+              void top.refetch();
+              void unpaid.refetch();
+            }}
+            label="Refresh reports"
+          />
         </div>
       </div>
 

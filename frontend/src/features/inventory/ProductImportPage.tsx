@@ -63,7 +63,14 @@ export function ProductImportPage() {
     try {
       const res = await importProducts(file, dryRun);
       setResult(res);
-      if (!dryRun) await qc.invalidateQueries({ queryKey: ['products'] });
+      if (!dryRun) {
+        await Promise.all([
+          qc.invalidateQueries({ queryKey: ['products'] }),
+          qc.invalidateQueries({ queryKey: ['product'] }),
+          qc.invalidateQueries({ queryKey: ['brands'] }),
+          qc.invalidateQueries({ queryKey: ['reports'] }),
+        ]);
+      }
     } catch (err) {
       setServerErr(describeError(err, dryRun ? 'check the CSV file' : 'import the CSV file'));
     } finally {
@@ -158,9 +165,11 @@ export function ProductImportPage() {
       {result && (
         <div className="card" role="status">
           <h2>{result.dry_run ? 'Check result' : 'Import result'}</h2>
-          <p>
-            <strong>{result.rows_ok}</strong> rows OK, <strong>{result.rows_with_errors}</strong> with errors (out of {result.rows_total} total).
-          </p>
+          <div className="import-stats">
+            <span className="badge ok tabular">{result.rows_ok} rows OK</span>
+            <span className={`badge tabular ${result.rows_with_errors > 0 ? 'bad' : 'plain'}`}>{result.rows_with_errors} with errors</span>
+            <span className="badge plain tabular">{result.rows_total} total</span>
+          </div>
           {result.errors.length > 0 && (
             <div className="tablewrap">
               <table className="simple">

@@ -6,6 +6,7 @@ import { deliverBill, fetchBillPdf, listBills } from '../../api/services';
 import { DataTable } from '../../components/DataTable';
 import { CheckIcon, FileTextIcon, SearchIcon } from '../../components/Icons';
 import { Pager } from '../../components/Pager';
+import { RefreshButton } from '../../components/RefreshButton';
 import { EmptyState, ErrorState, LoadingState } from '../../components/States';
 import { formatDate, formatRs } from '../../lib/format';
 
@@ -36,6 +37,8 @@ export function OrdersPage() {
       delivered: applied.delivered === '' ? undefined : applied.delivered === 'true',
       from: applied.from || undefined, to: applied.to || undefined, page,
     }),
+    refetchInterval: 30_000,
+    refetchIntervalInBackground: false,
   });
   const filtered = Object.values(applied).some(Boolean);
   const set = (k: keyof typeof blank) => (e: { target: { value: string } }) => setDraft({ ...draft, [k]: e.target.value });
@@ -72,6 +75,9 @@ export function OrdersPage() {
           <h1>Orders</h1>
           <p className="page-subtitle">Track bills, payment status, deliveries, and downloadable PDFs.</p>
         </div>
+        <div className="actions">
+          <RefreshButton isFetching={q.isFetching} isPending={q.isPending} onClick={() => void q.refetch()} label="Refresh orders" />
+        </div>
       </div>
 
       <form className="filters orders-filters" onSubmit={apply} role="search">
@@ -79,7 +85,7 @@ export function OrdersPage() {
           <label htmlFor="o-search">Search bill number or customer</label>
           <div className="input-icon-wrap">
             <SearchIcon size={16} className="input-icon" />
-            <input id="o-search" placeholder="e.g. bill #12 or customer name" value={draft.search} onChange={set('search')} />
+            <input id="o-search" placeholder="e.g. #12 or customer" value={draft.search} onChange={set('search')} />
           </div>
         </div>
         <div className="filter-field">

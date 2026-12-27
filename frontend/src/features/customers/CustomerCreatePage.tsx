@@ -69,7 +69,7 @@ export function CustomerCreatePage() {
           <p className="page-subtitle">Add a customer and optionally record explicit WhatsApp billing consent.</p>
         </div>
       </div>
-      <form className="form" onSubmit={(e) => void onSubmit(e)} noValidate>
+      <form className="form card form-card" onSubmit={(e) => void onSubmit(e)} noValidate>
         <Field id="cust-name" label="Name *" value={name} error={fieldErrors.name} onChange={(e) => setName(e.target.value)} />
 
         <div className="field">

@@ -41,16 +41,12 @@ export function LoginPage() {
     <main className="auth-page">
       <div className="auth-card">
         <div className="auth-brand">
-          <BrandMark size={34} />
-          <div>
-            <p className="auth-brand-name">ShopPilot</p>
-            <p className="auth-brand-sub">Shop dashboard</p>
-          </div>
+          <BrandMark size={76} alt="ShopPilot" className="auth-logo" />
         </div>
 
         <div className="auth-head">
           <h1>Sign in</h1>
-          <p className="auth-subtitle">Access your bills, inventory, khata, and sales reports.</p>
+          <p className="auth-subtitle">Manage your bills, inventory, khata, and sales reports.</p>
         </div>
 
         <form className="auth-form" onSubmit={onSubmit} noValidate>
