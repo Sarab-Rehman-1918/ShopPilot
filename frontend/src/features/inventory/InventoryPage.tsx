@@ -7,6 +7,7 @@ import type { Product } from '../../api/schemas';
 import { DataTable } from '../../components/DataTable';
 import { CheckIcon, SearchIcon } from '../../components/Icons';
 import { Pager } from '../../components/Pager';
+import { RefreshButton } from '../../components/RefreshButton';
 import { EmptyState, ErrorState, LoadingState } from '../../components/States';
 import { formatRs, stockLabel } from '../../lib/format';
 
@@ -46,6 +47,7 @@ export function InventoryPage() {
           <p className="page-subtitle">Manage products, prices, and stock status.</p>
         </div>
         <div className="actions">
+          <RefreshButton isFetching={q.isFetching} isPending={q.isPending} onClick={() => void q.refetch()} label="Refresh products" />
           <Link className="btn" to="/inventory/new">Add product</Link>
           <Link className="btn sec" to="/inventory/import">Import CSV</Link>
         </div>

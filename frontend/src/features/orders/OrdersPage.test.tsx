@@ -170,4 +170,27 @@ describe('OrdersPage', () => {
     expect(await screen.findByText('Usman Raza (DEMO)')).toBeInTheDocument();
     expect(screen.getByLabelText('Bill status')).toHaveValue('');
   });
+  it('refreshes orders manually and picks up newly arrived bills', async () => {
+    let calls = 0;
+    stubFetch(() => {
+      calls += 1;
+      const base = make(false);
+      if (calls === 1) return json(base);
+      return json({
+        ...base,
+        total: base.total + 1,
+        items: [
+          ...base.items,
+          { ...base.items[0], id: 99, bill_no: 99, customer: { id: 99, name: 'New WhatsApp Buyer', phone: '+923000000999' } },
+        ],
+      });
+    });
+    renderApp(<OrdersPage />);
+    expect(await screen.findByText('Usman Raza (DEMO)')).toBeInTheDocument();
+    expect(screen.queryByText('New WhatsApp Buyer')).toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Refresh orders' }));
+    expect(await screen.findByText('New WhatsApp Buyer')).toBeInTheDocument();
+    expect(calls).toBe(2);
+  });
 });

@@ -6,6 +6,7 @@ import { listCustomers } from '../../api/services';
 import { DataTable } from '../../components/DataTable';
 import { CheckIcon, SearchIcon } from '../../components/Icons';
 import { Pager } from '../../components/Pager';
+import { RefreshButton } from '../../components/RefreshButton';
 import { EmptyState, ErrorState, LoadingState } from '../../components/States';
 import { describeError } from '../../lib/errors';
 import { formatRs } from '../../lib/format';
@@ -49,6 +50,7 @@ export function CustomersPage() {
           <p className="page-subtitle">Manage customers, balances, Khata ledgers, and WhatsApp reminders.</p>
         </div>
         <div className="actions">
+          <RefreshButton isFetching={q.isFetching} isPending={q.isPending} onClick={() => void q.refetch()} label="Refresh customers" />
           <Link className="btn" to="/customers/new">Add customer</Link>
           <Link className="btn sec" to="/customers/import">Import CSV / vCard</Link>
         </div>

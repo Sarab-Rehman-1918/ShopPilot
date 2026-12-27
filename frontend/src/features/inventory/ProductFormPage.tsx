@@ -133,8 +133,11 @@ export function ProductFormPage() {
           low_stock_threshold: threshold,
           aliases,
         });
-        await qc.invalidateQueries({ queryKey: ['products'] });
-        await qc.invalidateQueries({ queryKey: ['product', productId] });
+        await Promise.all([
+          qc.invalidateQueries({ queryKey: ['products'] }),
+          qc.invalidateQueries({ queryKey: ['product', productId] }),
+          qc.invalidateQueries({ queryKey: ['reports'] }),
+        ]);
         navigate('/inventory', { state: { note: 'Product updated.' } });
       } else {
         const cleanSpecs: Record<string, string | number | boolean> = {};
@@ -155,7 +158,10 @@ export function ProductFormPage() {
           track_serial: trackSerial,
           aliases: aliases.length ? aliases : undefined,
         });
-        await qc.invalidateQueries({ queryKey: ['products'] });
+        await Promise.all([
+          qc.invalidateQueries({ queryKey: ['products'] }),
+          qc.invalidateQueries({ queryKey: ['reports'] }),
+        ]);
         navigate('/inventory', { state: { note: `${created.display_name} added.` } });
       }
     } catch (err) {
@@ -211,7 +217,7 @@ export function ProductFormPage() {
         </div>
       )}
 
-      <form className="form" onSubmit={(e) => void onSubmit(e)} noValidate>
+      <form className="form card form-card" onSubmit={(e) => void onSubmit(e)} noValidate>
         {!isEdit && (
           <>
             <div className="field">

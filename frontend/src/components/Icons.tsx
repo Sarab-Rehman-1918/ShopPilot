@@ -1,6 +1,8 @@
-import type { SVGProps } from 'react';
+import type { ImgHTMLAttributes, SVGProps } from 'react';
+import shopPilotLogo from '../assets/shoppilot-logo.png';
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
+type BrandMarkProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'width' | 'height'> & { size?: number };
 
 const base = (size: number, props: SVGProps<SVGSVGElement>) => ({
   width: size,
@@ -16,19 +18,36 @@ const base = (size: number, props: SVGProps<SVGSVGElement>) => ({
   ...props,
 });
 
-export function BrandMark({ size = 24, ...props }: IconProps) {
+// Official ShopPilot logo asset (2000x2000 transparent RGBA PNG, preserved unmodified).
+export function BrandMark({ size = 32, className = '', alt = '', ...props }: BrandMarkProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false" {...props}>
-      <rect width="32" height="32" rx="8" fill="#3730a3" />
-      <path
-        d="M9 11.5C9 10.12 10.12 9 11.5 9h9c1.38 0 2.5 1.12 2.5 2.5v1.2c0 1.38-1.12 2.5-2.5 2.5h-9c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5h9c1.38 0 2.5 1.12 2.5 2.5v1.3c0 1.38-1.12 2.5-2.5 2.5h-9C10.12 24.5 9 23.38 9 22"
-        stroke="#ffffff"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-    </svg>
+    <img
+      src={shopPilotLogo}
+      alt={alt}
+      width={size}
+      height={size}
+      className={`brand-logo ${className}`.trim()}
+      aria-hidden={alt === '' ? true : undefined}
+      decoding="async"
+      {...props}
+    />
   );
 }
+
+export const MenuIcon = ({ size = 20, ...p }: IconProps) => (
+  <svg {...base(size, p)}>
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <line x1="3" y1="12" x2="21" y2="12" />
+    <line x1="3" y1="18" x2="21" y2="18" />
+  </svg>
+);
+
+export const CloseIcon = ({ size = 20, ...p }: IconProps) => (
+  <svg {...base(size, p)}>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
 
 export const OrdersIcon = ({ size = 18, ...p }: IconProps) => (
   <svg {...base(size, p)}>
@@ -131,5 +150,14 @@ export const SearchIcon = ({ size = 16, ...p }: IconProps) => (
   <svg {...base(size, p)}>
     <circle cx="11" cy="11" r="8" />
     <line x1="21" y1="21" x2="16.65" y2="16.65" />
+  </svg>
+);
+
+export const RefreshIcon = ({ size = 16, ...p }: IconProps) => (
+  <svg {...base(size, p)}>
+    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+    <path d="M3 3v5h5" />
+    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+    <path d="M16 16h5v5" />
   </svg>
 );

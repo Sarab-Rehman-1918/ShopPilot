@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { KhataEntry, ReminderLinkResponse } from '../../api/schemas';
 import { getCustomer, getCustomerKhata, getCustomerReminderLink } from '../../api/services';
 import { DataTable } from '../../components/DataTable';
+import { RefreshButton } from '../../components/RefreshButton';
 import { EmptyState, ErrorState, LoadingState } from '../../components/States';
 import { isSafeWhatsAppUrl } from '../../lib/csv';
 import { describeError } from '../../lib/errors';
@@ -141,8 +142,18 @@ export function CustomerDetailPage() {
       <div role="status">{flashNote && <p className="okmsg">{flashNote}</p>}</div>
 
       <div className="pagehead">
-        <h1 dir="auto">{c.name}</h1>
-        <span className="badge plain">{c.customer_type === 'shop' ? 'Shop' : 'Regular'}</span>
+        <div className="customer-title-row">
+          <h1 dir="auto">{c.name}</h1>
+          <span className="badge plain">{c.customer_type === 'shop' ? 'Shop' : 'Regular'}</span>
+        </div>
+        <div className="actions">
+          <RefreshButton
+            isFetching={cust.isFetching || khata.isFetching}
+            isPending={cust.isPending}
+            onClick={() => { void cust.refetch(); void khata.refetch(); }}
+            label="Refresh customer and khata"
+          />
+        </div>
       </div>
 
       <div className="card">
@@ -167,9 +178,9 @@ export function CustomerDetailPage() {
         </dl>
       </div>
 
-      <div className="card">
+      <div className={`card reminder-card${!reminderDisabledReason ? ' is-ready' : ''}`}>
         <h2>WhatsApp payment reminder</h2>
-        <div className="actions">
+        <div className="actions reminder-actions">
           <button
             type="button"
             className="btn"
