@@ -144,7 +144,8 @@ async def confirm(chat, bill: dict) -> None:
         done = confirm_bill(bill["id"], user=shop.who.user, conn=conn)
         limit, used = conn.execute(text("""
             SELECT s.monthly_bill_limit, (SELECT count(*) FROM bills b WHERE b.shop_id = s.id AND b.bill_no IS NOT NULL
-                AND b.confirmed_at >= date_trunc('month', now() AT TIME ZONE 'Asia/Karachi') AT TIME ZONE 'Asia/Karachi')
+                AND (s.plan = 'free' OR        -- the free trial counts all its bills, not only this month's
+                     b.confirmed_at >= date_trunc('month', now() AT TIME ZONE 'Asia/Karachi') AT TIME ZONE 'Asia/Karachi'))
             FROM shops s WHERE s.id = :s"""), {"s": bill["shop_id"]}).one()
         total = conn.execute(text("SELECT total FROM bills WHERE id = :b"), {"b": bill["id"]}).scalar_one()
         recent = conn.execute(text("""SELECT 1 FROM message_log WHERE counterpart_phone = :p AND direction = 'in'
@@ -154,7 +155,7 @@ async def confirm(chat, bill: dict) -> None:
     try:
         done, limit, used, total, recent, warnings = await chat.db(work)
     except AppError as e:
-        if e.code == "bill_limit_reached":                  # the Free plan's bills are used up
+        if e.code == "bill_limit_reached":                  # the free trial's bills are used up
             await chat.say("CONFIRM_LATER", shop=bill["shop"])
             limit = await chat.db(lambda c: c.execute(text("SELECT monthly_bill_limit FROM shops WHERE id = :s"),
                                                       {"s": bill["shop_id"]}).scalar())

@@ -199,7 +199,7 @@ CONFIRM_ERRORS = [
     (r"is (cancelled|expired); it cannot be confirmed", "bill_not_confirmable", "This bill can no longer be confirmed"),
     (r"must check first", "lines_need_review", "Some lines are unknown items or have price 0; pick the products first"),
     (r"has no lines", "lines_need_review", "The bill has no lines"),
-    (r"monthly bill limit", "bill_limit_reached", "The Free plan's monthly bill limit is reached"),
+    (r"bill limit reached", "bill_limit_reached", "The bill limit is reached (free trial: 20 bills, one time)"),
 ]
 
 

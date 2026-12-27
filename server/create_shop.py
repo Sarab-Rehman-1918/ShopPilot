@@ -68,7 +68,7 @@ def create_shop(conn, *, name, city, owner_name, owner_phone, plan, password, sh
     shop_id = conn.execute(
         """INSERT INTO shops (name, city, phone, plan, monthly_bill_limit, whatsapp_pin_hash, is_demo)
            VALUES (%s, %s, %s, %s, %s, %s, false) RETURNING id""",
-        (name, city, shop_phone, plan, 100 if plan == "free" else None,
+        (name, city, shop_phone, plan, 20 if plan == "free" else None,
          hash_secret(pin) if pin else None)).fetchone()[0]
     user_id = conn.execute(
         "INSERT INTO users (shop_id, name, phone, password_hash, role) VALUES (%s, %s, %s, %s, 'owner') RETURNING id",
@@ -84,7 +84,7 @@ def main(argv=None):
     ap.add_argument("--owner-name", required=True)
     ap.add_argument("--owner-phone", required=True, help="the owner's WhatsApp number: also the login")
     ap.add_argument("--plan", choices=["free", "retail", "wholesale"], default="free",
-                    help="free = 100 bills a month; retail and wholesale = no limit")
+                    help="free = trial, 20 bills one time; retail (50 bills) and wholesale (130 bills) = never stopped, extra bills are charged")
     ap.add_argument("--pin", action="store_true", help="also ask for the shop PIN for the shared WhatsApp number")
     ap.add_argument("--confirm", action="store_true", help="really make it (without this: dry run)")
     ap.add_argument("--allow-test-database", action="store_true", help=argparse.SUPPRESS)
@@ -105,7 +105,7 @@ def main(argv=None):
 
     print(f"Database:  {db_name}")
     print(f"Shop:      {name} ({args.city}), plan {args.plan}"
-          f"{', 100 bills a month' if args.plan == 'free' else ', no bill limit'}")
+          f"{', free trial of 20 bills' if args.plan == 'free' else ', no bill limit'}")
     print(f"Owner:     {args.owner_name.strip()}, login {owner_phone}")
     if not args.confirm:
         with psycopg.connect(plain_url(url)) as conn:

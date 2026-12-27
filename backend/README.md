@@ -13,7 +13,7 @@ The ShopPilot backend API. It covers my Week 2 to 6 WBS tasks:
 | **Bill cancel** (W5) | Cancelling a bill puts stock and khata back exactly as they were, in one transaction |
 | **Backend fixes** (W5) | Stress test, delete-shop script, all backend tests run on GitHub with a real database, bug-fixing routine (`BUG_FIXING.md`) |
 | **Demo and release** (W6) | `python -m app.reset_demo`: one command resets a clean demo shop; restart guide `docs/RUNBOOK.md` (with the steps to tag `v1.0.0`) |
-| **Payments and jobs** (W4) | Cash and screenshot payments (Paid / Not paid), khata payments, delivered, reminder links, weekly WhatsApp summary, invoice expiry timer, 100-bill Free limit |
+| **Payments and jobs** (W4) | Cash and screenshot payments (Paid / Not paid), khata payments, delivered, reminder links, weekly WhatsApp summary, invoice expiry timer, 20-bill free trial |
 
 It follows the API list (version 0.4.0, `docs/api/`) and the database design (version 1.3, `docs/database/`).
 Every answer has the same fields as the sample files in `docs/api/samples/`.
@@ -57,8 +57,9 @@ backend/
   db/sql/                 0001 = all tables and rules, 0002 = categories and WhatsApp prices,
                           0003 = Abbas's 10 small-electronics categories (charger, data cable, wire ...)
                           0004 = W5: only the delete-shop script may delete ONE shop's history rows
+                          0005 = new prices: the Free plan is a trial of 20 bills, one time
   db/demo/                demo data (invented) and the demo catalogue CSVs
-  tests/                  127 automatic tests (122 need PostgreSQL; 5 run anywhere)
+  tests/                  134 automatic tests (129 need PostgreSQL; 5 run anywhere)
   BUG_FIXING.md           W5: how a backend bug is fixed within 24 hours
   .env.example            copy to .env in the REPO ROOT and fill in (never commit .env)
 ```
@@ -163,7 +164,7 @@ python -m app.seed_demo
 cd ..
 ```
 
-You should see `Running upgrade` for 0001, 0002, 0003 and 0004, then the demo logins (for example bills, also run `python -m app.demo_bills`):
+You should see `Running upgrade` for 0001, 0002, 0003, 0004 and 0005, then the demo logins (for example bills, also run `python -m app.demo_bills`):
 ABC Traders `+923000000001`, XYZ Electronics `+923000000002`, password `demo-password`.
 
 **Step 5. Start the whole ShopPilot server** (from the repo root):
@@ -276,7 +277,7 @@ confirmed, one sent and one draft bill in ABC Traders (DEMO). The automatic test
 **Reports** count a sale on the day the bill was **confirmed** (cancelled bills are not sales) and money on the day the
 payment was **confirmed**, in Pakistan time. "week" = the last 7 days up to today.
 
-**100-bill Free limit:** the database counts confirmed bills this month (Pakistan time). Bill 101 is refused with
+**Free trial, 20 bills one time:** for plan `free` the database counts ALL the shop's confirmed bills. Bill 21 is refused with
 `bill_limit_reached`, both on Confirm and on a screenshot-Confirm.
 
 **Timer (GitHub Actions):** `.github/workflows/backend-jobs.yml` calls the test server every 15 minutes
