@@ -13,7 +13,7 @@ It runs the **same Docker image** as the test server, but:
 |---|---|---|
 | Gets a new version | on every push to `main` | only when someone pushes a **release tag** (`v0.5.0`) |
 | Database | `shoppilot` (demo shops only, made by Ali) | `shoppilot_prod` (real shops) with its own login |
-| Database tables updated | by hand (docs/RUNBOOK.md case E) | by itself on start (`MIGRATE_ON_START=1`) |
+| Database tables updated | by itself on start (`MIGRATE_ON_START=1`), so at every merge to `main` | by itself on start (`MIGRATE_ON_START=1`), so at every release tag |
 | Backups | Azure's automatic ones | Azure's automatic ones **and** a nightly copy in separate storage |
 | `/health` | `version` | `version` and `release` |
 
