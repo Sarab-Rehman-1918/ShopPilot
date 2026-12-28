@@ -255,7 +255,7 @@ REPLIES = {
     # When: the order asks for more than the counted stock. The bill is still made.
     "STOCK_SHORT_WARNING":
         "⚠️ *Stock kam hai:* {item}\n"
-        "Order {ordered}, stock sirf {qty}. Bill phir bhi ban raha hai.",
+        "Order {ordered}, stock mein {qty}. Bill phir bhi ban raha hai.",
     # When: the voice note could not be turned into text.
     "VOICE_NOT_CLEAR":
         "🎤 *Voice note samajh nahi aaya*\n"
