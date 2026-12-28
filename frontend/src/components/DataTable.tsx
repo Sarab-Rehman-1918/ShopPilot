@@ -8,10 +8,10 @@ export function DataTable<T>({ caption, columns, rows, rowKey }: { caption: stri
     <div className="table-container">
       <table className="dt">
         <caption className="sr-only">{caption}</caption>
-        <thead><tr>{columns.map((c) => <th key={c.key} scope="col">{c.header}</th>)}</tr></thead>
+        <thead><tr>{columns.map((c) => <th key={c.key} scope="col" data-col={c.key}>{c.header}</th>)}</tr></thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={rowKey(r)}>{columns.map((c) => <td key={c.key} data-label={c.header}>{c.cell(r)}</td>)}</tr>
+            <tr key={rowKey(r)}>{columns.map((c) => <td key={c.key} data-label={c.header} data-col={c.key}>{c.cell(r)}</td>)}</tr>
           ))}
         </tbody>
       </table>
