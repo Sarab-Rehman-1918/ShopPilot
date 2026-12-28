@@ -82,6 +82,8 @@ def phone(client, monkeypatch):
         p.sql("DELETE FROM bot_sessions")
         p.sql("DELETE FROM message_log WHERE direction = 'in' AND id NOT IN "
               "(SELECT message_id FROM orders WHERE message_id IS NOT NULL)")
+        # Messages of earlier tests must not use up today's limit (bot/limits.py).
+        p.sql("UPDATE message_log SET created_at = now() - interval '2 days' WHERE direction = 'out' AND bill_id IS NULL")
         p.sql("DELETE FROM whatsapp_consents WHERE method = 'whatsapp_reply'")
         # Confirmed bills take fans out of the stock: count it back to 6, the demo number.
         p.sql("""INSERT INTO stock_movements (shop_id, product_id, movement_type, quantity_change, reason)
@@ -148,7 +150,6 @@ def test_a_contact_already_saved_can_be_picked_for_the_waiting_order(phone):
     phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
     phone.send(OWNER, "Waqas")
     phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Bilal"}, "phones": [{"wa_id": BILAL}]}])
-    phone.tap(OWNER, "YES:0")
     phone.pick(OWNER, phone.rows()[0]["id"])
     assert len(phone.to(BILAL)) == 1
 
@@ -209,7 +210,23 @@ def test_typed_order_with_name_goes_at_once_and_uses_buttons_if_customer_wrote_t
     assert bill["type"] == "interactive" and "{{" not in bill["interactive"]["body"]["text"]
     assert bill["interactive"]["header"]["document"]["filename"].endswith(".pdf")
     body = bill["interactive"]["body"]["text"]
-    assert body.startswith("🧾 *ABC Traders (DEMO)*\n👤 Bilal Ahmed (DEMO)\n\n• 2 × Alpha FN-100") and "\n💰 *Total: Rs " in body
+    lines = body.split("\n")
+    assert lines[:2] == ["🏪 *ABC Traders (DEMO)*", "👤 Bilal Ahmed (DEMO)"] and "• 2 × Alpha FN-100" in body
+    assert any(x.startswith("💰 *TOTAL: Rs ") for x in lines)
+    numbers = [x for x in lines if x.startswith("`") and x.endswith("`")]
+    assert len(numbers) == 2 and lines.index(numbers[1]) > lines.index(numbers[0]) + 1      # each on its own line
+
+
+def test_the_longest_invoice_text_keeps_the_payment_part():
+    from datetime import datetime, timezone
+    from bot.order_flow import invoice_card
+    bill = {"customer": {"name": "C" * 200}, "shop": {"name": "S" * 200}, "total": 1234567.89,
+            "expires_at": datetime.now(timezone.utc),
+            "lines": [{"quantity": 99999, "description": "Item " + "x" * 90, "line_total": 1234567.89}] * 30,
+            "payment_details": [{"method": "bank_transfer", "bank_name": "Bank " * 9, "account_number": "PK36SCBL0000001123456702",
+                                 "account_title": "T" * 90}] * 4}
+    card = invoice_card(bill, True)
+    assert len(card) <= 1024 and card.count("`PK36SCBL0000001123456702`") == 4 and card.endswith("yahan bhejein")
 
 
 def test_a_long_bill_is_cut_and_the_lines_stay():
@@ -241,10 +258,8 @@ def test_unknown_name_then_contact_card(phone):
     new = "923009990055"
     phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
     phone.send(OWNER, "Zubair")
-    assert "save nahi" in texts(phone.meta)[0]
+    assert "save nahi" in texts(phone.meta)[0] and "ijazat" in texts(phone.meta)[0]
     phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Zubair Hall Road"}, "phones": [{"wa_id": new}]}])
-    assert "ijazat" in phone.meta.sent[0]["interactive"]["body"]["text"]
-    phone.tap(OWNER, "YES:0")
     assert len(phone.to(new)) == 1 and phone.to(OWNER) == []           # the waiting order goes at once
 
 
@@ -253,13 +268,22 @@ def test_another_persons_contact_does_not_get_the_waiting_bill(phone):
     phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
     phone.send(OWNER, "Waqas")
     phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Kashif Rana"}, "phones": [{"wa_id": other}]}])
-    phone.tap(OWNER, "YES:0")
     assert phone.to(other) == [] and phone.rows()[0]["title"] == "Kashif Rana"      # he is asked, not guessed
     phone.send(OWNER, "Kashif")                             # the order was still waiting
     assert len(phone.to(other)) == 1
 
 
-def test_contact_card_without_permission_is_not_saved(phone):
+def test_contact_card_is_saved_with_one_message(phone):
+    phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Nadeem"}, "phones": [{"phone": "0300-9990077"}]}])
+    assert len(phone.meta.sent) == 1 and "1 naye customer save" in texts(phone.meta)[0]
+    phone.send(OWNER, "2 Alpha FN-100", forwarded=True)
+    phone.send(OWNER, "Nadeem")
+    assert len(phone.to("923009990077")) == 1
+
+
+def test_contact_card_with_the_question_switched_on(phone, monkeypatch):
+    import bot.order_flow
+    monkeypatch.setattr(bot.order_flow, "ASK_CONTACT_CONSENT", True)
     phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Nadeem"}, "phones": [{"phone": "0300-9990066"}]}])
     phone.tap(OWNER, "NO:0")
     assert phone.sql("SELECT 1 FROM customers WHERE phone = '+923009990066'") == []
@@ -270,7 +294,7 @@ def test_contact_card_without_permission_is_not_saved(phone):
 def test_unsure_item_is_asked_never_guessed(phone):
     phone.send(OWNER, "1 Beta 140A", forwarded=True)
     phone.send(OWNER, "Bilal")
-    assert phone.to(BILAL) == [] and "samajh nahi" in phone.meta.sent[0]["interactive"]["body"]["text"]
+    assert phone.to(BILAL) == [] and "Kaun sa item" in phone.meta.sent[0]["interactive"]["body"]["text"]
     black = next(r for r in phone.rows() if "Black" in r["description"])
     phone.pick(OWNER, black["id"])
     assert len(phone.to(BILAL)) == 1
@@ -316,8 +340,7 @@ def test_customer_who_wrote_stop_gets_nothing(phone):
     phone.send(OWNER, "Bilal bhai 2 Alpha FN-100")
     (pdf,) = phone.meta.sent
     assert pdf["to"] == OWNER and pdf["type"] == "document" and "band kiye" in pdf["document"]["caption"]
-    phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Bilal"}, "phones": [{"wa_id": BILAL}]}])
-    phone.tap(OWNER, "YES:0")                               # the shopkeeper cannot undo STOP
+    phone.raw(OWNER, "contacts", [{"name": {"formatted_name": "Bilal"}, "phones": [{"wa_id": BILAL}]}])      # the shopkeeper cannot undo STOP
     phone.send(OWNER, "Bilal bhai 2 Alpha FN-100")
     assert phone.to(BILAL) == []
     phone.send(BILAL, "start")

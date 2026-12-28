@@ -8,9 +8,9 @@ Owner: Sarab (WBS task "Confirm and change", Week 4).
                clear                 -> the bill is corrected and the new invoice sent to him at once
                "1 AC", several fit   -> he picks one from a list
                not clear             -> he is asked once more
-               still not clear, or something only the shop can answer (a discount)
-                                     -> the shopkeeper gets it with a Change button and writes the change himself
-    Two changes at most. A button counts only for the customer of that bill, and only on the newest invoice.
+               a discount            -> the shopkeeper gets it with a Change button and writes the change himself
+               still not clear       -> he is told to talk to the shop; the bill stays as it is
+    Two changes at most, and only while the bill has messages left (limits.py). A button counts only for the customer of that bill, and only on the newest invoice.
 """
 import logging
 
@@ -18,9 +18,9 @@ from fastapi.concurrency import run_in_threadpool
 from pydantic import ValidationError
 from sqlalchemy import text
 
-from bot import change_reader, whatsapp
-from bot.messages import (CANCEL_WORDS, LIMITS, SETTINGS, SILENT, change_lines, fit, fit_lines, is_word,
-                          item_lines, msg, rs)
+from bot import change_reader, limits, whatsapp
+from bot.messages import (CANCEL_WORDS, CHANGE_WORDS, CONFIRM_WORDS, LIMITS, NO_WORDS, SETTINGS, SILENT, YES_WORDS,
+                          change_lines, fit, fit_lines, is_word, item_lines, msg, rs)
 
 log = logging.getLogger("uvicorn.error")
 CHANGE, FIX = "waiting_change_text", "waiting_change_fix"
@@ -51,7 +51,7 @@ def shop_side(chat, bill: dict):
     from bot.order_flow import PHONE, Chat, Sender
     shop = Chat(chat.m, chat.engine, chat._reply, chat.lock)
     phone = bill["asked_by"] if bill["asked_by"] and PHONE.match(bill["asked_by"]) else bill["uphone"]
-    shop.phone, shop.to = phone, phone.lstrip("+")
+    shop.phone, shop.to, shop.bill = phone, phone.lstrip("+"), bill
     shop.who = Sender("shopkeeper", bill["shop_id"],
                       CurrentUser(bill["uid"], bill["shop_id"], bill["role"], bill["uname"], bill["uphone"]))
     return shop
@@ -62,6 +62,7 @@ async def button_tapped(chat) -> None:
     bill = await chat.db(load_bill, bill_id, chat.m.reply_to)
     if bill is None:
         return
+    chat.bill = bill
     own_shop = chat.who.role == "shopkeeper" and chat.who.shop_id == bill["shop_id"]
     if bill["customer_phone"] == chat.phone and not (own_shop and chat.m.reply_to and not bill["on_invoice"]):
         await (confirm(chat, bill) if key == "CONFIRM" else change(chat, bill))
@@ -71,18 +72,33 @@ async def button_tapped(chat) -> None:
         log.warning("bot: %s tapped by somebody who is not this bill's customer", key)
 
 
+async def typed_answer(chat) -> bool:
+    """The customer typed "confirm" / "haan" or "change" / "nahi" instead of tapping. Only if one invoice waits."""
+    yes = is_word(chat.m.text, CONFIRM_WORDS | YES_WORDS)
+    if not yes and not is_word(chat.m.text, CHANGE_WORDS | NO_WORDS):
+        return False
+    waiting = await chat.db(lambda c: c.execute(text("""
+        SELECT b.id FROM bills b JOIN customers cu ON cu.id = b.customer_id JOIN shops s ON s.id = b.shop_id AND s.is_active
+        WHERE cu.phone = :p AND b.status = 'sent' AND b.expires_at > now()"""), {"p": chat.phone}).scalars().all())
+    if len(waiting) != 1:
+        return False
+    chat.bill = await chat.db(load_bill, waiting[0])
+    await (confirm(chat, chat.bill) if yes else change(chat, chat.bill))
+    return True
+
+
 async def closed(chat, bill: dict, tapped: bool = True) -> bool:
     """Tell the customer why this invoice can no longer be used. False if it still can.
     tapped: a button under an invoice, which must be the newest one."""
     old = tapped and bill["newest"] and chat.m.reply_to and chat.m.reply_to != bill["newest"]
     if bill["status"] == "confirmed":
-        await chat.say("ALREADY_CONFIRMED")
+        await chat.extra("ALREADY_CONFIRMED")
     elif bill["status"] == "cancelled":
-        await chat.say("INVOICE_CANCELLED_CUSTOMER", shop=bill["shop"])
+        await chat.extra("INVOICE_CANCELLED_CUSTOMER", shop=bill["shop"])
     elif bill["status"] == "expired":
-        await chat.say("INVOICE_EXPIRED_CUSTOMER", shop=bill["shop"])
+        await chat.extra("INVOICE_EXPIRED_CUSTOMER", shop=bill["shop"])
     elif old or bill["changing"] or bill["status"] != "sent":
-        await chat.say("OLD_INVOICE_TAPPED", shop=bill["shop"])
+        await chat.extra("OLD_INVOICE_TAPPED", shop=bill["shop"])
     else:
         return False
     return True
@@ -107,9 +123,12 @@ async def ask_what(chat, bill: dict, key: str = "CHANGE_ASK") -> None:
 
 
 async def tell_shop_of_change(chat, shop, bill: dict, bill_no: int, recent: bool, warnings: list[str]) -> None:
-    """The one message about a changed order, when the customer has confirmed it."""
+    """The one message about a changed order, when the customer has confirmed it. If the bill has no message left for
+    it, the change is written in the payment check instead (payment_check.py)."""
     was = first_bill(chat, bill["id"])
     if not bill["change_count"] and not was:
+        return
+    if not await chat.db(limits.room, bill["id"]):
         return
     lines, total = await chat.db(lambda c: (bill_lines(c, bill), c.execute(
         text("SELECT total FROM bills WHERE id = :b"), {"b": bill["id"]}).scalar_one()))
@@ -156,6 +175,8 @@ async def confirm(chat, bill: dict) -> None:
         done, limit, used, total, recent, warnings = await chat.db(work)
     except AppError as e:
         if e.code == "bill_limit_reached":                  # the free trial's bills are used up
+            if not await chat.db(limits.room, bill["id"], 2):       # told before
+                return await chat.blue_ticks()
             await chat.say("CONFIRM_LATER", shop=bill["shop"])
             limit = await chat.db(lambda c: c.execute(text("SELECT monthly_bill_limit FROM shops WHERE id = :s"),
                                                       {"s": bill["shop_id"]}).scalar())
@@ -168,8 +189,8 @@ async def confirm(chat, bill: dict) -> None:
     if chat.session["state"] == CHANGE:
         await chat.wait_for("idle", {"was": first_bill(chat, bill["id"])} if first_bill(chat, bill["id"]) else {})
     if done["already_confirmed"]:
-        return await chat.say("ALREADY_CONFIRMED")
-    await chat.say("CONFIRMED_THANKS", shop=bill["shop"], bill_no=done["bill_no"])
+        return await chat.extra("ALREADY_CONFIRMED")
+    await chat.extra("CONFIRMED_THANKS", shop=bill["shop"], bill_no=done["bill_no"])
     if bill["change_count"] or first_bill(chat, bill["id"]):
         await tell_shop_of_change(chat, shop, bill, done["bill_no"], recent, warnings)
     elif "CUSTOMER_CONFIRMED" in SILENT:
@@ -182,6 +203,7 @@ async def confirm(chat, bill: dict) -> None:
         await shop.log_sent(wamid, shop.to, "template", bill["id"], name)
     warn_at = limit and -(-limit * SETTINGS["PLAN_WARN_PERCENT"] // 100)
     if limit and used == warn_at and recent:                # once, at 90% of the plan's bills
+        shop.bill = None                                    # about the plan, not about this bill
         await shop.say("PLAN_LIMIT_NEAR", limit=limit, used=used)
 
 
@@ -190,8 +212,12 @@ async def change(chat, bill: dict) -> None:
     if await closed(chat, bill):
         return
     if bill["change_count"] >= MAX_CHANGES:
-        await chat.say("CHANGE_LIMIT_REACHED", shop=bill["shop"])
-        return await shop_side(chat, bill).say("CHANGE_LIMIT_SHOPKEEPER", customer=bill["customer"])
+        return await chat.extra("CHANGE_LIMIT_REACHED", shop=bill["shop"])
+    waiting = chat.session["state"] == CHANGE and chat.session["context"].get("bill_id") == bill["id"]
+    if waiting and not chat.session["expired"]:             # tapped again: the question is still there
+        return await chat.blue_ticks()
+    if not await chat.db(limits.room, bill["id"], 2):       # the question and the new invoice
+        return await chat.extra("CHANGE_TALK_TO_SHOP", shop=bill["shop"])
     await wait_change(chat, bill["id"])
     await ask_what(chat, bill)
 
@@ -208,6 +234,7 @@ async def change_written(chat) -> None:
     bill = await chat.db(load_bill, context["bill_id"])
     if bill is None or bill["customer_phone"] != chat.phone:
         return await chat.wait_for("idle", {})
+    chat.bill = bill
     request, picks, words = None, context.get("picks", {}), context.get("words", "")
     if m.kind == "choice":
         kind, *ids = m.choice or (None,)
@@ -217,12 +244,16 @@ async def change_written(chat) -> None:
     else:
         if m.kind == "audio" and not await chat.hear():     # a spoken change is read like a written one
             return
-        if m.kind != "text":
-            return await ask_what(chat, bill)
-        if is_word(m.text, CANCEL_WORDS):
+        if m.kind != "text":                                # a contact, a location, ...: the question is still there
+            return await chat.blue_ticks()
+        if is_word(m.text, CHANGE_WORDS):
+            return await chat.blue_ticks()
+        if is_word(m.text, CONFIRM_WORDS | YES_WORDS):      # he changed his mind: the bill is fine as it is
+            return await confirm(chat, bill)
+        if is_word(m.text, CANCEL_WORDS | NO_WORDS):
             was = first_bill(chat, bill["id"])
             await chat.wait_for("idle", {"was": was} if was else {})
-            return await chat.say("CHANGE_CANCELLED")
+            return await chat.extra("CHANGE_CANCELLED")
         words = fit(f"{words}, {m.text}" if words else m.text, 500)
     if await closed(chat, bill, tapped=False):
         return await chat.wait_for("idle", {})
@@ -240,12 +271,16 @@ async def change_written(chat) -> None:
             before.changes[context["n"]].item, request = item, before
         else:
             picks = {}
-    if request.for_shop:
-        return await to_shopkeeper(chat, shop, bill, words, lines)
+    if request.for_shop:                                    # to the shop, the answer to him, and the new invoice
+        if await chat.db(limits.room, bill["id"], 3):
+            return await to_shopkeeper(chat, shop, bill, words, lines)
+        return await talk_to_shop(chat, bill)
     try:
         await correct(shop, bill, request, lines, by_customer=True, picks=picks)
     except change_reader.Unclear as e:
         tries = context.get("tries", 0)
+        if (tries and not e.ids) or not await chat.db(limits.room, bill["id"], 2):      # one question, one new invoice
+            return await talk_to_shop(chat, bill)
         if e.ids:                                           # several products fit: he picks, that is not a mistake
             products = await chat.db(lambda c: _products(c, bill["shop_id"]))
             await wait_change(chat, bill["id"], request=request.model_dump(mode="json"), picks=picks, n=e.n,
@@ -253,8 +288,6 @@ async def change_written(chat) -> None:
             return await chat.send_list(msg("CHANGE_WHICH_ITEM", text=fit(e.words, 60)), "CHANGE", [
                 (f"ADD:{bill['id']}:{e.n}:{i}", products[i]["display_name"],
                  f"{fit(products[i]['display_name'], 50)}, Rs {rs(float(products[i]['retail_price']))}") for i in e.ids])
-        if tries >= 1:
-            return await to_shopkeeper(chat, shop, bill, words, lines)
         if e.words:                                         # the shop has nothing like it
             await wait_change(chat, bill["id"], request=request.model_dump(mode="json"), picks=picks, n=e.n,
                               words=words, tries=tries + 1)
@@ -266,7 +299,14 @@ async def change_written(chat) -> None:
     await chat.wait_for("idle", {"was": was})
     sent = await shop.send_bill(bill["id"], bill["customer"], "CHANGE_DONE", text=words, n=bill["change_count"] + 1)
     if not sent:
-        await chat.say("CHANGE_RECEIVED", shop=bill["shop"])
+        await chat.extra("CHANGE_RECEIVED", shop=bill["shop"])
+
+
+async def talk_to_shop(chat, bill: dict) -> None:
+    """It cannot be settled here: nothing changes, and he can still confirm the bill he has."""
+    was = first_bill(chat, bill["id"])
+    await chat.wait_for("idle", {"was": was} if was else {})
+    await chat.extra("CHANGE_TALK_TO_SHOP", shop=bill["shop"])
 
 
 def _products(conn, shop_id: int) -> dict[int, dict]:
@@ -275,14 +315,15 @@ def _products(conn, shop_id: int) -> dict[int, dict]:
 
 
 async def to_shopkeeper(chat, shop, bill: dict, words: str, lines: list[dict]) -> None:
-    """The customer could not settle it with the bot, or only the shop can answer (a discount)."""
+    """Only the shop can answer (a discount)."""
     was = first_bill(chat, bill["id"]) or {
         "bill": bill["id"], "lines": [[x["product_id"], x["quantity"], x["description"]] for x in lines]}
     await chat.wait_for("idle", {"was": was})
     count = await chat.db(ask_shopkeeper, shop, bill["id"])
     if count is None:
         return await chat.say("CHANGE_LIMIT_REACHED", shop=bill["shop"])
-    question = msg("CHANGE_FORWARD", customer=bill["customer"], text=fit(words, 300), n=count, items=item_lines(lines))
+    question = msg("CHANGE_FORWARD", customer=bill["customer"], text=fit(words, 200), n=count, items=item_lines(lines, 4),
+                   name=fit(lines[0]["model"] or lines[0]["description"], 30), q=lines[0]["quantity"] + 1)
     wamid = await whatsapp.send_buttons(shop.to, fit_lines(question, 1024), ["CHANGE"], bill["id"])
     # With one phone as both shopkeeper and customer, this must not look like the newest invoice.
     await shop.log_sent(wamid, shop.to, "interactive", bill["id"] if shop.phone != chat.phone else None)
@@ -323,7 +364,7 @@ async def correct(shop, bill: dict, request, lines: list[dict], by_customer: boo
         return stock_warnings(conn, bill["id"])
 
     warnings = await shop.db(save)
-    if warnings and not by_customer:                        # after a customer's change: told when he confirms
+    if warnings and not by_customer and await shop.db(limits.room, bill["id"], 2):      # after a customer's change: told when he confirms
         await shop.write("\n".join(warnings))
 
 
@@ -331,29 +372,36 @@ async def correct(shop, bill: dict, request, lines: list[dict], by_customer: boo
 async def fix(chat, bill: dict) -> None:
     """The shopkeeper tapped Change under a customer's message."""
     from bot.order_flow import ITEM, NAME
+    chat.bill = bill
     if chat.session["state"] in (NAME, ITEM) and not chat.session["expired"]:
-        return await chat.say("ORDER_STILL_WAITING") if chat.session["state"] == NAME else await chat.next_step()
+        chat.bill = None                                    # about the waiting order, not about this bill
+        return await chat.still_waiting() if chat.session["state"] == NAME else await chat.next_step()
     if not await editable(chat, bill):
         return
+    again = chat.session["state"] == FIX and chat.session["context"].get("bill_id") == bill["id"]
     await chat.wait_for(FIX, {"bill_id": bill["id"]})
-    await ask_what(chat, bill)
+    # The message above the button already says how to write it. Asked again only if the bill has messages left.
+    if not again and await chat.db(limits.room, bill["id"], 2):
+        await ask_what(chat, bill)
+    else:
+        await chat.blue_ticks()
 
 
 async def editable(chat, bill: dict) -> bool:
     if bill["status"] == "sent":
         return True
     if bill["status"] == "expired":
-        await chat.say("INVOICE_EXPIRED_SHOPKEEPER", customer=bill["customer"])
+        await chat.extra("INVOICE_EXPIRED_SHOPKEEPER", customer=bill["customer"])
     else:
-        await chat.say("BILL_NOT_EDITABLE")
+        await chat.extra("BILL_NOT_EDITABLE")
     return False
 
 
 async def fix_written(chat) -> None:
-    bill = await chat.db(load_bill, chat.session["context"]["bill_id"])
-    if is_word(chat.m.text, CANCEL_WORDS):
+    bill = chat.bill = await chat.db(load_bill, chat.session["context"]["bill_id"])
+    if bill and is_word(chat.m.text, CANCEL_WORDS | NO_WORDS):
         await chat.wait_for("idle", {})
-        return await chat.say("CHANGE_CANCELLED")
+        return await chat.extra("CHANGE_CANCELLED")
     if bill is None or bill["shop_id"] != chat.who.shop_id or not await editable(chat, bill):
         return await chat.wait_for("idle", {})
     try:
@@ -361,6 +409,9 @@ async def fix_written(chat) -> None:
         request = await run_in_threadpool(change_reader.read_change, chat.m.text, lines)
         await correct(chat, bill, request, lines, by_customer=False)
     except change_reader.Unclear as e:                      # stays waiting: he can write it again
+        if not await chat.db(limits.room, bill["id"], 2):   # the question and the new invoice
+            await chat.wait_for("idle", {})
+            return await chat.extra("CHANGE_GIVE_UP", customer=bill["customer"])
         if not e.words:
             return await chat.say("CHANGE_NOT_CLEAR")
         names = "\n" + "\n".join(e.choices) if e.choices else ""

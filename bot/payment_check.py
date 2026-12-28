@@ -14,9 +14,9 @@ import logging
 
 from sqlalchemy import text
 
-from bot import whatsapp
-from bot.confirm_change import load_bill, shop_side, tell_shop_of_change
-from bot.messages import LIST_BUTTONS, msg, rs
+from bot import limits, whatsapp
+from bot.confirm_change import bill_lines, first_bill, load_bill, shop_side
+from bot.messages import LIST_BUTTONS, SETTINGS, change_lines, fit_lines, msg, rs
 
 log = logging.getLogger("uvicorn.error")
 PICK = "waiting_pay_bill"
@@ -26,7 +26,7 @@ IMAGES = {"image/jpeg": "screenshot.jpg", "image/png": "screenshot.png"}
 def unpaid_bills(conn, phone: str) -> list[dict]:
     """Every bill this phone can still pay, in any shop: confirmed with money due, or a waiting invoice."""
     return [dict(r) for r in conn.execute(text("""
-        SELECT b.id, b.bill_no, s.name AS shop, ps.due,
+        SELECT b.id, b.shop_id, b.bill_no, s.name AS shop, ps.due,
                EXISTS (SELECT 1 FROM payments p WHERE p.bill_id = b.id AND p.status = 'pending_check') AS checking
         FROM bills b JOIN customers c ON c.id = b.customer_id JOIN shops s ON s.id = b.shop_id AND s.is_active
         JOIN bill_payment_status ps ON ps.bill_id = b.id
@@ -55,8 +55,11 @@ async def screenshot(chat, bills: list[dict]) -> None:
     answered = await chat.db(bill_of_message, m.reply_to)   # he replied to one invoice with the picture
     bills = [b for b in bills if b["id"] == answered] or bills
     free = [b for b in bills if not b["checking"]]
+    if len(bills) != 1 and await chat.db(limits.day_left, chat.phone, chat.who.role) <= 0:
+        return log.info("bot: day limit reached, picture not used")
     if bills and not free:
-        return await chat.say("SCREENSHOT_ALREADY_SENT", shop=bills[0]["shop"])
+        chat.bill = bills[0]
+        return await chat.extra("SCREENSHOT_ALREADY_SENT", shop=bills[0]["shop"])
 
     content, mime = await whatsapp.download_media(m.media_id)
     if mime not in IMAGES:
@@ -68,7 +71,8 @@ async def screenshot(chat, bills: list[dict]) -> None:
         return await for_bill(chat, bills[0]["id"], m.media_id, picture)
     token = await chat.db(lambda c: c.execute(text("SELECT id FROM message_log WHERE wa_message_id = :w"),
                                               {"w": m.id}).scalar_one())
-    await chat.wait_for(PICK, {"proof": m.media_id, "picture": picture, "token": token}, 60 * 24)
+    was = chat.session["context"].get("was")
+    await chat.wait_for(PICK, {**({"was": was} if was else {}), "proof": m.media_id, "picture": picture, "token": token}, 60 * 24)
     wamid = await whatsapp.send_list(chat.to, msg("BILL_PICK"), LIST_BUTTONS["BILL"], [
         (f"BILL:{b['id']}:{token}", f"Bill #{b['bill_no']}" if b["bill_no"] else "Naya invoice",
          f"Rs {rs(float(b['due']))}, {b['shop']}") for b in free[:10]])
@@ -81,19 +85,26 @@ async def bill_picked(chat) -> None:
     if chat.session["state"] != PICK or chat.session["expired"] or context.get("token") != token:
         return                                              # an old list
     bills = await chat.db(unpaid_bills, chat.phone)
-    await chat.wait_for("idle", {})
+    await chat.wait_for("idle", {"was": context["was"]} if context.get("was") else {})
     bill = next((b for b in bills if b["id"] == bill_id), None)
     if bill is None:                                        # paid or cancelled in the meantime
         return await no_bill(chat, context["picture"])
     if bill["checking"]:
-        return await chat.say("SCREENSHOT_ALREADY_SENT", shop=bill["shop"])
+        chat.bill = bill
+        return await chat.extra("SCREENSHOT_ALREADY_SENT", shop=bill["shop"])
     await for_bill(chat, bill_id, context["proof"], context["picture"])
 
 
 async def for_bill(chat, bill_id: int, proof: str, picture: str) -> None:
     from backend.app.errors import AppError
-    bill = await chat.db(load_bill, bill_id)
+    bill = chat.bill = await chat.db(load_bill, bill_id)
     shop = shop_side(chat, bill)
+    # The first check always has its place. After "Not paid", another one only while the bill has messages left.
+    again, sent = await chat.db(lambda c: (c.execute(text("SELECT count(*) FROM payments WHERE bill_id = :b AND status = "
+                                                          "'rejected'"), {"b": bill_id}).scalar_one(), limits.used(c, bill_id)))
+    if again and sent + 2 > SETTINGS["MAX_MESSAGES_PER_BILL"]:
+        return await (chat.say("SCREENSHOT_LIMIT", shop=bill["shop"]) if sent < SETTINGS["MAX_MESSAGES_PER_BILL"]
+                      else chat.blue_ticks())
 
     def record(conn):
         from backend.app.routers.payments import BillPaymentIn, bill_payment
@@ -109,6 +120,8 @@ async def for_bill(chat, bill_id: int, proof: str, picture: str) -> None:
         done, recent, warnings = await chat.db(record)
     except AppError as e:
         if e.code == "bill_limit_reached":
+            if not await chat.db(limits.room, bill_id, 2):  # told before
+                return await chat.blue_ticks()
             await chat.say("CONFIRM_LATER", shop=bill["shop"])
             limit = await chat.db(lambda c: c.execute(text("SELECT monthly_bill_limit FROM shops WHERE id = :s"),
                                                       {"s": bill["shop_id"]}).scalar())
@@ -121,7 +134,11 @@ async def for_bill(chat, bill_id: int, proof: str, picture: str) -> None:
     values = [bill["customer"], f"bill #{done['bill']['bill_no']}", rs(pay["amount"])]
     try:
         if recent:
-            words = msg("PAYMENT_CARD", customer=values[0], bill=values[1].capitalize(), amount=values[2])
+            changed = await what_changed(chat, bill)        # not told yet: in this message, so it costs nothing
+            words = fit_lines(msg("PAYMENT_CARD", customer=values[0], bill=values[1].capitalize(), amount=values[2],
+                                  changed="\n".join(["", *([changed, ""] if changed else []),
+                                                     *([*warnings, ""] if warnings else [])]).rstrip("\n") + "\n"
+                                  if changed or warnings else ""), 1024)
             wamid = await whatsapp.send_image_buttons(shop.to, picture, words, ["PAID", "NOT_PAID"], pay["id"])
         else:
             wamid = await whatsapp.send_template(shop.to, name, values, ref_id=pay["id"], media_id=picture)
@@ -135,9 +152,18 @@ async def for_bill(chat, bill_id: int, proof: str, picture: str) -> None:
     await shop.log_sent(wamid, shop.to, "interactive" if recent else "template",
                         bill_id if shop.phone != chat.phone else None, None if recent else name)
     if done["confirmed_by_screenshot"]:
-        await tell_shop_of_change(chat, shop, bill, done["bill"]["bill_no"], recent, warnings)
-        await chat.say("CONFIRMED_BY_PAYMENT", bill_no=done["bill"]["bill_no"], shop=bill["shop"])
+        await chat.extra("CONFIRMED_BY_PAYMENT", bill_no=done["bill"]["bill_no"], shop=bill["shop"])
     # Otherwise no "got it" message: the team keeps SCREENSHOT_RECEIVED off to save money.
+
+
+async def what_changed(chat, bill: dict) -> str:
+    """What the customer changed on this bill, if the shopkeeper was not told yet."""
+    was = first_bill(chat, bill["id"])
+    if not was:
+        return ""
+    await chat.wait_for("idle", {})
+    changes = change_lines(was["lines"], await chat.db(bill_lines, bill))
+    return f"✏️ *Order change hua hai:*\n{changes}" if changes else ""
 
 
 async def no_bill(chat, picture: str) -> None:
@@ -168,7 +194,7 @@ async def paid_tapped(chat) -> None:
     def check(conn):
         from backend.app.routers.payments import CheckIn, check_payment
         row = conn.execute(text("""
-            SELECT p.status, b.bill_no, c.name AS customer, c.phone, s.name AS shop,
+            SELECT p.status, b.id AS bill_id, b.bill_no, c.name AS customer, c.phone, s.name AS shop,
                    COALESCE((SELECT n.status FROM customer_consent_now n WHERE n.customer_id = c.id), '') AS consent
             FROM payments p JOIN bills b ON b.id = p.bill_id JOIN customers c ON c.id = b.customer_id
             JOIN shops s ON s.id = p.shop_id WHERE p.id = :p AND p.shop_id = :s FOR UPDATE OF p"""),
@@ -185,12 +211,13 @@ async def paid_tapped(chat) -> None:
     row, done, recent = await chat.db(check)
     if row is None:
         return log.warning("bot: %s tapped for a payment of another shop", key)
+    chat.bill = {"id": row["bill_id"], "shop_id": chat.who.shop_id}
     if done is None or done == "already_checked":
-        return await chat.say("PAYMENT_ALREADY_CHECKED")
+        return await chat.extra("PAYMENT_ALREADY_CHECKED")
     if done in ("bill_cancelled", "bill_not_confirmed"):
-        return await chat.say("BILL_ALREADY_CANCELLED", bill_no=row["bill_no"])
+        return await chat.extra("BILL_ALREADY_CANCELLED", bill_no=row["bill_no"])
     if done == "more_than_due":
-        return await chat.say("PAYMENT_MORE_THAN_DUE", bill_no=row["bill_no"])
+        return await chat.extra("PAYMENT_MORE_THAN_DUE", bill_no=row["bill_no"])
     if isinstance(done, str):
         raise RuntimeError(done)
 
@@ -203,7 +230,8 @@ async def paid_tapped(chat) -> None:
     if key == "PAID":
         await chat.say("PAYMENT_MARKED_PAID", customer=row["customer"], amount=rs(done["payment"]["amount"]))
     else:
-        await chat.say("PAYMENT_MARKED_NOT_PAID" if told else "PAYMENT_NOT_PAID_TELL_HIM", customer=row["customer"])
+        await (chat.say("PAYMENT_MARKED_NOT_PAID", customer=row["customer"]) if told
+               else chat.extra("PAYMENT_NOT_PAID_TELL_HIM", customer=row["customer"]))
 
 
 async def tell_customer(chat, paid: bool, row, done: dict, recent: bool) -> bool:

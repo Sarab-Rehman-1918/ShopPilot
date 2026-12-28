@@ -25,12 +25,12 @@ Real orders also need `DATABASE_URL` and `JWT_SECRET` (already there for the bac
 | `test bill` | A sample PDF bill with Confirm and Change |
 | Tap Confirm | `TEST: button mila: CONFIRM` |
 | A voice note or picture | Without the database: `TEST: file mil gayi: ...`. With it, the real answer |
-| A contact card | From a shopkeeper: `1 contact mil gaye ...` with Haan and Nahi |
+| A contact card | From a shopkeeper it is saved at once: `1 naye customer save` |
 
 ## Test a real order (demo shop)
 1. Link your phone to the demo shop. Once, from the repo root, with the test server's `DATABASE_URL` and `JWT_SECRET`
    in `.env`: `py -m bot.set_pin --shop "ABC Traders (DEMO)"`. Then send that PIN to the bot.
-2. Share a teammate's contact card with the bot and tap **Haan**.
+2. Share a teammate's contact card with the bot (it is saved at once).
 3. That teammate sends any message to the bot. Until Meta approves `invoice_pdf`, the bill only reaches people
    who wrote to the bot in the last 24 hours.
 4. Forward `2 Alpha FN-100 fan` to the bot, then type the teammate's name. The PDF bill arrives on their phone.

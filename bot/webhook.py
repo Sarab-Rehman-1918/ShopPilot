@@ -125,14 +125,16 @@ def is_new(m: dict) -> bool:
             {"id": m["id"], "phone": "+" + m["from"], "type": kind if kind in LOG_TYPES else "other"}).first() is not None
 
 
-def save_sent(wamid: str | None, to: str, kind: str, shop_id: int | None = None) -> None:
+def save_sent(wamid: str | None, to: str, kind: str, shop_id: int | None = None,
+              bill_id: int | None = None) -> None:
     """Save a message we sent, so Hannan's counter can add its cost."""
     engine = _engine()
     if engine is None or not wamid:
         return
     from counter.usage import log_outgoing
     with engine.begin() as conn:
-        log_outgoing(conn, shop_id=shop_id, wa_message_id=wamid, to_phone="+" + to, message_type=kind)
+        log_outgoing(conn, shop_id=shop_id, wa_message_id=wamid, to_phone="+" + to, message_type=kind,
+                     bill_id=bill_id)
 
 
 def save_status(status: dict) -> dict:
@@ -192,9 +194,9 @@ async def receive(request: Request, tasks: BackgroundTasks):
 
 
 # ------------------------------------------------------------------------------- answering
-async def reply(to: str, text: str, shop_id: int | None = None) -> None:
+async def reply(to: str, text: str, shop_id: int | None = None, bill_id: int | None = None) -> None:
     wamid = await send_text(to, text)
-    await run_in_threadpool(save_sent, wamid, to, "text", shop_id)
+    await run_in_threadpool(save_sent, wamid, to, "text", shop_id, bill_id)
 
 
 async def after_status(wamid: str, saved: dict) -> None:
