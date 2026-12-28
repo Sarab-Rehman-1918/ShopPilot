@@ -318,7 +318,7 @@ def test_a_unit_that_does_not_fit_is_asked(phone):
 def test_stock_warning_but_bill_still_goes(phone):
     phone.send(OWNER, "9 Alpha FN-100", forwarded=True)
     phone.send(OWNER, "Bilal")
-    assert "stock sirf 6" in texts(phone.meta)[0] and len(phone.to(BILAL)) == 1
+    assert "stock mein 6" in texts(phone.meta)[0] and len(phone.to(BILAL)) == 1
 
 
 def test_cancel_second_order_and_time_out(phone):

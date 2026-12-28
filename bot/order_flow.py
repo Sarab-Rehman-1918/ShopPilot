@@ -138,7 +138,7 @@ def stock_warnings(conn, bill_id: int) -> list[str]:
         FROM bill_items i JOIN products p ON p.id = i.product_id
         WHERE i.bill_id = :b AND p.stock_qty IS NOT NULL
         GROUP BY p.id HAVING sum(i.quantity) > p.stock_qty ORDER BY p.id"""), {"b": bill_id}).mappings().all()
-    return [msg("STOCK_SHORT_WARNING", **r) for r in rows]
+    return [msg("STOCK_SHORT_WARNING", **{**r, "qty": max(0, r["qty"])}) for r in rows]
 
 
 def payment_line(details: list | None) -> str:
@@ -613,11 +613,11 @@ class Chat:
             from backend.app.routers.orders import DraftBillIn, draft_bill
             bill = draft_bill(order_id, DraftBillIn(items=lines), user=self.who.user, conn=conn)
             limits.give_to_bill(conn, self.phone, order_id, bill["id"])
-            return bill, stock_warnings(conn, bill["id"]), limits.room(conn, bill["id"], 2)
+            return bill, stock_warnings(conn, bill["id"]), limits.room(conn, bill["id"], 4)
 
         bill, warnings, fits = await self.db(draft)
         self.bill = {"id": bill["id"], "shop_id": self.who.shop_id}
-        if warnings and fits:                               # the warning and the invoice
+        if warnings and fits:      # only if a Change still fits after it; the dashboard shows low stock anyway
             await self.write("\n".join(warnings))
         await self.send_bill(bill["id"], bill["customer"]["name"])
 

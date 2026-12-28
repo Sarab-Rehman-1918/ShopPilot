@@ -212,3 +212,24 @@ def test_a_shopkeeper_who_plays_with_the_bot(pay, seed):  # noqa: F811
     for row in pay.sql("SELECT bill_id, count(*) AS n FROM message_log WHERE direction = 'out' AND bill_id IS NOT NULL "
                        "GROUP BY bill_id"):
         assert row.n <= MOST
+
+
+def test_the_standee_order_for_a_new_customer(pay):  # noqa: F811
+    """Not saved yet, two items to pick, no stock: the bill goes, he confirms and gets an answer, and it stays under 7."""
+    from bot.tests import test_order_flow as flow
+    flow.PARSER["1 washing machine aur 1 fan"] = flow.order(flow.WASHER, flow.WASHER.model_copy(update={"text": "1 fan"}))
+    pay.sql("""INSERT INTO stock_movements (shop_id, product_id, movement_type, quantity_change, reason)
+               SELECT p.shop_id, p.id, 'adjustment', -2 - p.stock_qty, 'Bot tests' FROM products p JOIN shops s ON s.id = p.shop_id
+               WHERE s.name LIKE 'ABC%' AND p.model = 'WM-140A' AND p.stock_qty <> -2""")
+    new, total = "923009990022", 0
+    pay.send(OWNER, "1 washing machine aur 1 fan", forwarded=True)
+    pay.send(OWNER, "Tariq")
+    assert "Haan" not in texts(pay.meta)[0]
+    pay.raw(OWNER, "contacts", [{"name": {"formatted_name": "Tariq CE"}, "phones": [{"wa_id": new}]}])
+    assert len(pay.meta.sent) == 1 and pay.rows()[0]["id"].startswith("ITEM")       # no question about permission
+    pay.pick(OWNER, pay.rows()[0]["id"])
+    pay.pick(OWNER, pay.rows()[0]["id"])
+    assert [m["to"] for m in pay.meta.sent] == [new]
+    bill = pay.sql("SELECT max(id) AS b FROM bills")[0].b
+    tap(pay, new, "CONFIRM", bill)
+    assert "confirm" in pay.to(new)[0]["text"]["body"] and sent(pay, bill) == 5
