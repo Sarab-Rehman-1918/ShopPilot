@@ -1,0 +1,495 @@
+/* Scoped styles for the ShopPilot /exhibition idle & attract screen.
+   All selectors use the .exh- prefix so global.css remains untouched. */
+
+.exh-root {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 3.5rem;
+  color: #f8fafc;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 42%, rgba(55, 48, 163, 0.34), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(129, 140, 248, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 88% 18%, rgba(99, 102, 241, 0.18), transparent 60%),
+    linear-gradient(160deg, #070b1a 0%, #0e1530 52%, #11193b 100%);
+  user-select: none;
+  isolation: isolate;
+}
+
+/* Subtle dot-grid backdrop */
+.exh-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(199, 210, 254, 0.11) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 30%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 30%, transparent 90%);
+  animation: exh-grid-drift 28s linear infinite;
+  z-index: 0;
+}
+
+/* Drifting ambient glow orbs */
+.exh-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+}
+
+.exh-orb--one {
+  width: 34vmax;
+  height: 34vmax;
+  top: -10vmax;
+  left: -8vmax;
+  background: rgba(99, 102, 241, 0.42);
+  animation: exh-orb-float-1 18s ease-in-out infinite alternate;
+}
+
+.exh-orb--two {
+  width: 30vmax;
+  height: 30vmax;
+  bottom: -12vmax;
+  right: -6vmax;
+  background: rgba(55, 48, 163, 0.52);
+  animation: exh-orb-float-2 22s ease-in-out infinite alternate;
+}
+
+.exh-orb--three {
+  width: 22vmax;
+  height: 22vmax;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(129, 140, 248, 0.24);
+  animation: exh-pulse-glow 6s ease-in-out infinite;
+}
+
+/* Top bar controls (fullscreen toggle) */
+.exh-topbar {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.exh-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c7d2fe;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(199, 210, 254, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.exh-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+  animation: exh-dot-pulse 2.4s ease-in-out infinite;
+}
+
+.exh-fs-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(199, 210, 254, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e0e7ff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.exh-fs-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(199, 210, 254, 0.42);
+  transform: translateY(-1px);
+}
+
+.exh-fs-btn:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+/* Main centerpiece */
+.exh-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 780px;
+  width: 100%;
+}
+
+/* Animated logo stage */
+.exh-stage {
+  position: relative;
+  width: clamp(210px, 28vw, 310px);
+  height: clamp(210px, 28vw, 310px);
+  display: grid;
+  place-items: center;
+  margin-bottom: 2rem;
+}
+
+.exh-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.exh-ring--outer {
+  inset: -14px;
+  border: 1px solid rgba(129, 140, 248, 0.22);
+  animation: exh-spin-slow 26s linear infinite;
+}
+
+.exh-ring--outer::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #a5b4fc;
+  box-shadow: 0 0 14px 3px rgba(165, 180, 252, 0.85);
+}
+
+.exh-ring--dashed {
+  inset: 2px;
+  border: 1.5px dashed rgba(165, 180, 252, 0.26);
+  animation: exh-spin-reverse 38s linear infinite;
+}
+
+.exh-halo {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.45) 0%, rgba(55, 48, 163, 0.16) 55%, transparent 74%);
+  filter: blur(18px);
+  animation: exh-halo-breathe 4.8s ease-in-out infinite;
+}
+
+.exh-medallion {
+  position: relative;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(199, 210, 254, 0.5),
+    0 0 42px rgba(99, 102, 241, 0.45),
+    0 24px 60px rgba(0, 0, 0, 0.48);
+  animation: exh-float 5.6s ease-in-out infinite;
+}
+
+/* Shimmer sweep across the logo */
+.exh-medallion::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.58) 50%,
+    transparent 58%
+  );
+  transform: translateX(-110%);
+  animation: exh-shimmer 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.exh-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Title & tagline */
+.exh-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #ffffff 0%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.exh-subtitle {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1rem, 1.9vw, 1.32rem);
+  font-weight: 400;
+  color: #cbd5e1;
+  max-width: 34ch;
+}
+
+/* Rotating feature highlight card */
+.exh-highlight-wrap {
+  margin-top: 2rem;
+  min-height: 3.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.exh-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  background: rgba(24, 33, 74, 0.72);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  color: #e0e7ff;
+  font-size: clamp(0.9rem, 1.35vw, 1.05rem);
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  animation: exh-fade-slide 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.exh-highlight-badge {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #818cf8;
+  box-shadow: 0 0 10px rgba(129, 140, 248, 0.9);
+  flex-shrink: 0;
+}
+
+.exh-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.exh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(199, 210, 254, 0.28);
+  transition: width 260ms ease, background 260ms ease;
+}
+
+.exh-dot--active {
+  width: 22px;
+  background: #818cf8;
+}
+
+/* CTA button */
+.exh-cta {
+  margin-top: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.55rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(165, 180, 252, 0.4);
+  background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 28px rgba(55, 48, 163, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.exh-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px rgba(79, 70, 229, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.exh-cta:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: 3px;
+}
+
+/* Bottom subtle cue */
+.exh-footer-hint {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(199, 210, 254, 0.62);
+  white-space: nowrap;
+  z-index: 2;
+  animation: exh-hint-fade 3.2s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes exh-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes exh-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes exh-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.02);
+  }
+}
+
+@keyframes exh-halo-breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes exh-pulse-glow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.94);
+    opacity: 0.26;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.14);
+    opacity: 0.42;
+  }
+}
+
+@keyframes exh-shimmer {
+  0%, 62% {
+    transform: translateX(-115%);
+  }
+  88%, 100% {
+    transform: translateX(115%);
+  }
+}
+
+@keyframes exh-orb-float-1 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(5vmax, 4vmax);
+  }
+}
+
+@keyframes exh-orb-float-2 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-5vmax, -3.5vmax);
+  }
+}
+
+@keyframes exh-grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 36px 36px;
+  }
+}
+
+@keyframes exh-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes exh-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes exh-hint-fade {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exh-grid,
+  .exh-orb,
+  .exh-status-dot,
+  .exh-ring--outer,
+  .exh-ring--dashed,
+  .exh-halo,
+  .exh-medallion,
+  .exh-medallion::after,
+  .exh-highlight,
+  .exh-footer-hint {
+    animation: none !important;
+  }
+}
+
