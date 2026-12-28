@@ -143,13 +143,37 @@ def test_clear_change_sends_a_new_invoice_and_the_old_one_stops_working(shop):
     assert (row.status, row.change_count, row.total) == ("sent", 1, total / 2)
     assert by_kind(shop, BILAL) == ["interactive"] and shop.to(OWNER) == []       # settled with the customer
     new = shop.meta.ids[shop.meta.sent.index(shop.to(BILAL)[0])]
-    tap(shop, BILAL, "CONFIRM", bill, old)                  # the old PDF shows the old total
-    assert "naya invoice" in texts(shop.meta)[0] and bill_row(shop, bill).status == "sent"
     tap(shop, BILAL, "CONFIRM", bill, new)
     assert bill_row(shop, bill).status == "confirmed"
     (told,) = shop.to(OWNER)                                # now, once: what changed and the new bill
     body = told["text"]["body"]
     assert "order change hua" in body and "🔄 Alpha FN-100 Electric Fan: 2 → 1" in body and "• 1 × Alpha FN-100" in body
+
+
+def test_the_old_invoice_stops_working_after_a_change(shop):
+    bill, old = invoice(shop)
+    tap(shop, BILAL, "CHANGE", bill, old)
+    shop.send(BILAL, "2 ki jagah 1")
+    tap(shop, BILAL, "CONFIRM", bill, old)                  # the old PDF shows the old total
+    assert "naya invoice" in texts(shop.meta)[0] and bill_row(shop, bill).status == "sent"
+
+
+def paid_card(p, sender=BILAL):
+    """The payment check that the shopkeeper gets after a screenshot sent as an answer to the bill's invoice."""
+    from bot import whatsapp
+
+    async def download(media_id):
+        return b"\xff\xd8picture", "image/jpeg"
+    old, whatsapp.download_media = whatsapp.download_media, download
+    try:
+        invoice_id = p.sql("SELECT wa_message_id AS w FROM message_log WHERE counterpart_phone = :p AND direction = 'out' "
+                           "AND message_type IN ('interactive', 'template') AND bill_id IS NOT NULL ORDER BY id DESC LIMIT 1",
+                           p="+" + sender)[0].w
+        p.raw(sender, "image", {"id": f"PIC{invoice_id}", "mime_type": "image/jpeg"}, context={"id": invoice_id})
+    finally:
+        whatsapp.download_media = old
+
+    return p.to(OWNER)[0]["interactive"]["body"]["text"]
 
 
 def pick_row(p, sender, words):
@@ -171,7 +195,8 @@ def test_the_customer_picks_the_product_himself(shop):
     shop.pick(BILAL, old)                                   # the old list does nothing
     assert shop.meta.sent == [] and bill_row(shop, bill).change_count == 1
     tap(shop, BILAL, "CONFIRM", bill, new)
-    body = shop.to(OWNER)[0]["text"]["body"]
+    assert shop.to(OWNER) == []                             # no message left for it: it comes with the payment check
+    body = paid_card(shop)
     assert "➕ 2 × Beta WM-140A" in body and "❌ Alpha FN-100 Electric Fan (hata diya)" in body
 
 
@@ -191,8 +216,8 @@ def test_two_changes_are_told_together_and_changing_back_is_not_told(shop):
         shop.send(BILAL, words)
         assert shop.to(OWNER) == []
     tap(shop, BILAL, "CONFIRM", bill)
-    body = shop.to(OWNER)[0]["text"]["body"]
-    assert "➕ 1 × Beta" in body and "2 → 3" in body
+    body = paid_card(shop)
+    assert "Order change hua hai" in body and "➕ 1 × Beta" in body and "2 → 3" in body
     bill, _ = invoice(shop)
     CHANGES["2 kar dein"] = ChangeRequest(clear=True, changes=[Change(action="set_quantity", line=1, quantity=2)])
     for words in ("2 ki jagah 1", "2 kar dein"):
@@ -208,7 +233,7 @@ def test_a_changed_bill_confirmed_by_the_payment_picture(shop):
     shop.send(SANA, "2 ki jagah 1")
     shop.raw(SANA, "image", {"id": "PIC1", "mime_type": "image/jpeg"})
     if bill_row(shop, bill).status == "confirmed":          # Sana may have another open bill from another test
-        assert any("order change hua" in m.get("text", {}).get("body", "") for m in shop.to(OWNER))
+        assert "Order change hua hai" in shop.to(OWNER)[0]["interactive"]["body"]["text"] and len(shop.to(OWNER)) == 1
 
 
 def test_two_changes_at_most(shop):
@@ -218,7 +243,7 @@ def test_two_changes_at_most(shop):
         shop.send(BILAL, words)
     assert bill_row(shop, bill).change_count == 2
     tap(shop, BILAL, "CHANGE", bill)
-    assert "2 dafa" in shop.to(BILAL)[0]["text"]["body"] and "teesri dafa" in shop.to(OWNER)[0]["text"]["body"]
+    assert shop.meta.sent == []                             # 5 messages already: the last two are for the payment
 
 
 def test_adding_a_product_keeps_the_old_line_and_its_discount(shop):
@@ -230,27 +255,33 @@ def test_adding_a_product_keeps_the_old_line_and_its_discount(shop):
     assert [x.quantity for x in lines] == [2, 1] and lines[0].discount_pct == 12 and "Black" in lines[1].description
 
 
-@pytest.mark.parametrize("said", [["thora sasta kar dein"], ["hmm", "acha wo"], ["ek jahaz bhi", "hmm"]])
-def test_only_what_the_customer_cannot_settle_goes_to_the_shopkeeper(shop, said):
-    """A discount at once; anything else after asking the customer once more."""
+@pytest.mark.parametrize("said", [["hmm", "acha wo"], ["ek jahaz bhi", "hmm"]])
+def test_an_unclear_change_is_asked_again_and_then_he_talks_to_the_shop(shop, said):
+    bill, wamid = invoice(shop)
+    tap(shop, BILAL, "CHANGE", bill, wamid)
+    shop.send(BILAL, said[0])
+    assert "dobara likhein" in texts(shop.meta)[0] or "nahi mila" in texts(shop.meta)[0]
+    assert "likhein, jaise" in texts(shop.meta)[0] or "aise likhein" in texts(shop.meta)[0]
+    shop.send(BILAL, said[1])
+    assert shop.to(OWNER) == [] and "seedha baat" in texts(shop.meta)[0]
+    assert bill_row(shop, bill).change_count == 0
+    tap(shop, BILAL, "CONFIRM", bill, wamid)                # the bill he has is still good
+    assert bill_row(shop, bill).status == "confirmed"
+
+
+def test_a_discount_goes_to_the_shopkeeper(shop):
+    said = ["thora sasta kar dein"]
     bill, _ = invoice(shop)
     tap(shop, BILAL, "CHANGE", bill)
-    for words in said[:-1]:
-        shop.send(BILAL, words)
-        assert shop.to(OWNER) == [] and len(shop.meta.sent) == 1
-        assert "dobara likhein" in texts(shop.meta)[0] or "nahi mila" in texts(shop.meta)[0]
     shop.send(BILAL, said[-1])
     assert "bata diya" in shop.to(BILAL)[0]["text"]["body"]
     ask = shop.to(OWNER)[0]["interactive"]
     assert all(w in ask["body"]["text"] for w in said) and "• 2 × Alpha FN-100" in ask["body"]["text"]
     assert ask["action"]["buttons"][0]["reply"]["id"] == f"CHANGE:{bill}"
     assert bill_row(shop, bill).change_count == 1
+    assert "3 kar dein" in ask["body"]["text"]              # how to write it is already there
     tap(shop, OWNER, "CHANGE", bill, "wamid.THAT-MESSAGE")
-    assert "Kya change" in texts(shop.meta)[0]
-    shop.send(OWNER, "hmm")
-    assert "Aise likhein" in texts(shop.meta)[0]
-    shop.send(OWNER, "ek washing machine bhi")
-    assert "Black" in texts(shop.meta)[0] and "White" in texts(shop.meta)[0]
+    assert shop.meta.sent == []
     shop.send(OWNER, "2 ki jagah 1")
     assert by_kind(shop, BILAL) == ["interactive"] and shop.to(OWNER) == []
     assert bill_row(shop, bill).change_count == 1           # the shopkeeper's own fix is not counted again

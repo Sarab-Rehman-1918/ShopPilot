@@ -65,7 +65,7 @@ def test_not_paid_then_a_new_screenshot(pay):
     owed = khata(pay, BILAL)
     picture(pay, BILAL)
     tap(pay, OWNER, "NOT_PAID", payment(pay, bill).id)
-    assert "abhi nahi mili" in pay.to(BILAL)[0]["text"]["body"] and "bata diya" in pay.to(OWNER)[0]["text"]["body"]
+    assert "abhi nahi mili" in pay.to(BILAL)[0]["text"]["body"] and pay.to(OWNER) == []
     assert khata(pay, BILAL) == owed
     picture(pay, BILAL)
     assert len(pay.to(OWNER)) == 1 and payment(pay, bill).status == "pending_check"

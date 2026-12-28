@@ -25,9 +25,10 @@ from datetime import datetime, timezone
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import text
 
-from bot import confirm_change, payment_check, whatsapp
-from bot.messages import (CANCEL_WORDS, HELP_WORDS, LIMITS, LIST_BUTTONS, REPLIES, SETTINGS, SILENT, START_WORDS,
-                          STOP_WORDS, fit, fit_lines, is_word, item_lines, msg, rs)
+from bot import confirm_change, limits, payment_check, whatsapp
+from bot.messages import (ASK_CONTACT_CONSENT, CANCEL_WORDS, HELP_WORDS, LIMITS, LIST_BUTTONS, NO_WORDS, REPLIES, SETTINGS,
+                          SILENT, START_WORDS, STOP_WORDS, YES_WORDS, fit, fit_lines, is_word, item_lines, msg,
+                          payment_block, rs)
 
 log = logging.getLogger("uvicorn.error")
 NAME, ITEM = "waiting_customer_name", "waiting_item"
@@ -163,6 +164,7 @@ class Chat:
         self.to = m.sender                                  # who gets the answers
         self.who = Sender("unknown")
         self.session: dict = {}
+        self.bill: dict | None = None                       # the bill these messages are about: they count for it
         self.voice = False                                  # True once a voice note was turned into text
 
     async def db(self, work, *args):
@@ -177,12 +179,44 @@ class Chat:
             await self.write(msg(key, **values))
 
     async def write(self, words: str) -> None:
-        await self._reply(self.to, words, self.who.shop_id)
+        if self.bill is None and not self.asking():
+            left = await self.db(limits.day_left, self.phone, self.who.role)
+            if left <= 0:
+                return log.info("bot: day limit reached, nothing sent")
+            if left == 1:
+                words = msg("DAY_LIMIT")
+        await self._reply(self.to, words, self.shop_id(), self.bill and self.bill["id"])
+
+    def shop_id(self) -> int | None:
+        """A customer belongs to no shop, but a message about a bill is always that shop's message."""
+        return self.who.shop_id or (self.bill or {}).get("shop_id")
+
+    async def extra(self, key: str, **values) -> None:
+        """A message about a bill that is only sent while the bill has messages left. Otherwise blue ticks."""
+        if await self.db(limits.room, self.bill["id"]):
+            await self.say(key, **values)
+        else:
+            await self.blue_ticks()
+
+    # ------------------------------------------------------------------- questions about an order without a bill
+    def asking(self) -> bool:
+        return self.who.role == "shopkeeper" and self.session.get("state") in (NAME, ITEM)
+
+    async def may_ask(self) -> bool:
+        """At most 4 questions for one order. After that it is dropped, and he is told how to write it at once."""
+        order_id = self.session["context"].get("order_id")
+        asked, left = await self.db(lambda c: (limits.questions(c, self.phone, order_id),
+                                               limits.day_left(c, self.phone, "shopkeeper")))
+        if asked < SETTINGS["MAX_QUESTIONS_PER_ORDER"] and left > 0:
+            return True
+        await self.close_order()
+        await self.say("ORDER_TOO_MANY")
+        return False
 
     async def log_sent(self, wamid: str, to: str, kind: str, bill_id: int | None = None,
                        template: str | None = None) -> None:
         from counter.usage import log_outgoing
-        await self.db(lambda c: log_outgoing(c, shop_id=self.who.shop_id, wa_message_id=wamid,
+        await self.db(lambda c: log_outgoing(c, shop_id=self.shop_id(), wa_message_id=wamid,
                                              to_phone="+" + to.lstrip("+"), message_type=kind,
                                              template_name=template, bill_id=bill_id))
 
@@ -230,6 +264,8 @@ class Chat:
             await self.blue_ticks()
         elif self.who.role == "unknown":
             await self.unknown()
+        elif m.kind == "text" and await confirm_change.typed_answer(self):
+            pass                                            # he typed "confirm" or "change" instead of tapping
         else:                                               # other messages from customers
             log.info("bot: a customer sent %s, not answered yet", m.button[0] if m.button else m.kind)
 
@@ -288,7 +324,7 @@ class Chat:
         state = self.session["state"]
         if m.kind == "audio":                               # from here on a voice note is the same as typed text
             if state == NAME and m.forwarded:               # a second order: do not pay for hearing it
-                return await self.say("ORDER_STILL_WAITING")
+                return await self.still_waiting()
             if not await self.hear():
                 return
             source = "whatsapp_voice"
@@ -312,13 +348,17 @@ class Chat:
         elif state in (NAME, ITEM, confirm_change.FIX) and await self.command_meanwhile():
             pass                                            # answered; the bot still waits for the name or item
         elif state == NAME:
-            await (self.say("ORDER_STILL_WAITING") if m.forwarded else self.name_typed())
+            await (self.still_waiting() if m.forwarded else self.name_typed())
         elif state == ITEM:
             await (self.next_step() if m.forwarded or "item" not in self.session["context"] else self.item_typed())
         elif state == confirm_change.FIX and not self.session["expired"] and not m.forwarded:
             await confirm_change.fix_written(self)
         else:
             await self.new_order(m.text, source, quiet=timed_out)
+
+    async def still_waiting(self) -> None:
+        if await self.may_ask():
+            await self.say("ORDER_STILL_WAITING")
 
     async def hear(self) -> bool:
         """Voice note -> self.m.text, with Abbas's voice_orders. False if it could not be used (the sender is told)."""
@@ -327,6 +367,8 @@ class Chat:
         heard = await run_in_threadpool(read_voice, content, mime or "audio/ogg", SETTINGS["VOICE_MAX_SECONDS"])
         if heard.problem == "too_long":
             await self.say("VOICE_TOO_LONG", seconds=SETTINGS["VOICE_MAX_SECONDS"])
+        elif heard.problem and self.bill:                   # the customer's change of a bill
+            await self.extra("VOICE_NOT_CLEAR")
         elif heard.problem:
             await self.say("VOICE_NOT_CLEAR")
         else:
@@ -337,6 +379,8 @@ class Chat:
         """Khata, stock or delivered: answer it. A forwarded message is a customer's words, never a command."""
         from ai.chat_commands import answer
         if self.m.forwarded:
+            return False
+        if self.asking() and await self.db(limits.day_left, self.phone, "shopkeeper") <= 0:
             return False
         reply = await self.db(answer, self.who.user, parsed, words)
         if reply and not ("DELIVERED" in SILENT and DELIVERED.fullmatch(reply)):
@@ -398,6 +442,13 @@ class Chat:
     # --------------------------------------------------------------------------- customer
     async def name_typed(self) -> None:
         name = self.m.text
+        known = self.session["context"].get("typed")
+        if known and is_word(name, YES_WORDS):              # "haan" to "kya in mein se koi hai?": which one?
+            return await self.find_customer(known)
+        if known and is_word(name, NO_WORDS):
+            if await self.may_ask():
+                await self.say("CUSTOMER_NOT_FOUND", name=known)
+            return
         latin = re.search(r"[a-zA-Z]", name)
         # "Bilal bhai 2 Alpha fan" is a new order, not the name of the last one. A voice note may be in Urdu script
         # with the numbers as words ("do Alpha fan"), so it is always read by the Parser, which also writes names in
@@ -409,7 +460,9 @@ class Chat:
             if not latin or (self.voice and parsed.customer_name):
                 name = parsed.customer_name or ""
             if not name:
-                return await self.say("ORDER_RECEIVED_ASK_NAME")
+                if await self.may_ask():
+                    await self.say("ORDER_RECEIVED_ASK_NAME")
+                return
         await self.find_customer(name)
 
     async def another_order(self, parsed) -> bool:
@@ -434,6 +487,8 @@ class Chat:
             return await self.customer_known(result.customer_id)
         shown = context["typed"] = fit(typed or self.m.text, 60)
         await self.wait_for(NAME, context)
+        if not await self.may_ask():
+            return
         if result.status != "ask":
             close = close_names(shown, rows)
             if not close:
@@ -457,7 +512,8 @@ class Chat:
 
     async def send_list(self, body: str, button: str, rows: list[tuple]) -> None:
         wamid = await whatsapp.send_list(self.to, body, LIST_BUTTONS[button], rows)
-        await self.log_sent(wamid, self.to, "interactive")
+        # A list about a bill is saved as "text": "interactive" with a bill means its invoice (confirm_change.py).
+        await self.log_sent(wamid, self.to, "text" if self.bill else "interactive", self.bill and self.bill["id"])
 
     # --------------------------------------------------------------------------- items
     async def load_items(self):
@@ -505,10 +561,11 @@ class Chat:
     async def ask_item(self, n: int, words: str, choices: list[int], products: dict[int, dict]) -> None:
         context = {**self.session["context"], "item": n}
         await self.wait_for(ITEM, context)
-        question = msg("ITEM_NOT_UNDERSTOOD", text=fit(words, 100))
+        if not await self.may_ask():
+            return
         if not choices:
-            return await self.write(question)
-        await self.send_list(question, "ITEM", [
+            return await self.say("ITEM_NOT_UNDERSTOOD", text=fit(words, 100))
+        await self.send_list(msg("ITEM_PICK", text=fit(words, 100)), "ITEM", [
             (f"ITEM:{context['order_id']}:{n}:{i}", products[i]["display_name"],
              f"{fit(products[i]['display_name'], 50)}, Rs {rs(float(products[i]['retail_price']))}") for i in choices])
 
@@ -555,10 +612,12 @@ class Chat:
         def draft(conn):
             from backend.app.routers.orders import DraftBillIn, draft_bill
             bill = draft_bill(order_id, DraftBillIn(items=lines), user=self.who.user, conn=conn)
-            return bill, stock_warnings(conn, bill["id"])
+            limits.give_to_bill(conn, self.phone, order_id, bill["id"])
+            return bill, stock_warnings(conn, bill["id"]), limits.room(conn, bill["id"], 2)
 
-        bill, warnings = await self.db(draft)
-        if warnings:
+        bill, warnings, fits = await self.db(draft)
+        self.bill = {"id": bill["id"], "shop_id": self.who.shop_id}
+        if warnings and fits:                               # the warning and the invoice
             await self.write("\n".join(warnings))
         await self.send_bill(bill["id"], bill["customer"]["name"])
 
@@ -588,23 +647,25 @@ class Chat:
             recent = conn.execute(text("""SELECT 1 FROM message_log WHERE counterpart_phone = :p AND direction = 'in'
                 AND created_at > now() - interval '23 hours 30 minutes' LIMIT 1"""),
                 {"p": bill["customer"]["phone"]}).first()
-            return None, bill, recent is not None
+            # "Change" only while its question and the new invoice still fit after this one.
+            change = bill["change_count"] < SETTINGS["MAX_CHANGES"] and limits.room(conn, bill_id, 3)
+            answer = limits.room(conn, bill_id, 2)          # is there still a message for "bill #3 confirm"?
+            return None, (bill, change, answer), recent is not None
 
-        problem, bill, recent = await self.db(prepare)
+        problem, found, recent = await self.db(prepare)
         media, filename = await upload_bill(self.db, self.who.user, bill_id)
         if problem:
             await self.pdf_to_shopkeeper(media, filename, problem, bill_id)
             return False
 
+        bill, change, answer = found
         values = [bill["customer"]["name"], bill["shop"]["name"], rs(bill["total"]),
                   payment_line(bill["payment_details"]), time_text(bill["expires_at"])]
         to = bill["customer"]["phone"]
         try:
             if recent:                                      # he wrote in the last 24 hours: no template needed
-                body = msg("INVOICE_CARD", customer=values[0], shop=values[1], total=values[2],
-                           payment=fit(values[3], 200), until=values[4], items=item_lines(bill["lines"]))
-                wamid = await whatsapp.send_pdf_buttons(to, media, filename, fit_lines(body, 1024), ["CONFIRM", "CHANGE"],
-                                                        bill_id)
+                wamid = await whatsapp.send_pdf_buttons(to, media, filename, invoice_card(bill, change, answer),
+                                                        ["CONFIRM", "CHANGE"] if change else ["CONFIRM"], bill_id)
             else:
                 wamid = await whatsapp.send_template(to, "invoice_pdf", values, ref_id=bill_id, media_id=media,
                                                      filename=filename)
@@ -635,6 +696,8 @@ class Chat:
         # Kept in the session only until the shopkeeper answers. An order that is waiting stays waiting.
         await self.wait_for(self.session["state"] if self.session["state"] in (NAME, ITEM) else "waiting_consent",
                             {**self.session["context"], "contacts": list(good.values())})
+        if not ASK_CONTACT_CONSENT:
+            return await self.contacts_answer(True)
         wamid = await whatsapp.send_buttons(self.to, msg("CONTACTS_CONSENT_ASK", count=len(good)),
                                             ["YES", "NO"], 0)
         await self.log_sent(wamid, self.to, "interactive")
@@ -672,11 +735,28 @@ class Chat:
                 {"s": self.who.shop_id, "p": contacts[0]["phone"]}).mappings().first())
             if row and context.get("typed") and find_customer(context["typed"], [dict(row)]).status == "found":
                 return await self.customer_known(row["id"])
+            if row and not await self.may_ask():
+                return
             if row:                                         # another name: his order? Ask, a bill must not go wrong
                 return await self.send_list(msg("CONTACT_FOR_ORDER", name=fit(row["name"], 60)), "CUSTOMER", [
                     (f"CUSTOMER:{context['order_id']}:{row['id']}", row["name"], "")])
         await (self.say("CONTACTS_SAVED", saved=new, skipped=len(contacts) - new) if agreed
                else self.say("CONTACTS_NOT_SAVED"))
+
+
+def invoice_card(bill: dict, change: bool, answer: bool = True) -> str:
+    """The text under the invoice PDF. WhatsApp allows 1,024 characters: a long bill shows fewer items, never a
+    shorter payment part."""
+    for most in (6, 4, 2, 1):
+        card = msg("INVOICE_CARD", customer=fit(bill["customer"]["name"], 60), shop=fit(bill["shop"]["name"], 60),
+                   total=rs(bill["total"]), payment=payment_block(bill["payment_details"]),
+                   ticks="" if answer else " (blue tick ✔✔ = confirm ho gaya)",
+                   until=time_text(bill["expires_at"]), items=item_lines(bill["lines"], most),
+                   change="✏️ Kuch badalna ho to *Change* dabayein" if change
+                   else "✏️ Kuch badalna ho to dukaan se baat karein")
+        if len(card) <= 1024:
+            break
+    return fit_lines(card, 1024)
 
 
 async def upload_bill(db, user, bill_id: int) -> tuple[str, str]:
@@ -704,7 +784,8 @@ async def invoice_failed(engine, wamid: str) -> None:
         FROM message_log m JOIN bills b ON b.id = m.bill_id JOIN customers cu ON cu.id = b.customer_id
         JOIN orders o ON o.id = b.order_id JOIN message_log asked ON asked.id = o.message_id
         JOIN users u ON u.id = b.created_by_user_id
-        WHERE m.wa_message_id = :w AND m.direction = 'out' AND m.counterpart_phone = cu.phone"""),
+        WHERE m.wa_message_id = :w AND m.direction = 'out' AND m.counterpart_phone = cu.phone
+          AND m.message_type IN ('interactive', 'template') AND m.template_name IS DISTINCT FROM 'payment_received'"""),
         {"w": wamid}).mappings().first())
     if row is None:
         return
